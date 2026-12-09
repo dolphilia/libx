@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-962-c3-lang-language-common-drafts",
+  "cycle": 962,
+  "startedAt": "2026-12-09T09:26:00Z",
+  "endedAt": "2026-12-09T09:39:11.833Z",
+  "result": "complete",
+  "phase": "C3 Language Common全14ページの日本語草稿と構造・表示検査",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3文書取り込み器", "unified / remark / parse5", "Astro"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_PROGRESS.json",
+      "sha256": "4f643528a39dfa2d1be517977b9204296653ba007a24cac8ae5be6cd2d3a3726"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_COMMON_DRAFTS.json",
+      "sha256": "3d07e0e4b5bc53aed9bf4aa7e38bd10f01f8c1a4e22b1d529960d21f17d9aebe"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "14ページの構造照合、英日32ページの再生成、64本文の表示、サイドバーと検索・言語切替",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_COMMON_DRAFTS.json",
+          "sha256": "3d07e0e4b5bc53aed9bf4aa7e38bd10f01f8c1a4e22b1d529960d21f17d9aebe"
+        }
+      ]
+    },
+    {
+      "name": "別工程の全文レビュー、固定版コンパイラー、外部PreviewとProduction",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "草稿14ページは配信対象外の案件ディレクトリへ保存。レビュー済み18ページの原稿を検証用の累積ビルドへ含めた。"
+  ],
+  "unresolved": [
+    "14草稿の全文レビューと残り23ページの翻訳・全文レビュー。外部Preview・本番公開・公開後照合。"
+  ],
+  "nextAction": "Language Common全14ページの草稿を別工程でレビューし、固定版で代表例を確認する。並行してmainの書式とリンク・共通レイアウトの既存不整合を解消し、初回C3の配信条件を整える。",
+  "resumeCondition": "LANGUAGE_COMMON_DRAFTS.jsonの14ページの入力・訳稿のハッシュと英日64本文の確認結果を引き継ぐ。初回7ページの正式候補は既存REVIEW_MANIFEST.jsonを参照する。"
+}
