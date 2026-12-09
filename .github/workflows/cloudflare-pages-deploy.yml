@@ -42,7 +42,8 @@ jobs:
     outputs:
       artifact-id: ${{ steps.upload-deployment.outputs.artifact-id }}
     runs-on: macos-latest
-    timeout-minutes: 30
+    # A cold integrated build and the full document checks can exceed 30 minutes.
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v6
