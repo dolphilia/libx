@@ -6,9 +6,11 @@ import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { reviewedPresentation } from '../../project-expansion/reviewed-presentation.mjs';
 const root = path.resolve(fileURLToPath(new URL('../../../', import.meta.url)));
 const require = createRequire(root + '/package.json');
 const parse = require('parse5');
+const presentation = reviewedPresentation(root);
 const note = 'docs/notes/document-import/gperf/3.3';
 const app = 'apps/gperf';
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -89,8 +91,8 @@ for (const p of review.pages) {
   assert.equal(p.status, 'passed');
   assert.equal(p.method, 'ai-content-review');
   assert.equal(p.separateReviewPass, true);
-  for (const role of ['source', 'canonical', 'translation'])
-    assert.equal(sha(p[role].path), p[role].sha256, p.id + ':' + role);
+  assert.equal(sha(p.source.path), p.source.sha256, p.id + ':source');
+  for (const role of ['canonical', 'translation']) presentation.read(p[role]);
 }
 const allFiles = (folder) =>
   fs

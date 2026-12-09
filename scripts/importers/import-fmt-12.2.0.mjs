@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse, serializeOuter } from 'parse5';
+import { reviewedPresentation } from '../project-expansion/reviewed-presentation.mjs';
 import { hashFile, describePath } from './safe-import-output.js';
 import { prepareImportBatch } from './batch-import-output.js';
 
@@ -334,14 +335,20 @@ export function generateCanonicalPages({
 
 export function importFmt({ root = repository, check = false, pandoc } = {}) {
   const pages = generateCanonicalPages({ root, pandoc });
-  const writePages = (directory) => {
+  const presentation = reviewedPresentation(root);
+  const documents = 'apps/fmt/src/content/docs/' + VERSION + '/en';
+  const appPages = pages.map((page) => ({
+    ...page,
+    content: presentation.preserve(documents + '/' + page.id, page.content),
+  }));
+  const writePages = (pages) => (directory) => {
     for (const page of pages) {
       const file = path.join(directory, page.id);
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, page.content);
     }
   };
-  const validate = (directory) => {
+  const validate = (pages) => (directory) => {
     assert.deepEqual(
       describePath(directory)
         .map((x) => x.path)
@@ -358,15 +365,15 @@ export function importFmt({ root = repository, check = false, pandoc } = {}) {
     outputs: [
       {
         kind: 'directory',
-        targetPath: path.join(app, 'src/content/docs', VERSION, 'en'),
-        generate: writePages,
-        validate,
+        targetPath: path.join(root, documents),
+        generate: writePages(appPages),
+        validate: validate(appPages),
       },
       {
         kind: 'directory',
         targetPath: path.join(root, NOTES, 'generated/canonical'),
-        generate: writePages,
-        validate,
+        generate: writePages(pages),
+        validate: validate(pages),
       },
       ...[
         ['source/doc/perf.svg', 'perf.svg'],

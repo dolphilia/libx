@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { parseFragment, serializeOuter } from 'parse5';
+import { reviewedPresentation } from '../project-expansion/reviewed-presentation.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'),
   notes = 'docs/notes/document-import/fmt/v12-2-0',
-  ev = 'docs/notes/project-expansion/runs/evidence/2026-10-03-239',
   walk = (n) => [n, ...(n.childNodes ?? []).flatMap(walk)],
   txt = (n) => n.value ?? (n.childNodes ?? []).map(txt).join(''),
   attr = (n, k) => n.attrs?.find((a) => a.name === k)?.value,
@@ -210,9 +210,11 @@ const targets = [
   notes + '/translations/ja/01-docs/03-api.md',
   'apps/fmt/src/content/docs/v12-2-0/ja/01-docs/03-api.md',
 ];
+const presentation = reviewedPresentation(root);
+const sha256 = crypto.createHash('sha256').update(output).digest('hex');
 for (const target of targets)
   assert.equal(
-    fs.readFileSync(root + '/' + target, 'utf8'),
+    presentation.read({ path: target, sha256 }),
     output,
     'SavedJapanese API differs from deterministic assembly: ' + target
   );
@@ -225,7 +227,7 @@ console.log(
     nestedLabels: 2,
     pre: 134,
     codeWhitespace: 'numeric entities; decoded text unchanged',
-    sha256: crypto.createHash('sha256').update(output).digest('hex'),
+    sha256,
     llmInvoked: false,
   })
 );

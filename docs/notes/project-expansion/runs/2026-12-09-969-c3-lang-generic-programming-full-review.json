@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-969-c3-lang-generic-programming-full-review",
+  "cycle": 969,
+  "startedAt": "2026-12-09T10:16:00Z",
+  "endedAt": "2026-12-09T10:24:51.048Z",
+  "result": "complete",
+  "phase": "C3 Generic Programming 6ページの全文レビュー・英日表示と公開前検査",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": [
+    "C3 Compiler 0.8.6 (macOS Arm64)",
+    "Astro / parse5",
+    "Markdownリンク検査",
+    "Git"
+  ],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/GENERIC_PROGRAMMING_DRAFTS.json",
+      "sha256": "e85d7ab9cfc9cad015855c11bc8863658d2d11bbcd95bb0910d3c056f7a9d6ec"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_COMMON_PROGRESS.json",
+      "sha256": "b36d257945b9010768bacba7eab054d298966e145ca10b8674a4d9cc95493d4c"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/GENERIC_PROGRAMMING_REVIEW_MANIFEST.json",
+      "sha256": "7fad06322c06db03433a05afdc7f07ee1ae76da580403f1e01a24a75366c53f9"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/GENERIC_PROGRAMMING_PROGRESS.json",
+      "sha256": "e3a803a46e925f857db94f770362c8090c79960ab7a79e64d8ad1e84f8bc8523"
+    },
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-969/QUALITY_GATE_CHECKS.json",
+      "sha256": "b4d26d07603ef6e5e6efc07b84eeb989f5f29ee7dbf55a9ad46649211a061e2e"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/compile-time.c3",
+      "sha256": "455d7fcc68ecca8b4843ac38b7782b396ccebd54daf83869830ec04faf9d77a0"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/reflection-and-any.c3",
+      "sha256": "48759981eda9ce9472283e1ca445b6671334024a67d08d9333380a0a49917e70"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/operators.c3",
+      "sha256": "ecbfa982fcb8d995c88d586f0c4a9d71dc32f23958c41bce8e4721152dd1a27c"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/non-generic-if.c3",
+      "sha256": "90bb9b45b5a564c5941ea16b3fc21542b724c2ab3c4dc9a792ea88c55042b5a1"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/ordinary-short-circuit.c3",
+      "sha256": "0b1a9fd836eb0f401f27b2de888856e30ad01b9985d166ac3b67ef6c5c7502b1"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "固定原文、6ページの英語定本・日本語訳、固定コンパイラーの代表例",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/GENERIC_PROGRAMMING_REVIEW_MANIFEST.json",
+          "sha256": "7fad06322c06db03433a05afdc7f07ee1ae76da580403f1e01a24a75366c53f9"
+        }
+      ]
+    },
+    {
+      "name": "英日76本文とリンク、アンカー、サイドバー、検索、言語切替、出典、404の対象ビルド",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/GENERIC_PROGRAMMING_PROGRESS.json",
+          "sha256": "e3a803a46e925f857db94f770362c8090c79960ab7a79e64d8ad1e84f8bc8523"
+        }
+      ]
+    },
+    {
+      "name": "全体相対リンク・整合性、fmt と gperf の専用コンテンツ検査",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-969/QUALITY_GATE_CHECKS.json",
+          "sha256": "b4d26d07603ef6e5e6efc07b84eeb989f5f29ee7dbf55a9ad46649211a061e2e"
+        }
+      ]
+    },
+    {
+      "name": "リポジトリ全体のCI、Cloudflare Pages Preview、本番公開と公開後照合",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "追加6ページはレビュー済み定本として main に保存。初回7ページの公開候補は公開条件が揃うまで隔離する。"
+  ],
+  "unresolved": [
+    "残り17ページの翻訳・レビュー、CI、外部プレビュー、本番公開、公開後照合。"
+  ],
+  "nextAction": "Language Rules 3ページから次の翻訳を進め、全体の書式・ランタイム・残る専用検査とCIを確認して初回7ページを配信候補に入れる。",
+  "resumeCondition": "GENERIC_PROGRAMMING_PROGRESS.jsonの38ページ分の本文・英日表示と、QUALITY_GATE_CHECKS.jsonの検査入力・旧証拠のハッシュを確認して再利用する。初回公開候補の英日7組は照合済み。"
+}

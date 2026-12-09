@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "scope": [
+    "07-generic-programming/anyinterfaces.md",
+    "07-generic-programming/compiletime.md",
+    "07-generic-programming/generics.md",
+    "07-generic-programming/macros.md",
+    "07-generic-programming/operator-overloading.md",
+    "07-generic-programming/reflection.md"
+  ],
+  "completedPages": 6,
+  "unreviewedPages": 0,
+  "previouslyReviewedPages": 32,
+  "reviewPass": "固定原文・英語定本・日本語草稿の全文を照合。コードブロックの内容と固定コンパイラーの代表例を別に確認。",
+  "pages": [
+    {
+      "id": "07-generic-programming/anyinterfaces.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:18:55.670Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/generic-programming/anyinterfaces.md.txt",
+        "sha256": "275640dfd146696d39023507734764756341ef1b8946112605cea2f6e21b29d5",
+        "coverage": [
+          [
+            1,
+            263
+          ]
+        ]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/07-generic-programming/anyinterfaces.md",
+        "sha256": "4e2c5c3592ecf80448c2f7b5432ce33b5bacb831183e2d9471e36c008c8725a1",
+        "coverage": [
+          [
+            1,
+            291
+          ]
+        ]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/07-generic-programming/anyinterfaces.md",
+        "sha256": "8288e170b150be6d5b6a9a6470775fbd5b0c3b2eca749e9015ba73bd5198220a",
+        "coverage": [
+          [
+            1,
+            266
+          ]
+        ]
+      },
+      "findings": [
+        "any の値と型、可変長引数、暗黙変換、実装と任意メソッド、サブタイプ、未実装のリフレクション呼び出しを照合。サブタイプ経由の呼び出し、実装なしの場合の検出、元の型の実行時照会を確認。"
+      ]
+    },
+    {
+      "id": "07-generic-programming/compiletime.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:18:55.670Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/generic-programming/compiletime.md.txt",
+        "sha256": "a57b1e9a2ebeb5fb5f5a4a472fcec749d2dcb0fa2d0ae825ffd0048f9889ba95",
+        "coverage": [
+          [
+            1,
+            469
+          ]
+        ]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/07-generic-programming/compiletime.md",
+        "sha256": "9f9c7d37251c57598dfe33cb6c57a051e5662d5593e199502594a869d230b70c",
+        "coverage": [
+          [
+            1,
+            528
+          ]
+        ]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/07-generic-programming/compiletime.md",
+        "sha256": "bf0efe3ac0c80606d2c337e344b45c94d1182f9bbb43fd2f43f95c31b520dac9",
+        "coverage": [
+          [
+            1,
+            511
+          ]
+        ]
+      },
+      "findings": [
+        "コンパイル時の値、条件・反復、最上位の宣言と評価順、組み込み機能各項目を照合。機能フラグ、条件付きフィールド、短絡による型検査の省略を確認。通常の最上位宣言の @if は非推奨の診断付きで受理されるため注記。"
+      ]
+    },
+    {
+      "id": "07-generic-programming/generics.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:18:55.670Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/generic-programming/generics.md.txt",
+        "sha256": "d630ebdb9fb69208d85ea869fe6f859c76d550626cef993da2ad122be8b0bc5f",
+        "coverage": [
+          [
+            1,
+            242
+          ]
+        ]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/07-generic-programming/generics.md",
+        "sha256": "498fb51f07b7c31d856ff95fb21e9ace840a96064d72064da89ab6748326dbdb",
+        "coverage": [
+          [
+            1,
+            258
+          ]
+        ]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/07-generic-programming/generics.md",
+        "sha256": "1373cffb85423c74ce55382f45b032373e56e27af519b63e3a286988ca76a6e2",
+        "coverage": [
+          [
+            1,
+            258
+          ]
+        ]
+      },
+      "findings": [
+        "型・定数のパラメーター、別名、具体化とモジュール内のグループ化、契約の伝播、ジェネリックメソッドを照合。型と定数を受け取る構造体に、両方の型からメソッドを呼び出した。"
+      ]
+    },
+    {
+      "id": "07-generic-programming/macros.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:18:55.670Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/generic-programming/macros.md.txt",
+        "sha256": "746e39d8344da5de4315a0c9ba8df2f2ee5d839be764311a61382a55940352b3",
+        "coverage": [
+          [
+            1,
+            479
+          ]
+        ]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/07-generic-programming/macros.md",
+        "sha256": "b40d1a8ec2daf2d332fbd80532d9135ac5c59e319e943b1ee7483f2df62e66f8",
+        "coverage": [
+          [
+            1,
+            531
+          ]
+        ]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/07-generic-programming/macros.md",
+        "sha256": "aa3c7436a25db0da865b3b8878a631e85b8ee7c230b40957ad55389760b92d61",
+        "coverage": [
+          [
+            1,
+            520
+          ]
+        ]
+      },
+      "findings": [
+        "Cとの比較9項目、最上位の評価制限、仮引数の記号、呼び出しと展開、末尾ブロック、未評価の可変長引数、型のないリストを照合。値交換、末尾ブロック、同一実引数の複数回評価を確認。"
+      ]
+    },
+    {
+      "id": "07-generic-programming/operator-overloading.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:18:55.670Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/generic-programming/operator-overloading.md.txt",
+        "sha256": "f9946e5b0c688d10223274e70afa5a45657166c804440a67def1dc996a629ac2",
+        "coverage": [
+          [
+            1,
+            217
+          ]
+        ]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/07-generic-programming/operator-overloading.md",
+        "sha256": "231c0baf40d52d685665e8999adcf978962eb8dd0f0b46dd80db12ac2ac6b10a",
+        "coverage": [
+          [
+            1,
+            248
+          ]
+        ]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/07-generic-programming/operator-overloading.md",
+        "sha256": "fa83a1078128eebdd9aac33ccb73de4bf57aae9918683285dbe7787f44564207",
+        "coverage": [
+          [
+            1,
+            222
+          ]
+        ]
+      },
+      "findings": [
+        "添字、要素の参照と代入、len と反復、対称・逆順、解決、複合代入、順序と比較を照合。末尾からの添字、参照と代入、反復、双方の数値演算、複合代入を確認。"
+      ]
+    },
+    {
+      "id": "07-generic-programming/reflection.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:18:55.670Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/generic-programming/reflection.md.txt",
+        "sha256": "30edb5ff1511b11fbaf9299ed800020c941e93a8c7125527c7a09396c3c77030",
+        "coverage": [
+          [
+            1,
+            523
+          ]
+        ]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/07-generic-programming/reflection.md",
+        "sha256": "bc8dac9e5ab504da33205c91732f287fa5ce5b0f49af45c31be5c8c265322480",
+        "coverage": [
+          [
+            1,
+            612
+          ]
+        ]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/07-generic-programming/reflection.md",
+        "sha256": "f714879263b2079e187fe51f7dc1c374e7048f953daa212b5fd13ddd3e5fe61c",
+        "coverage": [
+          [
+            1,
+            583
+          ]
+        ]
+      },
+      "findings": [
+        "型と値、実行時とコンパイル時の区別、型プロパティと関数、$defined の入力条件、$reflect のプロパティを照合。ジェネリック型の引数、メンバー、関数ポインターの仮引数の型と既定値、戻り値の型を確認。"
+      ]
+    }
+  ],
+  "compiler": {
+    "version": "0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "checks": [
+      {
+        "coverage": "型と定数のパラメーター、条件付きフィールド、条件付きコンパイル、マクロ",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/compile-time.c3",
+            "sha256": "455d7fcc68ecca8b4843ac38b7782b396ccebd54daf83869830ec04faf9d77a0",
+            "coverage": [
+              [
+                1,
+                51
+              ]
+            ]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "型・値のリフレクション、any とインターフェース、動的メソッドの継承",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/reflection-and-any.c3",
+            "sha256": "48759981eda9ce9472283e1ca445b6671334024a67d08d9333380a0a49917e70",
+            "coverage": [
+              [
+                1,
+                43
+              ]
+            ]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "コンテナーの演算子と反復、対称・逆順・複合代入の演算子",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/operators.c3",
+            "sha256": "ecbfa982fcb8d995c88d586f0c4a9d71dc32f23958c41bce8e4721152dd1a27c",
+            "coverage": [
+              [
+                1,
+                40
+              ]
+            ]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "ジェネリックでない最上位宣言の @if を非推奨の診断付きで受理",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/non-generic-if.c3",
+            "sha256": "90bb9b45b5a564c5941ea16b3fc21542b724c2ab3c4dc9a792ea88c55042b5a1",
+            "coverage": [
+              [
+                1,
+                4
+              ]
+            ]
+          }
+        ],
+        "result": "exit 0, deprecated"
+      },
+      {
+        "coverage": "&& の右辺に未定義の識別子がある場合のコンパイルエラー",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/generic-programming/ordinary-short-circuit.c3",
+            "sha256": "0b1a9fd836eb0f401f27b2de888856e30ad01b9985d166ac3b67ef6c5c7502b1",
+            "coverage": [
+              [
+                1,
+                9
+              ]
+            ]
+          }
+        ],
+        "result": "exit 1"
+      }
+    ]
+  }
+}

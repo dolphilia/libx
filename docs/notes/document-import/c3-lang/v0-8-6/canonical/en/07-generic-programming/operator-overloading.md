@@ -1,0 +1,248 @@
+---
+title: Operator Overloading
+description: Operator Overloading
+order: 36
+categoryOrder: 7
+licenseSource: c3-web
+documentContext: [{"kind":"source","html":"<p>Unofficial presentation of the C3 documentation snapshot dated 2026-12-08, referring to C3 0.8.6. <a href=\"https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/generic-programming/operator-overloading.md\">Fixed upstream source</a> · <a href=\"/docs/c3-lang/notices/C3-WEB-LICENSE.txt\">Original notice and MIT license</a></p>"}]
+---
+
+C3 has operator overloading for working with containers and for
+creating numerical types.
+
+<a id="source-overloads-for-containers"></a>
+
+## Overloads for containers
+
+<a id="source-element-at-operator"></a>
+
+### "Element at" operator `[]`
+
+Implementing `[]` allows a type to use the `my_type[<value>]` syntax:
+
+```text
+struct Foo
+{
+    double[] x;
+}
+
+fn double Foo.get(&self, sz i) @operator([])
+{
+    return self.x[i];
+}
+```
+
+It's possible to use any type as the argument, such as a string:
+
+```text
+fn double Bar.get(&self, String str) @operator([])
+{
+    return self.get_val_by_key(str);
+}
+```
+
+Only a single `[]` overload is allowed.
+
+<a id="source-element-ref-operator"></a>
+
+### "Element ref" operator `&[]`
+
+Similar to `[]`, the `&[]` operator returns a value for `&my_type[<value>]`, which may
+be retrieved in a different way. If this overload isn't defined, then `&my_type[<value>]` would
+be a syntax error.
+
+```text
+fn double* Foo.get_ref(&self, sz i) @operator(&[])
+{
+    return &self.x[i];
+}
+```
+
+<a id="source-element-set-operator"></a>
+
+### "Element set" operator `[]=`
+
+This operator, the assignment counterpart of `[]`, allows setting an element using `my_type[<index>] = <value>`.
+
+```text
+fn void Foo.set(&self, sz i, double new_val) @operator([]=)
+{
+    self.x[i] = new_val;
+}
+```
+
+<a id="source-len-operator"></a>
+
+### "len" operator
+
+Unlike the previous operator overloads, the "len" operator simply enables functionality
+which augments the `[]`-family of operators: you can use the "from end" syntax e.g `my_type[^1]` 
+to get the last element assuming the indexing uses integers.
+
+<a id="source-enabling-foreach"></a>
+
+### Enabling `foreach`
+
+In order to use a type with foreach, e.g. `foreach(d : foo)`, at a minimum, methods 
+with overloads for `[]` (`@operator([])`) and `len` (`@operator(len)`) need to be added. 
+If `&[]` is implemented, `foreach` by reference will be enabled (e.g. `foreach(double* &d : foo)`).
+
+```text
+fn double Foo.get(&self, sz i) @operator([])
+{
+    return self.x[i];
+}
+
+fn sz Foo.len(&self) @operator(len)
+{
+    return self.x.len;
+}
+
+fn void test(Foo f)
+{
+    // Print all elements in f
+    foreach (d : f)
+    {
+        io::printfn("%f", d);
+    }
+}
+```
+
+<a id="source-operator-overloading-for-numerical-types"></a>
+
+## Operator overloading for numerical types
+
+`+ - * / %` together with unary minus and plus, bit operators `^ | &` and `<< >>` are available for overloading
+numerical types. These overloads are limited to user-defined types.
+
+<a id="source-symmetric-and-reverse-operators"></a>
+
+### Symmetric and reverse operators
+
+For numerical types, `@operator_s` (defining a symmetric operator)
+and `@operator_r` (defining a reverse operator) are available.
+
+These are only available when matching different types. For example,
+defining `+` between a Complex number and a double can look like this:
+
+```text
+macro Complex Complex.add_double(self, double d) @operator_s(+)
+{
+    return self.add(complex_from_real(d));
+}
+```
+
+The above would match both "Complex + double" and "double + Complex",
+with the actual evaluation order of the arguments happening in 
+the expected order, meaning something like `get_double() + get_complex()`
+would always evaluate the arguments from left to right.
+
+As for `@operator_r`, it is useful in the case where the evaluation isn't symmetric:
+
+```text
+macro Complex Complex.double_sub_this(self, double d) @operator_r(-)
+{
+    return complex_from_real(d).sub(self);
+}
+```
+
+The above would define "double - Complex" but not "Complex - double".
+
+<a id="source-resolving-overloads"></a>
+
+### Resolving overloads
+
+Numerical operators that take more than one operator can be properly overloaded,
+so we can for example write a different `+` for adding Complex to int
+as opposed to "Complex + double".
+
+However, if "Complex + int" doesn't exist then the integer value will follow
+the normal conversion rules to implicitly cast it to a double!
+
+More formally the resolution works in this manner:
+
+1. Is there an exact match to the second argument? If so, then this is picked.
+2. Is there a way to match by implicitly casting the second argument? If there 
+is only one match, then this is picked. If there are multiple matches, then the operation is ambiguous and will be considered an error.
+
+```text
+struct Foo
+{
+    float a;
+}
+
+fn Foo Foo.minus_float(self, float f) @operator(-) => { .a = self.a - f };
+fn Foo Foo.minus_double(self, double d) @operator(-) => { .a = self.a - d };
+
+fn void main()
+{
+    Foo x = { 1.0f };
+    Foo y = { 2.2f };
+    Foo zf = x - 2.0f; // Uses Foo.minus_float
+    Foo zi = x - 2;    // ERROR: Ambiguous, implicitly cast value matches both overloads.
+}
+
+```
+<a id="source-bitstructs-and-bit-operations"></a>
+
+### Bitstructs and bit operations
+
+As a special rule, bitstructs may not overload `^ & |`, as these operations are already
+defined on bitstructs.
+
+<a id="source-combined-assignment-operators"></a>
+
+### Combined assignment operators
+
+If `+` is defined for a type, then `+=` is defined as well, and similarly for the
+other operators. However, it is also possible to explicitly override the combined assignment
+operators to optimize those cases.
+
+```text
+struct Foo
+{
+    int a;
+}
+
+fn Foo Foo.add(self, Foo other) @operator(+) => { .a = self.a + other.a };
+fn Foo Foo.add_self(&self, Foo other) @operator(+=)
+{
+    self.a += other.a;
+    return *self;
+}
+
+fn void main()
+{
+    Foo x = { 1 };
+    Foo y = { 2 };
+    Foo z = x + y; // Uses Foo.add
+    x += y;        // Uses Foo.add_self
+}
+```
+
+<a id="source-operator-overloading-for"></a>
+
+## Operator overloading for `==`
+
+Overloading `==` is, like overloading arithmetic operators, only allowed on user-defined types.
+
+<a id="source-operator-overloading-for_1"></a>
+
+## Operator overloading for `<` 
+
+If `<` and `==` are implemented, then the type supports all ordering operations: `< <= == != >= >`.
+
+> **Note**
+>
+>
+> **Some words of caution**
+>
+> Operator overloading should always be written to behave in the same manner
+> as the operators behave when used with builtin types. For example: `+` should be used for addition, not concatenation. `<<` should be used for left bitshift, not to append values to an array or print things to `stdout`.
+>
+> Violating the expected behaviour of operators is why operator overloading
+> is often frowned upon despite its usefulness. Operator overloading that
+> follows expectations can make the code clearer and easier to read. Violating
+> expectations on the other hand obfuscates the code and makes it harder to
+> read and understand and hence also harder to safely share and reuse. It is 
+> bad style and poor taste.

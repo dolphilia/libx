@@ -6,11 +6,12 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import renderer from './render-man.cjs';
 import { prepareImportBatch } from '../../importers/batch-import-output.js';
+import { reviewedPresentation } from '../../project-expansion/reviewed-presentation.mjs';
 const root = fileURLToPath(new URL('../../../', import.meta.url)),
   req = createRequire(root + '/package.json'),
   parse = req('parse5'),
   note = 'docs/notes/document-import/gperf/3.3',
-  app = root + '/apps/gperf',
+  app = 'apps/gperf',
   sha = (s) => createHash('sha256').update(s).digest('hex'),
   abs = (p) => path.join(root, p),
   check = process.argv.includes('--check');
@@ -19,13 +20,18 @@ const manifest = JSON.parse(fs.readFileSync(abs(note + '/SOURCE_MANIFEST.json'))
 for (const x of [...manifest.files, manifest.archive])
   assert.equal(sha(fs.readFileSync(abs(x.path))), x.sha256, x.path);
 const prepared = [];
+const presentation = reviewedPresentation(root);
 const emit = (p, s) =>
   prepared.push({
     kind: 'file',
-    targetPath: p,
+    targetPath: abs(p),
     generate: (target) => fs.writeFileSync(target, s),
     validate: (target) => assert.equal(fs.readFileSync(target, 'utf8'), s),
   });
+const emitDocument = (locale, id, markdown) => {
+  const target = app + '/src/content/docs/v3-3/' + locale + '/' + id;
+  emit(target, presentation.preserve(target, markdown));
+};
 const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;'),
   src = (n) => fs.readFileSync(abs(note + '/sources/gperf-3.3/' + n), 'utf8');
 const raw = src('doc/gperf.html'),
@@ -176,7 +182,7 @@ for (const x of outputs) {
     x.body +
     '\n</div>\n' +
     x.appendix;
-  emit(app + '/src/content/docs/v3-3/en/' + x.id, md);
+  emitDocument('en', x.id, md);
   headingMap['v3-3/en/' + x.id.replace(/\.md$/, '')] = walk(parse.parseFragment(x.body))
     .filter((n) => /^h[1-6]$/.test(n.tagName || ''))
     .flatMap((n) => {
@@ -216,7 +222,7 @@ for (const x of [
     x.body +
     '\n</div>\n' +
     x.appendix;
-  emit(app + '/src/content/docs/v3-3/ja/' + x.id, md);
+  emitDocument('ja', x.id, md);
   headingMap['v3-3/ja/' + x.id.replace(/\.md$/, '')] = walk(parse.parseFragment(x.body))
     .filter((n) => /^h[1-6]$/.test(n.tagName || ''))
     .flatMap((n) => {

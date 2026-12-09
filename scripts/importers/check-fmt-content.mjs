@@ -5,9 +5,11 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import { reviewedPresentation } from '../project-expansion/reviewed-presentation.mjs';
 import { importFmt, readLockedInputs, NOTES, VERSION } from './import-fmt-12.2.0.mjs';
 import { hashFile } from './safe-import-output.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const presentation = reviewedPresentation(root);
 const abs = (p) => path.join(root, p),
   walk = (n) => [n, ...(n.childNodes ?? []).flatMap(walk)],
   attr = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
@@ -65,12 +67,14 @@ for (const p of manifest.pages) {
   for (const [lang, role] of [
     ['en', 'canonical'],
     ['ja', 'translation'],
-  ])
-    assert.equal(
-      hashFile(abs(`apps/fmt/src/content/docs/${VERSION}/${lang}/${p.id}`)),
-      p[role].sha256,
-      'App/notes byte match'
-    );
+  ]) {
+    const manuscript = p[role];
+    const page = presentation.read({
+      path: `apps/fmt/src/content/docs/${VERSION}/${lang}/${p.id}`,
+      sha256: manuscript.sha256,
+    });
+    assert.equal(page, fs.readFileSync(abs(manuscript.path), 'utf8'), 'App/notes byte match');
+  }
   checked.push(p.id);
 }
 const run = (script, args = []) => {

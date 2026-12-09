@@ -7,6 +7,22 @@ import { parseFragment } from 'parse5';
 
 const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, '..');
+const snapshotDirectories = [
+  'docs/notes/project-expansion/runs/evidence/',
+  'docs/notes/project-expansion/research/',
+  'docs/notes/document-import/awesome/editorial/evidence/',
+  'docs/notes/document-import/fmt/v12-2-0/source/',
+  'docs/notes/document-import/glfw/v3-5-1/maintenance-2026-10-01/source/',
+  'docs/notes/document-import/spdlog/v1-17-0/sources/',
+  'docs/notes/document-import/xxhash/v0-8-4/sources/',
+  'docs/notes/document-import/zstd/v1-5-7/source/',
+];
+const upstreamReadmes = new Set([
+  'docs/notes/document-import/cjson/v1-7-19/source/README.md',
+  'docs/notes/document-import/ninja/v1-13-2/source/README.md',
+]);
+const partialXxhashSpecification =
+  /^docs\/notes\/document-import\/xxhash\/v0-8-4\/drafts\/ja\/08-doc-xxhash_spec\.(?:prefix|through-(?:large|medium|small|xxh3-overview|xxh64))\.md$/;
 
 function collectMarkdownFiles(directory) {
   const files = [];
@@ -59,7 +75,11 @@ export function collectAnchors(filePath) {
     const sourceId = line.match(/^\s*<!--libx-source-heading:([A-Za-z0-9_.:-]+)-->\s*$/)?.[1];
     const nextBlock = sourceId ? lines.slice(index + 1).find((next) => next.trim()) : null;
     if (sourceId && /^\s{0,3}#{1,6}\s+/.test(nextBlock ?? '')) anchors.add(sourceId);
-    const heading = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/)?.[1];
+    const atx = line.match(/^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$/)?.[1];
+    const setext = /^ {0,3}(?:=+|-+)\s*$/.test(lines[index + 1] ?? '')
+      ? line.match(/^ {0,3}([\p{L}\p{N}].*?)\s*$/u)?.[1]
+      : null;
+    const heading = atx ?? setext;
     if (!heading) continue;
 
     const baseSlug = githubSlug(heading);
@@ -104,7 +124,9 @@ export function checkFile(filePath) {
       fragmentContext = path.resolve(path.dirname(filePath), context.target);
       const assembled = segments.map((segment) => fs.readFileSync(segment, 'utf8')).join('');
       if (assembled !== fs.readFileSync(fragmentContext, 'utf8')) {
-        return [{ line: 1, target: context.target, reason: '分割草稿の結合が参照先の全文と一致しません' }];
+        return [
+          { line: 1, target: context.target, reason: '分割草稿の結合が参照先の全文と一致しません' },
+        ];
       }
     }
   }
@@ -150,9 +172,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     path.join(repositoryRoot, 'README.md'),
     ...collectMarkdownFiles(path.join(repositoryRoot, 'docs')),
   ].filter((filePath) => {
-    // Preserve upstream's frozen #Vcpkg; canonical and published links are checked
-    // by the dedicated cJSON source and rendered validators.
-    return path.relative(repositoryRoot, filePath) !== 'docs/notes/document-import/cjson/v1-7-19/source/README.md';
+    // Archived captures preserve links in their original context. Check the
+    // maintained documents built from those captures in their own context.
+    const relative = path.relative(repositoryRoot, filePath).split(path.sep).join('/');
+    // Historical cumulative xxHash drafts only contain the chapters reached at
+    // each checkpoint. The full audited translation contains the whole TOC.
+    return (
+      !upstreamReadmes.has(relative) &&
+      !partialXxhashSpecification.test(relative) &&
+      !snapshotDirectories.some((prefix) => relative.startsWith(prefix))
+    );
   });
   const failures = markdownFiles.flatMap((filePath) =>
     checkFile(filePath).map((failure) => ({ filePath, ...failure }))

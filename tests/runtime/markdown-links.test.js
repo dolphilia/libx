@@ -14,6 +14,9 @@ test('HTML id and named anchors are checked with exact case and duplicate headin
     [
       '# Heading',
       '# Heading',
+      'XXH64 Algorithm Description',
+      '-------------------------',
+      '',
       '<span class="anchor" id="source-PUGIXML_API"></span>',
       "<a name='legacy'></a>",
       '<!-- <span id="comment"></span> -->',
@@ -23,6 +26,7 @@ test('HTML id and named anchors are checked with exact case and duplicate headin
       '```',
       '<pre><code>&lt;span id="escaped-code"&gt;</code></pre>',
       '[explicit](#source-PUGIXML_API) [named](#legacy) [duplicate](#heading-1)',
+      '[setext](#xxh64-algorithm-description)',
       '[wrong case](#source-pugixml_api) [missing](#absent)',
     ].join('\n')
   );
@@ -41,13 +45,26 @@ test('source heading markers need an adjacent heading and cannot come from liter
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'libx-source-heading-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const file = path.join(dir, 'page.md');
-  fs.writeFileSync(file, [
-    '<!--libx-source-heading:Macro_reference-->', '', '# 日本語見出し',
-    '<!--libx-source-heading:orphan-->', '', 'not a heading',
-    '```md', '<!--libx-source-heading:literal-->', '# Code', '```',
-    '[valid](#Macro_reference) [wrong](#macro_reference) [orphan](#orphan) [code](#literal)',
-  ].join('\n'));
-  assert.deepEqual(checkFile(file).map((x) => x.target), ['#macro_reference', '#orphan', '#literal']);
+  fs.writeFileSync(
+    file,
+    [
+      '<!--libx-source-heading:Macro_reference-->',
+      '',
+      '# 日本語見出し',
+      '<!--libx-source-heading:orphan-->',
+      '',
+      'not a heading',
+      '```md',
+      '<!--libx-source-heading:literal-->',
+      '# Code',
+      '```',
+      '[valid](#Macro_reference) [wrong](#macro_reference) [orphan](#orphan) [code](#literal)',
+    ].join('\n')
+  );
+  assert.deepEqual(
+    checkFile(file).map((x) => x.target),
+    ['#macro_reference', '#orphan', '#literal']
+  );
 });
 
 test('split drafts check fragments against a byte-identical assembled document', (t) => {
@@ -58,10 +75,17 @@ test('split drafts check fragments against a byte-identical assembled document',
   fs.writeFileSync(path.join(dir, 'first.md'), first);
   fs.writeFileSync(path.join(dir, 'last.md'), last);
   fs.writeFileSync(path.join(dir, 'whole.md'), first + last);
-  fs.writeFileSync(path.join(dir, 'link-context.json'), JSON.stringify({
-    target: 'whole.md', segments: ['first.md', 'last.md'],
-  }));
-  assert.deepEqual(checkFile(path.join(dir, 'first.md')).map((x) => x.target), ['#absent']);
+  fs.writeFileSync(
+    path.join(dir, 'link-context.json'),
+    JSON.stringify({
+      target: 'whole.md',
+      segments: ['first.md', 'last.md'],
+    })
+  );
+  assert.deepEqual(
+    checkFile(path.join(dir, 'first.md')).map((x) => x.target),
+    ['#absent']
+  );
   fs.appendFileSync(path.join(dir, 'last.md'), 'changed');
   assert.match(checkFile(path.join(dir, 'first.md'))[0].reason, /結合.*一致しません/);
 });
