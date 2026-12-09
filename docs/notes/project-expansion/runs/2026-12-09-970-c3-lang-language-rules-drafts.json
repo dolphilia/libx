@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-970-c3-lang-language-rules-drafts",
+  "cycle": 970,
+  "startedAt": "2026-12-09T10:24:00Z",
+  "endedAt": "2026-12-09T10:28:55.897Z",
+  "result": "complete",
+  "phase": "C3 Language Rulesの日本語草稿と構造・表示検査",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3文書取り込み器", "unified / remark / parse5", "Astro"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/GENERIC_PROGRAMMING_PROGRESS.json",
+      "sha256": "b1684e0ad6afcef33c1288c2c6dd1099704ae287ea43ed86a99c60a251fe4764"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_DRAFTS.json",
+      "sha256": "558559d1a0c4865f0c76202cc654455c439f1edcce08c87bd77eb795571abee5"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "3草稿の構造照合、英日41ページの再生成、82本文の表示・リンク",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_DRAFTS.json",
+          "sha256": "558559d1a0c4865f0c76202cc654455c439f1edcce08c87bd77eb795571abee5"
+        }
+      ]
+    },
+    {
+      "name": "別工程の全文レビュー、コンパイラー検証、外部プレビュー、本番公開",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "草稿3ページを配信対象外の案件ディレクトリに保存し、レビュー済み38ページと合わせて表示を検査。"
+  ],
+  "unresolved": [
+    "3草稿の全文レビュー、残り14ページの翻訳・レビュー、外部プレビュー、本番公開と公開後照合。"
+  ],
+  "nextAction": "Language Rules 3草稿の全文照合と固定版コンパイラーの検証を行う。初回7ページに向けてmainの書式、ランタイム、残る専用検査を解消する。",
+  "resumeCondition": "LANGUAGE_RULES_DRAFTS.json の原文と訳稿ハッシュ・英日82本文のビルドを確認して再利用。GENERIC_PROGRAMMING_PROGRESS.json までの38件はレビュー済み。"
+}
