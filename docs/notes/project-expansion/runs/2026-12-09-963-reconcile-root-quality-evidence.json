@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-963-reconcile-root-quality-evidence",
+  "cycle": 963,
+  "startedAt": "2026-12-09T09:35:00Z",
+  "endedAt": "2026-12-09T09:43:10.817Z",
+  "result": "complete",
+  "phase": "配信の静的検査で固定原資料と実行証拠を保持する設定の調整",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["ESLint 8.57.1", "Prettier 3.5.3", "TypeScript", "Git", "SHA-256"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_RESTORATION_VALIDATION.json",
+      "sha256": "7a4c9566c40e055490357d75969f84d2901c552fac3dff82eddff8f4c6b01ac5"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_COMMON_DRAFTS.json",
+      "sha256": "3d07e0e4b5bc53aed9bf4aa7e38bd10f01f8c1a4e22b1d529960d21f17d9aebe"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/ROOT_QUALITY_RECOVERY.json",
+      "sha256": "71b75936359bd75e252675885f76fc534ea5fa57bf719a424f971e535875601f"
+    },
+    {
+      "path": ".eslintignore",
+      "sha256": "3e5926e0331f53ad7ca10616dcb9fbf0ea0754dc87c3b4fbb123ac185de3a28b"
+    },
+    {
+      "path": ".prettierignore",
+      "sha256": "1f4a827197617aef986d381f55329bbc4984f97658e1bf9176037cbe334a6977"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "ルートLintエラー0件、型検査7パッケージ、台帳エラー0件",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/ROOT_QUALITY_RECOVERY.json",
+          "sha256": "71b75936359bd75e252675885f76fc534ea5fa57bf719a424f971e535875601f"
+        }
+      ]
+    },
+    {
+      "name": "Prettier全体検査、gperfの定本のレビュー証拠照合、fmt英語定本の再生成",
+      "status": "failed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/ROOT_QUALITY_RECOVERY.json",
+          "sha256": "71b75936359bd75e252675885f76fc534ea5fa57bf719a424f971e535875601f"
+        }
+      ]
+    },
+    {
+      "name": "GitHub全体CI、外部PreviewとProduction",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "固定資料とレビュー記録はバイト列を保存する。Libxの実装に対するLint・書式・型の検査、専用の内容・台帳検査を継続する。"
+  ],
+  "unresolved": [
+    "Prettierの警告1321ファイル、既存のgperf定本ハッシュとfmt英語再生成の不一致、ルートMarkdownリンクとレイアウトの残件。外部Previewと本番公開は未実施。"
+  ],
+  "nextAction": "残っている書式警告を、正規の実装と固定資料の由来から確認する。gperfの定本とレビュー根拠を照合し、fmtの固定版再生成差分を調べる。C3はLanguage Common全14ページの別工程レビューへ進む。",
+  "resumeCondition": "ROOT_QUALITY_RECOVERY.jsonの検査結果とLANGUAGE_COMMON_DRAFTS.jsonの原文・草稿のハッシュを引き継ぐ。"
+}

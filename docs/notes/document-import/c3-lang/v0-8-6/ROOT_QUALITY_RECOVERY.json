@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "configurations": [
+    {
+      "path": ".eslintignore",
+      "sha256": "3e5926e0331f53ad7ca10616dcb9fbf0ea0754dc87c3b4fbb123ac185de3a28b"
+    },
+    {
+      "path": ".prettierignore",
+      "sha256": "1f4a827197617aef986d381f55329bbc4984f97658e1bf9176037cbe334a6977"
+    }
+  ],
+  "scope": "静的検査から固定証拠と原資料を除外し、取得・レビュー時のバイト列を保持。実行コードや配信本文を変更せず、台帳検査とコンテンツ検査は継続して実施。",
+  "checks": {
+    "eslint": {
+      "status": "passed",
+      "version": "8.57.1",
+      "baselineErrors": 821,
+      "errors": 0,
+      "warnings": 1
+    },
+    "typecheck": {
+      "status": "passed",
+      "command": "pnpm typecheck",
+      "projects": 7
+    },
+    "prettier": {
+      "status": "failed",
+      "version": "3.5.3",
+      "before": {
+        "styleWarnings": 6462,
+        "htmlSyntaxErrors": 94
+      },
+      "after": {
+        "styleWarnings": 1321,
+        "htmlSyntaxErrors": 0
+      }
+    },
+    "operationsLedger": {
+      "status": "passed",
+      "errors": 0
+    },
+    "gperfContent": {
+      "status": "failed",
+      "check": "翻訳レビューの英語定本ハッシュ",
+      "path": "apps/gperf/src/content/docs/v3-3/en/01-guide/01-user-guide.md",
+      "expectedSHA256": "2f4dfe30ffa47fe858a77045f63352675fb2f4b292b7a7083844595fd14dc6dd",
+      "observedSHA256": "13470bd1bf990c893b4ce0d7ba936847a2c26850151c637ffea212196793e8af",
+      "observedUnchangedSince": "59db01f1714da0a3699e7068b58c795b2e99b448",
+      "alsoIdenticalToProductionCommit": "d9339d5a67c732681efc007d50fa05847c448795"
+    },
+    "fmtContent": {
+      "status": "failed",
+      "command": "node scripts/importers/check-fmt-content.mjs",
+      "verifiedTool": "Pandoc 3.8.3",
+      "reason": "English regeneration mismatch"
+    }
+  },
+  "remaining": [
+    "その他の取り込み証拠とリポジトリ実装の書式検査を確認する。",
+    "既存のgperf定本とレビュー証拠、fmtの英語再生成、ルートMarkdownリンク、レイアウトの不整合を解消する。",
+    "全体品質検査の合格後にC3初回範囲の外部Preview、本番、公開後照合を進める。"
+  ]
+}
