@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-992-c3-lang-all-docs-published",
+  "cycle": 992,
+  "startedAt": "2026-12-09T16:45:22Z",
+  "endedAt": "2026-12-09T18:01:40.985Z",
+  "phase": "C3 公式Docs全55ページの本番公開と確認",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["GitHub Actions", "Cloudflare Pages", "Node.js", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+      "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_PUBLICATION.json",
+      "sha256": "e2e40117ecc6af8f7f103bbba089638d0625a7984886170517ba820312bfcec0"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_CHECK_AFTER_PUBLICATION.json",
+      "sha256": "5859dd7576eac9227a6be9f24e9b88c930e6deaca3d01c5c14bceb78917e83b0"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "同じmainコミットとCloudflare Pages Preview、本番デプロイIDの照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_PUBLICATION.json",
+          "sha256": "e2e40117ecc6af8f7f103bbba089638d0625a7984886170517ba820312bfcec0"
+        }
+      ]
+    },
+    {
+      "name": "公開先の英日全本文と固定原典、検索・サイドバー、入口、404を照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_PUBLICATION.json",
+          "sha256": "e2e40117ecc6af8f7f103bbba089638d0625a7984886170517ba820312bfcec0"
+        }
+      ]
+    },
+    {
+      "name": "公開後の公式文書と安定版コンパイラーの確認",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_CHECK_AFTER_PUBLICATION.json",
+          "sha256": "5859dd7576eac9227a6be9f24e9b88c930e6deaca3d01c5c14bceb78917e83b0"
+        }
+      ]
+    }
+  ],
+  "decisions": ["全55ページの公開範囲を継続運用の基準として登録した。"],
+  "unresolved": [],
+  "nextAction": "必要に応じて上流の文書コミットとコンパイラー安定版を別々に照合する。対象入力の変更を検出したときだけ次の取り込みを開始する。",
+  "resumeCondition": "FULL_DOCS_PUBLICATION.jsonとUPSTREAM_CHECK_AFTER_PUBLICATION.jsonを基準にする。旧版は保持する。"
+}

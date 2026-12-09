@@ -2,9 +2,9 @@
 
 POLICY・CANDIDATES・OPERATIONSと実ファイルから生成。既存公開済みサイト数と今回のverified件数は別集計。
 
-- 検証済み: 44件 / 今回の公開済み: 42件 / 公開待ち: 2件
+- 検証済み: 44件 / 今回の公開済み: 43件 / 公開待ち: 1件
 - 作業中: 1件（新規0件） / 長期保留作業: 0件 / 候補保留: 1件
-- eligible待機: 0件 / 新規着手: 停止
+- eligible待機: 0件 / 新規着手: 可能
 - 作業方針: 保守優先
 - 表示保守の対応証拠: 2件。旧全文レビューを保持し、現行本文の復元・配置・表現を別に検査。
 - 台帳・実ファイル照合: 合格
@@ -57,7 +57,7 @@ POLICY・CANDIDATES・OPERATIONSと実ファイルから生成。既存公開済
 | gnu-sed / v4-10 / update | verified | verified | 目標状態pausedを確認して作業・Production公開を停止。再開指示後、951 ci.mjs statusでPreview37559889476を確認し、実artifact/65原稿816kit/HTTP/404/native検査→record-preview→CASexpected a472de9bb4ab0de176439f4a4d96fcafc2542b0cでProduction→公開後確認と保存。第6章953は7英日56単位の草稿レビュー済み、隔離65定本workspaceと未実行生成器を準備。第5章公開後確認までは第6章生成器を実行しない。 目標状態pausedを確認して作業・Production公開を停止。再開指示後、951 ci.mjs statusでPreview37559889476を確認し、実artifact/65原稿816kit/HTTP/404/native検査→record-preview→CASexpected a472de9bb4ab0de176439f4a4d96fcafc2542b0cでProduction→公開後確認と保存。第6章953は7英日56単位の草稿レビュー済み、隔離65定本workspaceと未実行生成器を準備。第5章公開後確認までは第6章生成器を実行しない。 |
 | gnu-sed / v4-10 / update | source-locked | source-locked | 953:GNU sed4.10第6章全文7英日/1947語/56単位・11pre・脚注8を配信除外で保存し、別パス全文レビュー済み。原文TODO・静的例・原コメントを保持。箇条書き内preを完全literal tokenで保持し全11pre一致。950本番公開後確認と951第5章正式化を優先。第6章正式化は第5章公開後の65定本基準から、14追加原稿・注記・原稿キット・独立再生成・対象統合確認へ。 953:GNU sed4.10第6章全文7英日/1947語/56単位・11pre・脚注8を配信除外で保存し、別パス全文レビュー済み。原文TODO・静的例・原コメントを保持。箇条書き内preを完全literal tokenで保持し全11pre一致。950本番公開後確認と951第5章正式化を優先。第6章正式化は第5章公開後の65定本基準から、14追加原稿・注記・原稿キット・独立再生成・対象統合確認へ。 |
 | c3-lang / v0-8-6 / new | verified | verified | 全55ページの統合候補をmainに保存し、Previewと同じコミットで本番と公開後確認を行う。 初回7ページが公開済み。FULL_DOCS_RELEASE_VERIFICATION.jsonの対象・レビュー・本文SHAとGitHub mainを照合して全範囲の公開を続ける。 |
-| c3-lang / v0-8-6 / update | verified | verified | 同じmainコミットの本番ワークフローを完了まで確認し、公開ドメインと固有配信URLで英日110本文を確認する。公開後に継続運用の基準を登録する。 FULL_DOCS_PREVIEW_PUBLICATION_CHECK.jsonのPreview照合、ジョブ結果および本番ワークフローのコミットを突き合わせる。 |
+| c3-lang / v0-8-6 / update | verified | verified | 必要に応じて上流の文書コミットとコンパイラー安定版を別々に照合する。対象入力の変更を検出したときだけ次の取り込みを開始する。 FULL_DOCS_PUBLICATION.jsonとUPSTREAM_CHECK_AFTER_PUBLICATION.jsonを基準にする。旧版は保持する。 |
 
 ## 登録済みの既存文書
 
@@ -92,6 +92,7 @@ POLICY・CANDIDATES・OPERATIONSと実ファイルから生成。既存公開済
 | gnu-gzip | v1-15 | 未実施 | 925:GNU gzip1.15Top+完全第1〜7章8英日/全文review8・84単位、15pre/6VAR、17編集原稿/11原入力/593再生成ZIPを限定d192c99で統合Pages公開・公開後確認。全5614artifact・HTTP176・検索/日英/版/原典/404合格。有効な922–924証拠再利用。 |
 | gnu-time | v1-10 | 未実施 | 932:GNU Time1.10原文3・訳3/111単位全文review/7編集原稿/522再生成ZIPを限定70a733878で統合Pages本番46d5e609公開・公開後確認。5663artifact、267配信、CAS保護、未説明差分0。 |
 | gnu-ed | v1-22-6 | 未実施 | 936:全12英日ガイド/196単位+15説明コメント/25定本/589原稿キットを限定1ad5ec225で本番78634eae公開・公開後確認。5745artifact、307配信/CAS/404/言語切替合格・未説明差分0。 |
+| c3-lang | v0-8-6 | 2026-12-09T18:01:40.808Z | 公式サイドバーDocs 55ページを公開済み。初回・全範囲のデプロイ証拠、各ページの全文レビューと対応、上流確認は取込記録を参照する。 |
 
 ## 候補
 
