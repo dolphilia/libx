@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-964-reconcile-canonical-doc-layout-format",
+  "cycle": 964,
+  "startedAt": "2026-12-09T09:45:00Z",
+  "endedAt": "2026-12-09T09:55:09.057Z",
+  "result": "complete",
+  "phase": "共通文書レイアウトの書式の統一と配信成果物の同一性検証",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["Prettier 3.5.3", "Astro", "parse5", "Node.js 24.23.0", "pnpm 10.10.0"],
+  "inputs": [
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-10-07-948/PRESENTATION_AND_HISTORY_BINDINGS.json",
+      "sha256": "642d585e790f262355637b93e12334435d65674fa74bc211abc29d1c34dadbda"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-964/LAYOUT_FORMAT_BINDINGS.json",
+      "sha256": "8c08d909d58c70821536b9ba7c35f4e0bc3b14946ef9917e5baec8d5e36a275d"
+    },
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-964/LAYOUT_FORMAT_VERIFICATION.json",
+      "sha256": "e05bd50bb188b664de4a47c7c892e7f5e6db97a0793de9e3b9865d030decae55"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "レイアウト同期144ファイル、8ランタイムテスト、44プロジェクトの統合と13スモークテスト",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-964/LAYOUT_FORMAT_VERIFICATION.json",
+          "sha256": "e05bd50bb188b664de4a47c7c892e7f5e6db97a0793de9e3b9865d030decae55"
+        }
+      ]
+    },
+    {
+      "name": "文書4105ルートの存在、3904本文の表示テキスト、ID・リンク・出典種別の前後一致",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-964/LAYOUT_FORMAT_VERIFICATION.json",
+          "sha256": "e05bd50bb188b664de4a47c7c892e7f5e6db97a0793de9e3b9865d030decae55"
+        }
+      ]
+    },
+    {
+      "name": "全体CI、外部Preview、本番公開",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "同期の不一致16件が書式のみであることを確認し、テンプレートと配信先を同じ書式へ統一した。公開済み文書と過去の表示保守証拠は保持した。"
+  ],
+  "unresolved": [
+    "全体の書式、Markdownリンク、既存の専用コンテンツ検査、C3の外部プレビュー・本番公開。"
+  ],
+  "nextAction": "C3の公開を妨げる残りの静的検査と既存の内容・台帳整合性を解消する。C3の言語の主要機能14ページのレビュー結果を保存する。",
+  "resumeCondition": "LAYOUT_FORMAT_VERIFICATION.jsonのテンプレート同期144ファイル、統合44プロジェクト、4105ルートの同一性を再利用する。"
+}
