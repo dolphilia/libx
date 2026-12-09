@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-954-c3-lang-source-lock-and-selection",
+  "cycle": 954,
+  "startedAt": "2026-12-09T07:43:00+00:00",
+  "endedAt": "2026-12-09T07:49:38.549Z",
+  "result": "complete",
+  "phase": "固定・定本化試作・採用",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": [
+    "GitHubの固定コミットとGit tree",
+    "node scripts/importers/import-c3-lang.mjs",
+    "Astro Markdownとparse5",
+    "scripts/project-expansion/ledger.mjs"
+  ],
+  "inputs": [
+    {
+      "path": "docs/plans/C3_LANG_DOCUMENT_IMPORT_AND_TRANSLATION_PLAN.md",
+      "sha256": "c489f39010f2c03b65505bcad394b5471fcbd0f5b4fd586c8b05766d76193118"
+    },
+    {
+      "path": "docs/notes/project-expansion/POLICY.json",
+      "sha256": "9dea0fd70f4dfb4a62479448b307c547d918ca2b9d79716f934ce9bee4eec440"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+      "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/CANONICAL_TRIAL.json",
+      "sha256": "6a33733c49ae614a895113b1d51d12c384234d8732f2b37e7508d40b7ad5ff20"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SELECTION.md",
+      "sha256": "839c37ff01a78176f327665baff882d15258ad1509e063ca94205982d9b2b4da"
+    }
+  ],
+  "discoveryIds": ["c3-lang"],
+  "detailIds": ["c3-lang"],
+  "newOperationIds": [
+    "c3-lang:v0-8-6:50a0c26649518c1bf4ced6722edfc9486af9293a182bc3435ef4a66c9b485307"
+  ],
+  "checks": [
+    {
+      "name": "固定原文55ページと補助入力59ファイル",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+          "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+          "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+        }
+      ]
+    },
+    {
+      "name": "定本再生成と55ページのAstro Markdown表示・内部参照205件",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/CANONICAL_TRIAL.json",
+          "sha256": "6a33733c49ae614a895113b1d51d12c384234d8732f2b37e7508d40b7ad5ff20"
+        }
+      ]
+    },
+    {
+      "name": "採用条件6件・加重71点・選定照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SELECTION.md",
+          "sha256": "839c37ff01a78176f327665baff882d15258ad1509e063ca94205982d9b2b4da"
+        }
+      ]
+    },
+    {
+      "name": "日本語全文レビュー・統合ビルド・公開後確認",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": ["公式Docs55ページを対象にC3を採用し、初回7ページを登録した。"],
+  "unresolved": [
+    "初回7ページのアプリ統合・日本語訳・別工程全文レビュー・公開。残48ページの翻訳と検証。"
+  ],
+  "nextAction": "正規作成器でC3サイトを作成し、固定原文から初回7ページの英語定本と日本語訳を用意する。",
+  "resumeCondition": "node scripts/importers/import-c3-lang.mjs --initial で初回定本を再生成し、配信対象外で翻訳と別工程全文レビューを続ける。"
+}
