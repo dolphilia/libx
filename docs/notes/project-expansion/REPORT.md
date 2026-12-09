@@ -57,7 +57,7 @@ POLICY・CANDIDATES・OPERATIONSと実ファイルから生成。既存公開済
 | gnu-sed / v4-10 / update | verified | verified | 目標状態pausedを確認して作業・Production公開を停止。再開指示後、951 ci.mjs statusでPreview37559889476を確認し、実artifact/65原稿816kit/HTTP/404/native検査→record-preview→CASexpected a472de9bb4ab0de176439f4a4d96fcafc2542b0cでProduction→公開後確認と保存。第6章953は7英日56単位の草稿レビュー済み、隔離65定本workspaceと未実行生成器を準備。第5章公開後確認までは第6章生成器を実行しない。 目標状態pausedを確認して作業・Production公開を停止。再開指示後、951 ci.mjs statusでPreview37559889476を確認し、実artifact/65原稿816kit/HTTP/404/native検査→record-preview→CASexpected a472de9bb4ab0de176439f4a4d96fcafc2542b0cでProduction→公開後確認と保存。第6章953は7英日56単位の草稿レビュー済み、隔離65定本workspaceと未実行生成器を準備。第5章公開後確認までは第6章生成器を実行しない。 |
 | gnu-sed / v4-10 / update | source-locked | source-locked | 953:GNU sed4.10第6章全文7英日/1947語/56単位・11pre・脚注8を配信除外で保存し、別パス全文レビュー済み。原文TODO・静的例・原コメントを保持。箇条書き内preを完全literal tokenで保持し全11pre一致。950本番公開後確認と951第5章正式化を優先。第6章正式化は第5章公開後の65定本基準から、14追加原稿・注記・原稿キット・独立再生成・対象統合確認へ。 953:GNU sed4.10第6章全文7英日/1947語/56単位・11pre・脚注8を配信除外で保存し、別パス全文レビュー済み。原文TODO・静的例・原コメントを保持。箇条書き内preを完全literal tokenで保持し全11pre一致。950本番公開後確認と951第5章正式化を優先。第6章正式化は第5章公開後の65定本基準から、14追加原稿・注記・原稿キット・独立再生成・対象統合確認へ。 |
 | c3-lang / v0-8-6 / new | verified | verified | 全55ページの統合候補をmainに保存し、Previewと同じコミットで本番と公開後確認を行う。 初回7ページが公開済み。FULL_DOCS_RELEASE_VERIFICATION.jsonの対象・レビュー・本文SHAとGitHub mainを照合して全範囲の公開を続ける。 |
-| c3-lang / v0-8-6 / update | verified | verified | 検証済みの全55ページをGitHub mainへ保存し、外部Previewの英日110本文を照合する。同じコミットで本番と公開後確認を行う。 初回7ページはINITIAL_PUBLICATION.jsonで本番確認済み。全55ページはFULL_DOCS_RELEASE_VERIFICATION.jsonの範囲と成果物SHAを使用する。 |
+| c3-lang / v0-8-6 / update | verified | verified | 同じmainコミットの本番ワークフローを完了まで確認し、公開ドメインと固有配信URLで英日110本文を確認する。公開後に継続運用の基準を登録する。 FULL_DOCS_PREVIEW_PUBLICATION_CHECK.jsonのPreview照合、ジョブ結果および本番ワークフローのコミットを突き合わせる。 |
 
 ## 登録済みの既存文書
 
