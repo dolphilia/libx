@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-960-c3-lang-fundamentals-drafts",
+  "cycle": 960,
+  "startedAt": "2026-12-09T08:54:00Z",
+  "endedAt": "2026-12-09T09:15:34.360Z",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "phase": "C3 Language Fundamentalsの8ページの日本語草稿と構造・表示検査",
+  "tools": ["C3文書取り込み器", "unified / remark / parse5", "Astro"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+      "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_PROGRESS.json",
+      "sha256": "b81e6a7aaca2326fdc4940834758b0b322da718101cca803380a289b70c68764"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_DRAFTS.json",
+      "sha256": "1d4b20041c6f6df9d9a935bad09addfe0247043357b2605701fbb84fd3f268d5"
+    }
+  ],
+  "checks": [
+    {
+      "name": "言語の基礎8ページの草稿と原文対応を確認。構造の照合と18ページ英日の再生成・36本文の表示",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_DRAFTS.json",
+          "sha256": "1d4b20041c6f6df9d9a935bad09addfe0247043357b2605701fbb84fd3f268d5"
+        }
+      ]
+    },
+    {
+      "name": "別工程の全文レビュー、固定版コンパイラー検証、外部PreviewとProduction",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "Language Fundamentalsの8ページは配信対象外の原稿として保存する。初回の配信候補はレビュー済み7ページ。"
+  ],
+  "unresolved": [
+    "55ページ中、8ページの全文レビュー、残り37ページの翻訳と全文レビュー。C3の外部Previewと公開。"
+  ],
+  "nextAction": "Language Fundamentalsの8ページを別工程で全文レビューする。初回7ページはGitHubの全体CIと外部Previewの条件を満たしてから公開へ進む。",
+  "resumeCondition": "FUNDAMENTALS_DRAFTS.jsonの8草稿・原文ハッシュと対象ビルドを起点にレビューする。PRODUCTION_RESTORATION_VALIDATION.jsonは本番既存209件の保全証拠。"
+}
