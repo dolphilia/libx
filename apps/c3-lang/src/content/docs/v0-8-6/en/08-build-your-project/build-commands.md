@@ -28,7 +28,7 @@ c3c compile <file1> <file2> <file3>
 
 Alternatively, libraries can be compiled via `c3c static-lib` or `c3c dynamic-lib` or by creating a project configured as such and built via `c3c build` and `c3c run` and so on.
 
-To pack C3 files into a [source library](https://c3-lang.org/misc-advanced/library-packaging/#source-libraries) use `c3c source-lib`:
+To pack C3 files into a [source library](/docs/c3-lang/v0-8-6/en/10-misc-advanced/library-packaging/#source-source-libraries) use `c3c source-lib`:
 
 ```bash
 c3c source-lib <file1> <file2> -o <library_name>

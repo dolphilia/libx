@@ -259,7 +259,7 @@ C ソースのコンパイルに使う C コンパイラです。C ソースを 
 5. `"test"` はテストだけを実行するターゲットです。
 6. `"object-files"` はオブジェクトファイルにコンパイルし、リンクは行いません。
 7. `"prepare"` はコンパイルせず、`"exec"` で別のスクリプトを呼び出すなどの処理を行えるターゲットです。
-8. `"source-lib"` は C3 ソース、C ソース、ヘッダーを `.c3l` 形式の[ソースライブラリ](https://c3-lang.org/misc-advanced/library-packaging/#source-libraries)にまとめます。
+8. `"source-lib"` は C3 ソース、C ソース、ヘッダーを `.c3l` 形式の[ソースライブラリ](/docs/c3-lang/v0-8-6/ja/10-misc-advanced/library-packaging/#source-source-libraries)にまとめます。
 
 <a id="source-compress"></a>
 
@@ -349,7 +349,7 @@ C ソースのコンパイルに使う C コンパイラです。C ソースを 
 
 `exec` の項目を実行するディレクトリです。プロジェクトファイルからの相対パスで指定します。既定では `script-dir` と同じです。
 
-これらはコンパイル時ディレクティブ `$exec` も使用するディレクトリです（[モジュール](https://c3-lang.org/language-fundamentals/modules/)を参照）。コマンドラインオプションの `--script-dir` と `--exec-dir` でも設定できます。
+これらはコンパイル時ディレクティブ `$exec` も使用するディレクトリです（[モジュール](/docs/c3-lang/v0-8-6/ja/05-language-fundamentals/modules/)を参照）。コマンドラインオプションの `--script-dir` と `--exec-dir` でも設定できます。
 
 <a id="source-using-environment-variables"></a>
 

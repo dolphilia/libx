@@ -25,7 +25,7 @@ c3c compile <file1> <file2> <file3>
 
 ライブラリをコンパイルするには、`c3c static-lib` または `c3c dynamic-lib` を使います。ライブラリとして設定したプロジェクトを作成して、`c3c build` や `c3c run` などでビルドする方法もあります。
 
-C3 ファイルを[ソースライブラリ](https://c3-lang.org/misc-advanced/library-packaging/#source-libraries)にまとめるには、`c3c source-lib` を使います。
+C3 ファイルを[ソースライブラリ](/docs/c3-lang/v0-8-6/ja/10-misc-advanced/library-packaging/#source-source-libraries)にまとめるには、`c3c source-lib` を使います。
 
 ~~~bash
 c3c source-lib <file1> <file2> -o <library_name>

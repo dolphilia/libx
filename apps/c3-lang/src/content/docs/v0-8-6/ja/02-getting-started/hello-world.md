@@ -26,9 +26,9 @@ fn void main()
 }
 ```
 
-[`import`](https://c3-lang.org/language-fundamentals/modules/#importing-modules) 文はほかのモジュールを取り込みます。ここでは `std::io` にある `printn` を使います。
+[`import`](/docs/c3-lang/v0-8-6/ja/05-language-fundamentals/modules/#source-importing-modules) 文はほかのモジュールを取り込みます。ここでは `std::io` にある `printn` を使います。
 
-次に、[関数](https://c3-lang.org/language-fundamentals/functions/)を定義します。関数の定義は `fn` キーワードで始め、その後に戻り値の型を書きます。この関数は値を返さないので `void` を指定します。続けて関数名 `main`、その後に空の仮引数リストを書きます。
+次に、[関数](/docs/c3-lang/v0-8-6/ja/05-language-fundamentals/functions/)を定義します。関数の定義は `fn` キーワードで始め、その後に戻り値の型を書きます。この関数は値を返さないので `void` を指定します。続けて関数名 `main`、その後に空の仮引数リストを書きます。
 
 ```text
 fn void main() {}
@@ -38,7 +38,7 @@ fn void main() {}
 >
 > `main` という名前の関数は、プログラムの実行が始まるエントリーポイントです。
 >
-> Unix 系の OS ではいくつかの宣言方法があります。たとえば `fn void main(String[] args)` と宣言できます。この場合、仮引数 `args` はコマンドライン引数の文字列の[スライス](https://c3-lang.org/language-common/arrays/#slice)で、先頭の要素はプログラム自身の名前です。
+> Unix 系の OS ではいくつかの宣言方法があります。たとえば `fn void main(String[] args)` と宣言できます。この場合、仮引数 `args` はコマンドライン引数の文字列の[スライス](/docs/c3-lang/v0-8-6/ja/06-language-common/arrays/#source-slice)で、先頭の要素はプログラム自身の名前です。
 
 <a id="source-function-scope"></a>
 

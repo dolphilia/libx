@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 1148,
+  "revision": 1149,
   "projects": [
     {
       "id": "glfw",
@@ -71040,11 +71040,15 @@
         {
           "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_SCOPE_CHECK_2026-12-09.json",
           "sha256": "0eda6c5c7d60f8158351648b83e3344a04de0eb9f313187f7bcca9cea7685828"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+          "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
         }
       ],
       "reviewManifest": {
-        "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_MANIFEST.json",
-        "sha256": "7e17c0b9361e828bca8fdc13f8e0764913c8798c4e159e37e825e2d8dc29f99f"
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_REVIEW_AFTER_DOCS_EXPANSION.json",
+        "sha256": "f72b55b6e2f7db0d40fd8c852790af00265c5c283c74401518c455d21194f15d"
       },
       "checks": {
         "canonical": {
@@ -71083,6 +71087,10 @@
             {
               "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
               "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+            },
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
             }
           ]
         },
@@ -71126,8 +71134,166 @@
           ]
         }
       },
-      "nextAction": "初回7ページの本番を照合したら、全55ページの原文・訳文とナビゲーションを統合候補に反映し、同じmainコミットでPreview・本番を照合する。",
-      "resumeCondition": "FULL_DOCS_RELEASE_REVIEW_MANIFEST.jsonの55ページとFULL_DOCS_LINK_AND_NAVIGATION_CHECK.jsonの変更範囲を使用する。",
+      "nextAction": "初回7ページを同一mainコミットのPreviewで確認して本番に反映する。その後、全55ページの候補をmainに保存し、全英日本文の外部Preview・本番を照合する。",
+      "resumeCondition": "初回候補の最新Preview SHAとINITIAL_RELEASE_VERIFICATION.json、および全55ページ候補のFULL_DOCS_RELEASE_VERIFICATION.jsonを照合する。",
+      "excludedFromDeployment": false
+    },
+    {
+      "id": "c3-lang:v0-8-6:4dd514304bcb9ef90eba46d4b97fc290d7e99d916d59659a3d7c4bd013457bc4",
+      "candidateId": "c3-lang",
+      "appId": "c3-lang",
+      "kind": "update",
+      "version": "v0-8-6",
+      "scope": {
+        "description": "公式サイトのDocs全55ページを英日で収録。初回7ページの後に48ページを追加し、追加先への既存文書リンクを照合した。",
+        "pages": [
+          "01-introduction/introduction.md",
+          "02-getting-started/hello-world.md",
+          "02-getting-started/compile.md",
+          "02-getting-started/prebuilt-binaries.md",
+          "02-getting-started/projects.md",
+          "03-language-overview/examples.md",
+          "03-language-overview/types.md",
+          "04-c-to-c3/a-guide-for-c-programmers.md",
+          "05-language-fundamentals/basic-types-and-values.md",
+          "05-language-fundamentals/variables.md",
+          "05-language-fundamentals/functions.md",
+          "05-language-fundamentals/statements.md",
+          "05-language-fundamentals/expressions.md",
+          "05-language-fundamentals/modules.md",
+          "05-language-fundamentals/naming.md",
+          "05-language-fundamentals/comments.md",
+          "06-language-common/arrays.md",
+          "06-language-common/strings.md",
+          "06-language-common/enums.md",
+          "06-language-common/structs-and-unions.md",
+          "06-language-common/bitstructs.md",
+          "06-language-common/vectors.md",
+          "06-language-common/memory.md",
+          "06-language-common/optionals-essential.md",
+          "06-language-common/optionals-advanced.md",
+          "06-language-common/cinterop.md",
+          "06-language-common/contracts.md",
+          "06-language-common/defer.md",
+          "06-language-common/attributes.md",
+          "06-language-common/alias.md",
+          "07-generic-programming/generics.md",
+          "07-generic-programming/macros.md",
+          "07-generic-programming/compiletime.md",
+          "07-generic-programming/reflection.md",
+          "07-generic-programming/anyinterfaces.md",
+          "07-generic-programming/operator-overloading.md",
+          "08-build-your-project/build-commands.md",
+          "08-build-your-project/project-config.md",
+          "09-language-rules/conversion.md",
+          "09-language-rules/precedence.md",
+          "09-language-rules/undefined-behaviour.md",
+          "10-misc-advanced/asm.md",
+          "10-misc-advanced/builtins.md",
+          "10-misc-advanced/debugging.md",
+          "10-misc-advanced/library-packaging.md",
+          "11-implementation-details/grammar.md",
+          "11-implementation-details/specification.md",
+          "12-faq/faq.md",
+          "12-faq/allfeatures.md",
+          "12-faq/compare-languages.md",
+          "12-faq/rejected-ideas.md",
+          "12-faq/roadmap.md",
+          "12-faq/design-goals.md",
+          "13-get-involved/get-involved.md",
+          "14-thank-you/thank-you.md"
+        ]
+      },
+      "state": "verified",
+      "lastValidStage": "verified",
+      "publication": "awaiting-release",
+      "owner": "codex-current-goal",
+      "workspace": "/Users/dolphilia/Documents/github/libx",
+      "createdAt": "2026-12-09T13:05:28.793Z",
+      "ready": true,
+      "dependencies": [
+        "c3-lang:v0-8-6:50a0c26649518c1bf4ced6722edfc9486af9293a182bc3435ef4a66c9b485307"
+      ],
+      "artifacts": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_FINAL_REVIEW_MANIFEST.json",
+          "sha256": "647fa2abb29ca0b5d7ccb4b37e00502dfb50efff3b81ce47e540c8755ebbff8f"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+          "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_LINK_AND_NAVIGATION_CHECK.json",
+          "sha256": "4f44383b981fc87b1f9e697be08618dcb5acd8940f200967d432c3e1709a777f"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_SCOPE_CHECK_2026-12-09.json",
+          "sha256": "0eda6c5c7d60f8158351648b83e3344a04de0eb9f313187f7bcca9cea7685828"
+        }
+      ],
+      "reviewManifest": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_FINAL_REVIEW_MANIFEST.json",
+        "sha256": "647fa2abb29ca0b5d7ccb4b37e00502dfb50efff3b81ce47e540c8755ebbff8f"
+      },
+      "checks": {
+        "canonical": {
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+            }
+          ]
+        },
+        "structure": {
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+            }
+          ]
+        },
+        "links": {
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+            }
+          ]
+        },
+        "integrity": {
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+            }
+          ]
+        },
+        "build": {
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+            }
+          ]
+        },
+        "display": {
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+              "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+            }
+          ]
+        }
+      },
+      "nextAction": "初回7ページを同一mainコミットのPreviewで確認して本番に反映する。その後、全55ページの候補をmainに保存し、全英日本文の外部Preview・本番を照合する。",
+      "resumeCondition": "初回候補の最新Preview SHAとINITIAL_RELEASE_VERIFICATION.json、および全55ページ候補のFULL_DOCS_RELEASE_VERIFICATION.jsonを照合する。",
       "excludedFromDeployment": false
     }
   ],

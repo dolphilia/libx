@@ -271,7 +271,7 @@ This mandatory option should be one of:
 5. "test" - target that only runs tests.
 6. "object-files" - compile to object files, but does not perform any linking.
 7. "prepare" - target that does not perform any compilation, but may do things like invoking other scripts using "exec".
-8. "source-lib" - packs the C3 sources, C sources and headers into a `.c3l` [source library](https://c3-lang.org/misc-advanced/library-packaging/#source-libraries).
+8. "source-lib" - packs the C3 sources, C sources and headers into a `.c3l` [source library](/docs/c3-lang/v0-8-6/en/10-misc-advanced/library-packaging/#source-source-libraries).
 
 <a id="source-compress"></a>
 
@@ -364,7 +364,7 @@ The directory where `.c3` scripts are found. It is relative to the project file.
 
 The directory where the `exec` entries are run, relative to the project file. Default: the same as `script-dir`.
 
-These are the same directories that the `$exec` compile time directive uses (see [Modules](https://c3-lang.org/language-fundamentals/modules/)),
+These are the same directories that the `$exec` compile time directive uses (see [Modules](/docs/c3-lang/v0-8-6/en/05-language-fundamentals/modules/)),
 and may also be set with the `--script-dir` and `--exec-dir` command line options.
 
 <a id="source-using-environment-variables"></a>

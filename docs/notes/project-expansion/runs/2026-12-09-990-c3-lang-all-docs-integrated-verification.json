@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-990-c3-lang-all-docs-integrated-verification",
+  "cycle": 990,
+  "startedAt": "2026-12-09T12:50:00Z",
+  "endedAt": "2026-12-09T13:05:28.737Z",
+  "phase": "公式Docs全55ページの統合配信候補を検証",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "pnpm", "Node.js", "Astro", "parse5", "Git", "ブラウザー"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_REVIEW_MANIFEST.json",
+      "sha256": "5f92acf2460b962980bb9a0b862c73da044903e77555f4d0d2ab63233679214d"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_LINK_AND_NAVIGATION_CHECK.json",
+      "sha256": "4f44383b981fc87b1f9e697be08618dcb5acd8940f200967d432c3e1709a777f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_SCOPE_CHECK_2026-12-09.json",
+      "sha256": "0eda6c5c7d60f8158351648b83e3344a04de0eb9f313187f7bcca9cea7685828"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_FINAL_REVIEW_MANIFEST.json",
+      "sha256": "647fa2abb29ca0b5d7ccb4b37e00502dfb50efff3b81ce47e540c8755ebbff8f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+      "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [
+    "c3-lang:v0-8-6:4dd514304bcb9ef90eba46d4b97fc290d7e99d916d59659a3d7c4bd013457bc4"
+  ],
+  "checks": [
+    {
+      "name": "英日110本文、公式順55ページ、126件のリンク変更、原文と版差の注記、通知",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_FINAL_REVIEW_MANIFEST.json",
+          "sha256": "647fa2abb29ca0b5d7ccb4b37e00502dfb50efff3b81ce47e540c8755ebbff8f"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+          "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+        }
+      ]
+    },
+    {
+      "name": "全45対象の統合ビルド、既存3904本文、配信容量、スモーク13件",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_VERIFICATION.json",
+          "sha256": "633384e7e61b2580c59bf9a48538de5672935880a34773bd7f1012118b79e503"
+        }
+      ]
+    },
+    {
+      "name": "Cloudflare PagesでのPreviewと本番公開および公開後確認",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "対応ページが揃った48ページを加え、すべての公式Docsを一つの追加公開候補にまとめた。初回7ページの既存英日本文の変更は既存ソースへのリンク解決に限り、元のレビュー記録を保持した。"
+  ],
+  "unresolved": ["初回および全範囲の外部Preview・本番公開。"],
+  "nextAction": "初回7ページを同一mainコミットのPreviewで確認して本番に反映する。その後、全55ページの候補をmainに保存し、全英日本文の外部Preview・本番を照合する。",
+  "resumeCondition": "初回候補の最新Preview SHAとINITIAL_RELEASE_VERIFICATION.json、および全55ページ候補のFULL_DOCS_RELEASE_VERIFICATION.jsonを照合する。"
+}

@@ -25,10 +25,10 @@ fn void main()
 }
 ```
 
-The [`import`](https://c3-lang.org/language-fundamentals/modules/#importing-modules) statement imports other modules, and we want `printn` which
+The [`import`](/docs/c3-lang/v0-8-6/en/05-language-fundamentals/modules/#source-importing-modules) statement imports other modules, and we want `printn` which
 is in `std::io`.
 
-Next we define a [function](https://c3-lang.org/language-fundamentals/functions/) which starts with the `fn` keyword followed by the return type. We don't need to return anything, so return `void`. The function name `main` then follows, followed by the function's parameter list, which is empty.
+Next we define a [function](/docs/c3-lang/v0-8-6/en/05-language-fundamentals/functions/) which starts with the `fn` keyword followed by the return type. We don't need to return anything, so return `void`. The function name `main` then follows, followed by the function's parameter list, which is empty.
 ```text
 fn void main() {}
 ```
@@ -37,7 +37,7 @@ fn void main() {}
 >
 > The function named `main` is a bit special, as it is where the program starts, or the entry point of the program.
 >
-> For Unix-like OSes there are a few different variants, for example we might declare it as `fn void main(String[] args)`. In that case the parameter "args" contains a [slice](https://c3-lang.org/language-common/arrays/#slice) of strings, of the program's command line arguments, starting with the name of the program itself.
+> For Unix-like OSes there are a few different variants, for example we might declare it as `fn void main(String[] args)`. In that case the parameter "args" contains a [slice](/docs/c3-lang/v0-8-6/en/06-language-common/arrays/#source-slice) of strings, of the program's command line arguments, starting with the name of the program itself.
 
 <a id="source-function-scope"></a>
 
