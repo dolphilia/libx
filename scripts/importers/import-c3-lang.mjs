@@ -115,6 +115,10 @@ function convertedLinks(page, pagesByURL, selected) {
   const edits = [];
   visit(syntax.parse(page.body), (node) => {
     const { start, end } = node.position;
+    // This placeholder in Project Configuration is prose, not an HTML element.
+    if (node.type === 'html' && node.value === '<optional email>') {
+      edits.push({ start: start.offset, end: end.offset, value: '&lt;optional email&gt;' });
+    }
     if (node.type === 'code' && node.lang === 'c3') {
       const opening = page.body.slice(start.offset).split('\n', 1)[0];
       const position = opening.indexOf('c3');

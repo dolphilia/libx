@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-955-c3-lang-initial-drafts-and-local-build",
+  "cycle": 955,
+  "startedAt": "2026-12-09T07:49:38.549Z",
+  "endedAt": "2026-12-09T08:14:29.502Z",
+  "result": "complete",
+  "phase": "初回7ページの翻訳草稿・構造確認・ローカルビルド",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": [
+    "node scripts/importers/import-c3-lang.mjs",
+    "remark-parse / remark-gfm",
+    "Astro Markdown / parse5",
+    "pnpm build:selective --projects=c3-lang"
+  ],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+      "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "e31ffdc23ec04f517897c9c37b38ea512cab00cb2df81546f495f35a9710e728"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DRAFT_PROGRESS.json",
+      "sha256": "9f12db1f7f0a29f2ce3bdbe71a7fc66059dd27fd5d9c8ed3ff749788d75c2810"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_VALIDATION.json",
+      "sha256": "9b5ebfada1e309f17484fb83929e834b8cc21a863c1543e84a73268f58dd0997"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "55ページの定本再生成と進捗表、初回7ページの英日構造照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/DRAFT_PROGRESS.json",
+          "sha256": "9f12db1f7f0a29f2ce3bdbe71a7fc66059dd27fd5d9c8ed3ff749788d75c2810"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_VALIDATION.json",
+          "sha256": "9b5ebfada1e309f17484fb83929e834b8cc21a863c1543e84a73268f58dd0997"
+        }
+      ]
+    },
+    {
+      "name": "対象ローカル統合ビルド、14本文の言語・原典・通知・リンク、検索索引とサイドバー、静的404",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_VALIDATION.json",
+          "sha256": "9b5ebfada1e309f17484fb83929e834b8cc21a863c1543e84a73268f58dd0997"
+        }
+      ]
+    },
+    {
+      "name": "原文との全文レビュー、実ブラウザー、外部プレビュー、本番",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "英語定本で <optional email> を文字として表示する。初回アプリ候補はローカルに維持し、配信対象外の草稿と検証証拠を先に保存する。"
+  ],
+  "unresolved": [
+    "初回7ページの全文レビュー、実ブラウザー確認と公開。残48ページの翻訳・検証・公開。",
+    "main の GitHub Actions 48256363025 は既存ファイルの Prettier 警告6,446件で静的解析が失敗。プレビュー・本番はスキップ。ローカルの既存Markdown相対リンクエラー1,408件は初回草稿の追加前後で出力が一致。"
+  ],
+  "nextAction": "初回7ページの日本語草稿と英日構造照合、対象ローカル統合ビルドまで完了。全7ページを別工程で全文レビューし、検索・言語切替・404を実ブラウザーで確認する。",
+  "resumeCondition": "DRAFT_PROGRESS.jsonの55ページの対応、初回の定本と訳文のハッシュおよびINITIAL_VALIDATION.jsonを照合する。apps/c3-langのローカル候補は全文レビューと公開ゲートの確認後にmainへ保存する。"
+}
