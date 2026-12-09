@@ -99,11 +99,11 @@ async function getFallbackSidebar(
 /**
  * ファイル名から順序番号を抽出します
  * @param filename ファイル名（例: "01-getting-started.mdx"）
- * @returns 順序番号（例: 1）、見つからない場合は999
+ * @returns 順序番号（例: 1）、見つからない場合は undefined
  */
-function extractOrderFromFilename(filename: string): number {
+function extractOrderFromFilename(filename: string): number | undefined {
   const match = filename.match(/^(\d+)-/);
-  return match ? parseInt(match[1], 10) : 999;
+  return match ? parseInt(match[1], 10) : undefined;
 }
 
 /**
@@ -171,15 +171,15 @@ export async function getAutoSidebar(
     categories[category].docs.push(doc);
   });
 
-  // カテゴリごとにドキュメントをファイル名の番号順で並べ替え
+  // 既存の番号付きファイル名を優先し、番号なしの文書では frontmatter の順序を使う。
   Object.keys(categories).forEach((category) => {
     categories[category].docs.sort((a, b) => {
       // ファイル名から順序を抽出
       const filenameA = a.slug.split('/').pop() || '';
       const filenameB = b.slug.split('/').pop() || '';
 
-      const orderA = extractOrderFromFilename(filenameA);
-      const orderB = extractOrderFromFilename(filenameB);
+      const orderA = extractOrderFromFilename(filenameA) ?? a.data.order ?? 999;
+      const orderB = extractOrderFromFilename(filenameB) ?? b.data.order ?? 999;
 
       return orderA - orderB;
     });

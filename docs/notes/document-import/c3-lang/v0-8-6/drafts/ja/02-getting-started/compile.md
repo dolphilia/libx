@@ -4,6 +4,7 @@ description: C3コンパイラをソースコードから構築する
 order: 3
 categoryOrder: 2
 licenseSource: c3-web
+documentContext: [{"kind":"source","html":"<p>2026年12月8日時点の C3 公式文書の非公式日本語訳です。参照版は C3 0.8.6 です。 <a href=\"https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/getting-started/compile.md\">固定原典</a> · <a href=\"/docs/c3-lang/notices/C3-WEB-LICENSE.txt\">著作権表示と MIT ライセンス</a></p>"},{"kind":"editorial","html":"<p>Visual Studio 2022 で既存のコマンドプロンプトに MSVC の環境を設定するバッチファイル名は vcvarsall.bat です。開発者コマンドプロンプトを開く方法でも必要な環境が設定されます。 <a href=\"https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170\">Microsoftの公式手順</a></p>","context":{"anchor":"source-compiling-on-windows","label":"Windowsでコンパイルする"}}]
 ---
 
 > **ビルド済みのC3バイナリを入手する**
@@ -44,7 +45,7 @@ CMake の設定で[ビルド済みのLLVMバイナリ](https://github.com/c3lang
 
 ## macOSでコンパイルする
 
-まず次のコマンドを実行して、Xcode Command Line Tools がインストールされている状態にします。
+まず Xcode Command Line Tools のインストールを確認します。必要であれば次のコマンドでインストールします。
 
 ~~~bash
 xcode-select --install

@@ -4,6 +4,7 @@ description: C3プログラミング言語の紹介
 order: 1
 categoryOrder: 1
 licenseSource: c3-web
+documentContext: [{"kind":"source","html":"<p>2026年12月8日時点の C3 公式文書の非公式日本語訳です。参照版は C3 0.8.6 です。 <a href=\"https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/getting-started/introduction.md\">固定原典</a> · <a href=\"/docs/c3-lang/notices/C3-WEB-LICENSE.txt\">著作権表示と MIT ライセンス</a></p>"}]
 ---
 
 > **C3をダウンロードする**
@@ -16,9 +17,9 @@ C3は、ネイティブソフトウェアを構築するための汎用システ
 
 ### 🦺 書きやすさと安全性
 
-- Optional を使って、エラーと null を安全かつ高速に扱えます。
-- Defer を使って、リソースを後片づけします。
-- スライスと foreach で安全に反復処理できます。
+- Optional を使って、エラーと `null` を安全かつ高速に扱えます。
+- `defer` を使って、リソースを後片づけします。
+- スライスと `foreach` で安全に反復処理できます。
 - コードに制約を付ける契約をコメントに記述できます。
 - `@pool` コンテキストでは、使い終わったメモリを自動で解放できます。
 

@@ -4,6 +4,7 @@ description: C3で初めてのプログラムを作成する
 order: 2
 categoryOrder: 2
 licenseSource: c3-web
+documentContext: [{"kind":"source","html":"<p>2026年12月8日時点の C3 公式文書の非公式日本語訳です。参照版は C3 0.8.6 です。 <a href=\"https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/getting-started/hello-world.md\">固定原典</a> · <a href=\"/docs/c3-lang/notices/C3-WEB-LICENSE.txt\">著作権表示と MIT ライセンス</a></p>"},{"kind":"editorial","html":"<p>macOS Arm64 の C3 0.8.6 では、コンパイルした例を実行しても compile-run を使っても、感嘆符付きの Hello, World! を出力しました。コンパイラのログには ./hello_world とプログラムの終了コードも表示されます。本文には原文の出力例を掲載しています。</p>","context":{"anchor":"source-compiling-and-running","label":"コンパイルと実行をまとめる"}}]
 ---
 
 > **C3コンパイラをまだインストールしていない場合**

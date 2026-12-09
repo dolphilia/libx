@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 1117,
+  "revision": 1118,
   "projects": [
     {
       "id": "glfw",
@@ -70532,8 +70532,8 @@
           "08-build-your-project/project-config.md"
         ]
       },
-      "state": "translating",
-      "lastValidStage": "canonical-ready",
+      "state": "content-reviewed",
+      "lastValidStage": "content-reviewed",
       "publication": "not-requested",
       "owner": "codex-current-goal",
       "workspace": "/Users/dolphilia/Documents/github/libx",
@@ -70564,17 +70564,46 @@
         {
           "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_VALIDATION.json",
           "sha256": "9b5ebfada1e309f17484fb83929e834b8cc21a863c1543e84a73268f58dd0997"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEWED_PROGRESS.json",
+          "sha256": "0c2c733ffeb326c13743ec5969012fc8f68045a708aa6e316b18e8181781f14b"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_COMPILER_REVIEW.json",
+          "sha256": "a924e39201737de229b73025d81f97c51ade5986d6de283d655436ca0dd7437e"
+        },
+        {
+          "path": "packages/content-utils/src/sidebar-generator.ts",
+          "sha256": "4975b2b404fd1c481679444b7a0db7d06bbcc217f3327f99de9ba09e37c07b34"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_VALIDATION.json",
+          "sha256": "4d45654a092d8faadd3fb6647dfae5a27a9f4ec70d71568283abffada63e3884"
         }
       ],
-      "reviewManifest": null,
+      "reviewManifest": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_MANIFEST.json",
+        "sha256": "7e17c0b9361e828bca8fdc13f8e0764913c8798c4e159e37e825e2d8dc29f99f"
+      },
       "checks": {
         "canonical": {
-          "status": "pending",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_VALIDATION.json",
+              "sha256": "4d45654a092d8faadd3fb6647dfae5a27a9f4ec70d71568283abffada63e3884"
+            }
+          ]
         },
         "structure": {
-          "status": "pending",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_VALIDATION.json",
+              "sha256": "4d45654a092d8faadd3fb6647dfae5a27a9f4ec70d71568283abffada63e3884"
+            }
+          ]
         },
         "links": {
           "status": "pending",
@@ -70585,16 +70614,26 @@
           "evidence": []
         },
         "build": {
-          "status": "pending",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_VALIDATION.json",
+              "sha256": "4d45654a092d8faadd3fb6647dfae5a27a9f4ec70d71568283abffada63e3884"
+            }
+          ]
         },
         "display": {
-          "status": "pending",
-          "evidence": []
+          "status": "passed",
+          "evidence": [
+            {
+              "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_VALIDATION.json",
+              "sha256": "4d45654a092d8faadd3fb6647dfae5a27a9f4ec70d71568283abffada63e3884"
+            }
+          ]
         }
       },
-      "nextAction": "初回7ページの日本語草稿と英日構造照合、対象ローカル統合ビルドまで完了。全7ページを別工程で全文レビューし、検索・言語切替・404を実ブラウザーで確認する。",
-      "resumeCondition": "DRAFT_PROGRESS.jsonの55ページの対応、初回の定本と訳文のハッシュおよびINITIAL_VALIDATION.jsonを照合する。apps/c3-langのローカル候補は全文レビューと公開ゲートの確認後にmainへ保存する。",
+      "nextAction": "初回7ページの全文レビューとローカル表示検証が完了。既存の全体CI失敗と公開差分を整合させ、言語概要・Cからの移行の3ページを翻訳する。",
+      "resumeCondition": "REVIEW_MANIFEST.jsonの原文・英語・日本語ハッシュを配信候補と照合する。進捗表はREVIEWED_PROGRESS.json。ローカルのapps/c3-langとpnpm-lock.yamlのC3追加は未コミット。公開条件を満たす差分のみmainから統合Pagesへ進める。",
       "excludedFromDeployment": true
     }
   ],

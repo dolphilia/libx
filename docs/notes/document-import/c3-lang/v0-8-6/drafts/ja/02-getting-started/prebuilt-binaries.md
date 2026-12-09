@@ -4,6 +4,7 @@ description: Windows、macOS、LinuxにC3コンパイラをインストールす
 order: 4
 categoryOrder: 2
 licenseSource: c3-web
+documentContext: [{"kind":"source","html":"<p>2026年12月8日時点の C3 公式文書の非公式日本語訳です。参照版は C3 0.8.6 です。 <a href=\"https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/getting-started/prebuilt-binaries.md\">固定原典</a> · <a href=\"/docs/c3-lang/notices/C3-WEB-LICENSE.txt\">著作権表示と MIT ライセンス</a></p>"},{"kind":"editorial","html":"<p>0.8.6 の c3-macos.zip には、アドホック署名付きの Arm64 実行ファイルが入っています。Apple Developer Team 識別子は付いていません。</p>","context":{"anchor":"source-installing-on-mac-arm64","label":"Arm64 Macにインストールする"}}]
 ---
 
 <a id="source-prebuilt-binaries"></a>

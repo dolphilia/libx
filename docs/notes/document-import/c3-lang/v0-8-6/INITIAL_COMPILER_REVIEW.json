@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "version": {
+    "release": "v0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "reference": "https://github.com/c3lang/c3c/releases/tag/v0.8.6",
+    "host": "macOS Arm64",
+    "executableSignature": "ad hoc, no TeamIdentifier",
+    "verifiedArchive": {
+      "name": "c3-macos.zip",
+      "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-macos.zip",
+      "digest": "sha256:e485c076a8eb6125c064040d091ff12bfa9fa8090e415f910c2a385cec961305",
+      "bytes": 34611875
+    },
+    "listedAssets": [
+      {
+        "name": "c3-windows-setup.exe",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-windows-setup.exe",
+        "digest": "sha256:e0666bb86071f0ac46ca60f6a8b62d778883a585d63908ff639c3a20a3561ee3",
+        "bytes": 22757339
+      },
+      {
+        "name": "c3-windows-setup-debug.exe",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-windows-setup-debug.exe",
+        "digest": "sha256:f6f056f4bc7a6b060c786e09f42832833d5beaca764a533670e1cbbd1a08598d",
+        "bytes": 46281970
+      },
+      {
+        "name": "c3-windows.zip",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-windows.zip",
+        "digest": "sha256:72437e98d127f41cb8ba0e6b760f14f9f40551e130c661a0859dc8a94bb2197b",
+        "bytes": 30569865
+      },
+      {
+        "name": "c3-windows-debug.zip",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-windows-debug.zip",
+        "digest": "sha256:71793f55a515a7cff6c14be9d0fbf0729037f39024a048e0cb294c9a69753c52",
+        "bytes": 68618372
+      },
+      {
+        "name": "c3-macos.zip",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-macos.zip",
+        "digest": "sha256:e485c076a8eb6125c064040d091ff12bfa9fa8090e415f910c2a385cec961305",
+        "bytes": 34611875
+      },
+      {
+        "name": "c3-macos-debug.zip",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-macos-debug.zip",
+        "digest": "sha256:9701fd454ab57995d6c283f99e460533e885b5c19494b1c2e760e341ef69684b",
+        "bytes": 48227994
+      },
+      {
+        "name": "c3-linux-static.tar.gz",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-linux-static.tar.gz",
+        "digest": "sha256:64aa41273bf49a28b052cf7ea0597bb8a303035162a0ecb287921336f4e827d5",
+        "bytes": 48994045
+      },
+      {
+        "name": "c3-linux-debug.tar.gz",
+        "url": "https://github.com/c3lang/c3c/releases/download/v0.8.6/c3-linux-debug.tar.gz",
+        "digest": "sha256:095a941154d0f821c66cb2a94d8a53755052d9780ce12eda15c1c511b8350b1c",
+        "bytes": 74685450
+      }
+    ]
+  },
+  "observations": {
+    "helloWorld": "compile and compile-run printed Hello, World! and returned 0",
+    "argumentSlice": "run printed the full executable path from args[0]",
+    "projectInit": "init myc3project generated one target named myc3project, additional .gitignore and .gitkeep entries",
+    "projects": "run, build myc3project and clean-run returned 0; test ran one passing @test",
+    "projectJSON5": "renaming a generated project file to project.json5 kept build working; project view accepted the source example",
+    "discrepancies": {
+      "test": {
+        "status": 0,
+        "output": "-------------- TESTS ---------------\nTesting review_test::test_fn .. [PASS] (2.58us)\n\n1 test run.\n\nTest Result: PASSED: 1 passed, 0 failed, 0 skipped.\nProgram linked to executable 'build/testrun'.\nLaunching ./build/testrun\nProgram completed with exit code 0."
+      },
+      "dist myc3project": {
+        "status": 0,
+        "output": "Program linked to executable 'build/myc3project'."
+      },
+      "docs myc3project": {
+        "status": 1,
+        "output": "Usage: c3c [<options>] <command> [<args>]\n\nCommands:\n\n  compile <file1> [<file2> ...]                       Compile files without a project into an executable.\n  init <project name>                                 Initialize a new project structure.\n  init-lib <library name>                             Initialize a new library structure.\n  build [<target>]                                    Build the target in the current project.\n  benchmark [<target>]                                Run the benchmarks for the target in the current project.\n  test [<target>]                                     Run the unit tests for the target in the current project.\n  clean                                               Clean all build files.\n  run [<target>] [-- [<arg1> ...]]                    Run (and build if needed) the target in the current project.\n  dist [<target>]                                     Clean and build a target for distribution.\n  clean-run [<target>] [-- [<arg1> ...]]            "
+      },
+      "docgen src/main.c3": {
+        "status": 0,
+        "output": "Documentation generated to docs.html"
+      },
+      "build debug": {
+        "status": 1,
+        "output": "No build target named 'debug' was found in project.json. Was it misspelled?"
+      },
+      "build release": {
+        "status": 1,
+        "output": "No build target named 'release' was found in project.json. Was it misspelled?"
+      },
+      "build --output custom-output": {
+        "status": 1,
+        "output": "Usage: c3c [<options>] <command> [<args>]\n\nCommands:\n\n  compile <file1> [<file2> ...]                       Compile files without a project into an executable.\n  init <project name>                                 Initialize a new project structure.\n  init-lib <library name>                             Initialize a new library structure.\n  build [<target>]                                    Build the target in the current project.\n  benchmark [<target>]                                Run the benchmarks for the target in the current project.\n  test [<target>]                                     Run the unit tests for the target in the current project.\n  clean                                               Clean all build files.\n  run [<target>] [-- [<arg1> ...]]                    Run (and build if needed) the target in the current project.\n  dist [<target>]                                     Clean and build a target for distribution.\n  clean-run [<target>] [-- [<arg1> ...]]            "
+      },
+      "build --output-dir custom-output": {
+        "status": 0,
+        "output": "Program linked to executable 'custom-output/myc3project'."
+      },
+      "project view --help": {
+        "status": 0,
+        "output": "Usage: c3c [<options>] project view [<options>]\n\nView the content of project.json in a more readable format.\nWithout flags, this prints out all the project properties.\n\nFlags can be used to filter for specific properties.\nWhen one or more flags are used, the other properties do not get shown\n\nThe verbosity of the output can be controlled with -v and -vv\nVerbosity has no effect without flags. When -vv is used with flags,\nthe results will be printed out like they are in the full view.\nOtherwise the \"<header>: \" is left out.\n\nWith flags on, each selected property will be separated by an empty\nline, and properties with multiple values (like --authors) will have\ntheir values printed each on a new line.\n\nView options:\n  -h --help                  - Show this help.\n  -v -vv                     - Normal or very verbose output.\n  --authors                  - List of authors.\n  --version                  - Project version.\n  --language-revision        - Project language revision.\n  --warnings-us"
+      }
+    },
+    "scope": "Official distribution asset presence checked against the release list. Compiler execution was limited to the verified macOS Arm64 asset and temporary projects."
+  },
+  "sections": {
+    "02-getting-started/hello-world.md": [
+      {
+        "anchor": "source-compiling-and-running",
+        "enLabel": "Compiling and running",
+        "jaLabel": "コンパイルと実行をまとめる",
+        "en": "On C3 0.8.6 for macOS Arm64, both the compiled example and compile-run wrote Hello, World! with the exclamation mark. The compiler logs also showed ./hello_world and the program exit code. The block above preserves the output shown by the source.",
+        "ja": "macOS Arm64 の C3 0.8.6 では、コンパイルした例を実行しても compile-run を使っても、感嘆符付きの Hello, World! を出力しました。コンパイラのログには ./hello_world とプログラムの終了コードも表示されます。本文には原文の出力例を掲載しています。"
+      }
+    ],
+    "02-getting-started/compile.md": [
+      {
+        "anchor": "source-compiling-on-windows",
+        "enLabel": "Compiling on Windows",
+        "jaLabel": "Windowsでコンパイルする",
+        "en": "The Visual Studio 2022 batch file that configures MSVC in an existing command prompt is vcvarsall.bat. The Developer Command Prompt also supplies the required environment.",
+        "ja": "Visual Studio 2022 で既存のコマンドプロンプトに MSVC の環境を設定するバッチファイル名は vcvarsall.bat です。開発者コマンドプロンプトを開く方法でも必要な環境が設定されます。",
+        "reference": "https://learn.microsoft.com/en-us/cpp/build/building-on-the-command-line?view=msvc-170"
+      }
+    ],
+    "02-getting-started/prebuilt-binaries.md": [
+      {
+        "anchor": "source-installing-on-mac-arm64",
+        "enLabel": "Installing on Mac Arm64",
+        "jaLabel": "Arm64 Macにインストールする",
+        "en": "The c3-macos.zip asset for 0.8.6 contains an Arm64 executable with an ad hoc signature and no Apple Developer Team identifier.",
+        "ja": "0.8.6 の c3-macos.zip には、アドホック署名付きの Arm64 実行ファイルが入っています。Apple Developer Team 識別子は付いていません。"
+      }
+    ],
+    "02-getting-started/projects.md": [
+      {
+        "anchor": "source-project-structure",
+        "enLabel": "Project structure",
+        "jaLabel": "プロジェクトの構成",
+        "en": "With C3 0.8.6, the generated project also contains .gitignore and empty .gitkeep files to preserve directories.",
+        "ja": "C3 0.8.6 が生成するプロジェクトには、.gitignore と、ディレクトリを保持するための空の .gitkeep ファイルも含まれます。"
+      }
+    ],
+    "08-build-your-project/build-commands.md": [
+      {
+        "anchor": "source-common-additional-parameters",
+        "enLabel": "Common additional parameters",
+        "jaLabel": "よく使う追加オプション",
+        "en": "For C3 0.8.6, use --lib <name> to add a library by name, --libdir <dir> to add a library search directory, and --output-dir <dir> to override the output directory. The documented --output option was rejected by the compiler.",
+        "ja": "C3 0.8.6 では、ライブラリを名前で追加するには --lib <name>、検索ディレクトリの追加には --libdir <dir>、出力先の指定には --output-dir <dir> を使います。本文の --output はコンパイラでエラーになりました。"
+      },
+      {
+        "anchor": "source-init-a-new-project",
+        "enLabel": "Init a new project",
+        "jaLabel": "プロジェクトを初期化する",
+        "en": "C3 0.8.6 rejected a second positional argument to init. To choose a parent directory, change to that directory before running c3c init, or use c3c --path <absolute-dir> init <project_name>.",
+        "ja": "C3 0.8.6 では init の第2位置引数はエラーになります。作成先の親ディレクトリに移動してから c3c init を実行するか、c3c --path <absolute-dir> init <project_name> のように絶対パスを指定します。"
+      },
+      {
+        "anchor": "source-build",
+        "enLabel": "Build",
+        "jaLabel": "ビルドする",
+        "en": "The default executable template generated by C3 0.8.6 contained one target named after the project. The generated project had no debug or release target.",
+        "ja": "C3 0.8.6 が生成した既定の実行ファイル用テンプレートには、プロジェクトと同じ名前のターゲットが1つありました。生成したプロジェクトには debug と release はありません。"
+      },
+      {
+        "anchor": "source-dist",
+        "enLabel": "Dist",
+        "jaLabel": "配布用にパッケージ化する",
+        "en": "On macOS Arm64, c3c dist in C3 0.8.6 built the executable and its debug symbols in build/. It produced no separate package and did not run the executable during this check.",
+        "ja": "macOS Arm64 の C3 0.8.6 で c3c dist を実行すると、build/ に実行ファイルとデバッグシンボルが生成されました。この確認では、別の配布パッケージの生成や実行ファイルの起動は行われませんでした。"
+      },
+      {
+        "anchor": "source-docs",
+        "enLabel": "Docs",
+        "jaLabel": "文書を生成する",
+        "en": "C3 0.8.6 rejected c3c docs. The command c3c docgen src/main.c3 generated docs.html for the sample project.",
+        "ja": "C3 0.8.6 では c3c docs はエラーになります。サンプルプロジェクトで c3c docgen src/main.c3 を実行すると docs.html が生成されました。"
+      }
+    ],
+    "08-build-your-project/project-config.md": [
+      {
+        "anchor": "source-customizing-a-project",
+        "enLabel": "Customizing A Project",
+        "jaLabel": "プロジェクトをカスタマイズする",
+        "en": "C3 0.8.6 accepted the initial example as a JSON5 configuration when running c3c project view. To enable the commented-out c-include-dirs entry, put a closing quote after the key.",
+        "ja": "冒頭のサンプルを JSON5 設定として C3 0.8.6 の c3c project view で読み込めました。コメントアウトしてある c-include-dirs を有効にする場合は、キーの末尾に閉じ引用符を加えてください。"
+      }
+    ]
+  }
+}

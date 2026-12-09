@@ -4,6 +4,7 @@ description: project.json でプロジェクトのビルドを設定する方法
 order: 38
 categoryOrder: 8
 licenseSource: c3-web
+documentContext: [{"kind":"source","html":"<p>2026年12月8日時点の C3 公式文書の非公式日本語訳です。参照版は C3 0.8.6 です。 <a href=\"https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/build-your-project/project-config.md\">固定原典</a> · <a href=\"/docs/c3-lang/notices/C3-WEB-LICENSE.txt\">著作権表示と MIT ライセンス</a></p>"},{"kind":"editorial","html":"<p>冒頭のサンプルを JSON5 設定として C3 0.8.6 の c3c project view で読み込めました。コメントアウトしてある c-include-dirs を有効にする場合は、キーの末尾に閉じ引用符を加えてください。</p>","context":{"anchor":"source-customizing-a-project","label":"プロジェクトをカスタマイズする"}}]
 ---
 
 <a id="source-customizing-a-project"></a>
@@ -270,7 +271,7 @@ C ソースのコンパイルに使う C コンパイラです。C ソースを 
 
 #### `depends-on`
 
-ターゲット専用です。このターゲットより先にビルドする、同じプロジェクト内の他のターゲットを実行順に指定します。
+ターゲット専用です。このターゲットより先にビルドする、同じプロジェクト内の他のターゲットを記載順に指定します。
 
 ~~~json
 {
