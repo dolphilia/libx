@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-979-c3-lang-language-feature-inventory-review",
+  "cycle": 979,
+  "startedAt": "2026-12-09T11:44:00Z",
+  "endedAt": "2026-12-09T11:52:59.400Z",
+  "phase": "C3の全機能一覧の全文レビュー",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "Node.js 24.23.0", "pnpm 10.10.0", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/COMPARE_DOC_PROGRESS.json",
+      "sha256": "ec1e32aa6cddecf9768b3a784a76c2b7eb9eeab7f090f995fb4437e22c2218c3"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FEATURES_DOC_PROGRESS.json",
+      "sha256": "d0a2729ce96c8751ec570a048bfad7727ae77270d5c8865244b78504d935844f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FEATURES_DOC_REVIEW_MANIFEST.json",
+      "sha256": "44ed2bcad5deae14b7d468cf2e614126713b79205e6556c6bea507ac7aab6e24"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "全機能一覧の42アンカーと214項目、編集注記4箇所と固定コンパイラー",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FEATURES_DOC_REVIEW_MANIFEST.json",
+          "sha256": "44ed2bcad5deae14b7d468cf2e614126713b79205e6556c6bea507ac7aab6e24"
+        }
+      ]
+    },
+    {
+      "name": "英日106本文の表示、8,862内部リンク、索引とライセンス通知",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FEATURES_DOC_PROGRESS.json",
+          "sha256": "d0a2729ce96c8751ec570a048bfad7727ae77270d5c8865244b78504d935844f"
+        }
+      ]
+    },
+    { "name": "初回7ページの外部Previewと本番反映", "status": "pending", "evidence": [] }
+  ],
+  "decisions": [
+    "原典の機能一覧を保ち、固定コンパイラーで確認した接尾辞・アラインメント・属性・演算子の説明を注記した。"
+  ],
+  "unresolved": ["残り2ページの全訳・全文レビューと、初回7ページから順に行う公開。"],
+  "nextAction": "初回7ページは記録済みmainコミットで外部Previewを検証し、同じコミットを本番へ進める。並行してFAQの残り1ページとSpecificationのTypes以降を訳し、次の公開範囲を順次検証する。",
+  "resumeCondition": "INITIAL_RELEASE_VERIFICATION.jsonの公開候補、FEATURES_DOC_PROGRESS.jsonの53ページ、SPECIFICATION_DRAFT_PROGRESS.jsonの629行目までを確認する。"
+}

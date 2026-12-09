@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-980-c3-lang-faq-full-review",
+  "cycle": 980,
+  "startedAt": "2026-12-09T11:50:00Z",
+  "endedAt": "2026-12-09T11:55:03.960Z",
+  "phase": "C3 FAQの全33問の全文レビュー",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "Node.js 24.23.0", "pnpm 10.10.0", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FEATURES_DOC_PROGRESS.json",
+      "sha256": "d0a2729ce96c8751ec570a048bfad7727ae77270d5c8865244b78504d935844f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FAQ_DOC_PROGRESS.json",
+      "sha256": "f3dfbd8f15d056de8ce358bb88d85e5b1e4bf82782b750f4da1137ed64f0defb"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FAQ_DOC_REVIEW_MANIFEST.json",
+      "sha256": "702c9b99cd5a614310eaa36b200a607a7a8592e330c2d6df9be858b2a7fa521d"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "FAQの33問、18コード例、6リンク、C配列型とWebAssembly生成の照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FAQ_DOC_REVIEW_MANIFEST.json",
+          "sha256": "702c9b99cd5a614310eaa36b200a607a7a8592e330c2d6df9be858b2a7fa521d"
+        }
+      ]
+    },
+    {
+      "name": "英日108本文の表示、9,142内部リンク、索引とライセンス通知",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FAQ_DOC_PROGRESS.json",
+          "sha256": "f3dfbd8f15d056de8ce358bb88d85e5b1e4bf82782b750f4da1137ed64f0defb"
+        }
+      ]
+    },
+    { "name": "初回7ページの外部Previewと本番反映", "status": "pending", "evidence": [] }
+  ],
+  "decisions": ["FAQのコード例を原文のまま保持し、Cの配列ポインター表記とWASM生成結果を注記した。"],
+  "unresolved": ["Specificationの残りの節の全訳・全文レビューと、初回7ページから順に行う公開。"],
+  "nextAction": "初回7ページは記録済みmainコミットで外部Previewを検証し、同じコミットを本番へ進める。並行してSpecificationのTypes以降を訳し、次の公開範囲を順次検証する。",
+  "resumeCondition": "INITIAL_RELEASE_VERIFICATION.jsonの公開候補、FAQ_DOC_PROGRESS.jsonの54ページ、SPECIFICATION_DRAFT_PROGRESS.jsonの629行目までを確認する。"
+}
