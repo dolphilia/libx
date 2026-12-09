@@ -69,7 +69,7 @@ function labelOf(node) {
   return node.value ?? (node.children ?? []).map(labelOf).join('');
 }
 
-function fenceSpecificationExamples(body) {
+function normalizeSpecificationExamples(body) {
   // The upstream bitstruct examples are bare text. Keep every code line verbatim.
   let examples = 0;
   const fenced = body.replace(
@@ -80,7 +80,10 @@ function fenceSpecificationExamples(body) {
     }
   );
   assert.equal(examples, 4, 'Specification bitstruct examples');
-  return fenced;
+  // The pair of backticks inside the raw-string example needs a wider delimiter.
+  const rawBacktickExample = '`` `` ``';
+  assert.equal(fenced.split(rawBacktickExample).length, 2, 'Specification raw backtick example');
+  return fenced.replace(rawBacktickExample, '``` `` ```');
 }
 
 function headingAnchors(body) {
@@ -310,7 +313,7 @@ function generateDocuments(language, directory) {
     };
     const source = { ...page, body: draft?.content ?? page.body };
     if (page.sourcePath === 'docs/implementation-details/specification.md') {
-      source.body = fenceSpecificationExamples(source.body);
+      source.body = normalizeSpecificationExamples(source.body);
     }
     const body = convertedLinks(source, pagesByURL, selected, pagesByRoute, language);
     const originalCode = [];

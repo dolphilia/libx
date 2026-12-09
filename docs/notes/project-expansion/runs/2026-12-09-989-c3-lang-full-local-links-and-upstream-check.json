@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-989-c3-lang-full-local-links-and-upstream-check",
+  "cycle": 989,
+  "startedAt": "2026-12-09T12:47:00Z",
+  "endedAt": "2026-12-09T12:52:39.285Z",
+  "phase": "C3全55ページの内部リンク・サイドバー、および上流差分を照合",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["GitHub API", "Node.js", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+      "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DOC_PROGRESS.json",
+      "sha256": "b2dcf78f39d1f27f9e958c16b0d2607a97d59dc7a5e72fb5c0effa2724a2fc88"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_REVIEW_MANIFEST.json",
+      "sha256": "5f92acf2460b962980bb9a0b862c73da044903e77555f4d0d2ab63233679214d"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_REVIEW_AFTER_DOCS_EXPANSION.json",
+      "sha256": "f72b55b6e2f7db0d40fd8c852790af00265c5c283c74401518c455d21194f15d"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_LINK_AND_NAVIGATION_CHECK.json",
+      "sha256": "4f44383b981fc87b1f9e697be08618dcb5acd8940f200967d432c3e1709a777f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_SCOPE_CHECK_2026-12-09.json",
+      "sha256": "0eda6c5c7d60f8158351648b83e3344a04de0eb9f313187f7bcca9cea7685828"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "55ページの公式順、英日110件のレビューSHA・内部化126件・表示の照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_LINK_AND_NAVIGATION_CHECK.json",
+          "sha256": "4f44383b981fc87b1f9e697be08618dcb5acd8940f200967d432c3e1709a777f"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FULL_DOCS_RELEASE_REVIEW_MANIFEST.json",
+          "sha256": "5f92acf2460b962980bb9a0b862c73da044903e77555f4d0d2ab63233679214d"
+        }
+      ]
+    },
+    {
+      "name": "上流文書スコープと安定版C3コンパイラーの変更有無を別々に照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/UPSTREAM_SCOPE_CHECK_2026-12-09.json",
+          "sha256": "0eda6c5c7d60f8158351648b83e3344a04de0eb9f313187f7bcca9cea7685828"
+        }
+      ]
+    },
+    { "name": "本番配信と配信後確認", "status": "pending", "evidence": [] }
+  ],
+  "decisions": [
+    "以前のレビュー本文を保持し、収録済みの行き先に限ってリンクを接続し直した。標準ライブラリHTMLだけの上流更新は対象入力変更なしと記録した。"
+  ],
+  "unresolved": ["全55ページの統合候補と本番配信確認。"],
+  "nextAction": "初回7ページの本番を照合したら、全55ページの原文・訳文とナビゲーションを統合候補に反映し、同じmainコミットでPreview・本番を照合する。",
+  "resumeCondition": "FULL_DOCS_RELEASE_REVIEW_MANIFEST.jsonの55ページとFULL_DOCS_LINK_AND_NAVIGATION_CHECK.jsonの変更範囲を使用する。"
+}
