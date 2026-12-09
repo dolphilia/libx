@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 1150,
+  "revision": 1152,
   "projects": [
     {
       "id": "glfw",
@@ -70790,7 +70790,7 @@
       },
       "state": "verified",
       "lastValidStage": "verified",
-      "publication": "preview-verified",
+      "publication": "published",
       "owner": "codex-current-goal",
       "workspace": "/Users/dolphilia/Documents/github/libx",
       "createdAt": "2026-12-09T07:49:30.331Z",
@@ -71048,6 +71048,10 @@
         {
           "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_PREVIEW_PUBLICATION_CHECK.json",
           "sha256": "91276c2bbdeecffc0be158d0b29b6e631eee88708ca93ef8d2d7c5364a09111a"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_PUBLICATION.json",
+          "sha256": "e5c5abb05d2fe38734b17688593d5e386bb08ae5acb65117cc204926c381af2a"
         }
       ],
       "reviewManifest": {
@@ -71138,8 +71142,8 @@
           ]
         }
       },
-      "nextAction": "初回7ページの本番ワークフローを完了まで確認し、公開URLの英日本文をPreviewと照合する。その後、全55ページの候補をmainへ保存して公開する。",
-      "resumeCondition": "INITIAL_PREVIEW_PUBLICATION_CHECK.jsonのPreviewと本番ワークフローは同じmainコミット。全55ページの候補はFULL_DOCS_RELEASE_VERIFICATION.jsonを使用する。",
+      "nextAction": "全55ページの統合候補をmainに保存し、Previewと同じコミットで本番と公開後確認を行う。",
+      "resumeCondition": "初回7ページが公開済み。FULL_DOCS_RELEASE_VERIFICATION.jsonの対象・レビュー・本文SHAとGitHub mainを照合して全範囲の公開を続ける。",
       "excludedFromDeployment": false
     },
     {
@@ -71296,8 +71300,8 @@
           ]
         }
       },
-      "nextAction": "初回7ページを同一mainコミットのPreviewで確認して本番に反映する。その後、全55ページの候補をmainに保存し、全英日本文の外部Preview・本番を照合する。",
-      "resumeCondition": "初回候補の最新Preview SHAとINITIAL_RELEASE_VERIFICATION.json、および全55ページ候補のFULL_DOCS_RELEASE_VERIFICATION.jsonを照合する。",
+      "nextAction": "検証済みの全55ページをGitHub mainへ保存し、外部Previewの英日110本文を照合する。同じコミットで本番と公開後確認を行う。",
+      "resumeCondition": "初回7ページはINITIAL_PUBLICATION.jsonで本番確認済み。全55ページはFULL_DOCS_RELEASE_VERIFICATION.jsonの範囲と成果物SHAを使用する。",
       "excludedFromDeployment": false
     }
   ],

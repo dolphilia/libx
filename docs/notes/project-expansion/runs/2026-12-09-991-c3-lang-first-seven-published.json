@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-991-c3-lang-first-seven-published",
+  "cycle": 991,
+  "startedAt": "2026-12-09T12:57:27Z",
+  "endedAt": "2026-12-09T14:14:15.029Z",
+  "phase": "C3 初回7ページの本番公開と確認",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["GitHub Actions", "Cloudflare Pages", "Node.js", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_PUBLICATION.json",
+      "sha256": "e5c5abb05d2fe38734b17688593d5e386bb08ae5acb65117cc204926c381af2a"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "同じmainコミットとCloudflare Pages Preview、本番デプロイIDの照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_PUBLICATION.json",
+          "sha256": "e5c5abb05d2fe38734b17688593d5e386bb08ae5acb65117cc204926c381af2a"
+        }
+      ]
+    },
+    {
+      "name": "公開先の英日全本文と固定原典、検索・サイドバー、入口、404を照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_PUBLICATION.json",
+          "sha256": "e5c5abb05d2fe38734b17688593d5e386bb08ae5acb65117cc204926c381af2a"
+        }
+      ]
+    }
+  ],
+  "decisions": ["関連する最初の7ページの公開後に全範囲の公開を進める。"],
+  "unresolved": ["追加48ページの公開。"],
+  "nextAction": "全55ページの統合候補をmainに保存し、Previewと同じコミットで本番と公開後確認を行う。",
+  "resumeCondition": "初回7ページが公開済み。FULL_DOCS_RELEASE_VERIFICATION.jsonの対象・レビュー・本文SHAとGitHub mainを照合して全範囲の公開を続ける。"
+}
