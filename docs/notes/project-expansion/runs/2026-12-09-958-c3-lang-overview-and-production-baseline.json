@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-958-c3-lang-overview-and-production-baseline",
+  "cycle": 958,
+  "startedAt": "2026-12-09T08:36:02.226Z",
+  "endedAt": "2026-12-09T08:53:26.773Z",
+  "result": "complete",
+  "phase": "言語概要・Cからの移行の全文レビューと現行本番の保全検証",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": [
+    "Astro・parse5",
+    "C3 Compiler 0.8.6 (macOS Arm64)",
+    "Git merge-tree / git archive",
+    "GitHub Actions / 本番HTTP"
+  ],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+      "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_MANIFEST.json",
+      "sha256": "7e17c0b9361e828bca8fdc13f8e0764913c8798c4e159e37e825e2d8dc29f99f"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_REVIEW_MANIFEST.json",
+      "sha256": "d6cc0058370e58087859f00de738b16d3f35017a6ce85aa4d79f894aea7396d0"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_VALIDATION.json",
+      "sha256": "88b06e6aead628d7794a48f64c0188d9857d1336b48d06cd0683f9f2c1b403d0"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_PROGRESS.json",
+      "sha256": "b81e6a7aaca2326fdc4940834758b0b322da718101cca803380a289b70c68764"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_BASELINE_AUDIT.json",
+      "sha256": "c9cd291e11ab2c67715a5fbc91e02d5705c8a88c207ce52c40e0ebd444ec145d"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "Examples・Types・Cからの移行の原文・定本・日本語全文照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_REVIEW_MANIFEST.json",
+          "sha256": "d6cc0058370e58087859f00de738b16d3f35017a6ce85aa4d79f894aea7396d0"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_VALIDATION.json",
+          "sha256": "88b06e6aead628d7794a48f64c0188d9857d1336b48d06cd0683f9f2c1b403d0"
+        }
+      ]
+    },
+    {
+      "name": "初回7・全55定本の決定性および選択10英日の生成・20本文統合ビルド",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_VALIDATION.json",
+          "sha256": "88b06e6aead628d7794a48f64c0188d9857d1336b48d06cd0683f9f2c1b403d0"
+        }
+      ]
+    },
+    {
+      "name": "現行本番から欠けている209文書を分離環境で復元。原稿一致と全URLの生成・4公開代表の本文照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_BASELINE_AUDIT.json",
+          "sha256": "c9cd291e11ab2c67715a5fbc91e02d5705c8a88c207ce52c40e0ebd444ec145d"
+        }
+      ]
+    },
+    {
+      "name": "mainのリポジトリ全体CIと統合Pagesの外部プレビュー・本番",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "次回候補3ページは配信対象外の原稿とレビュー証拠に保存。初回の正式対象は7ページのまま。",
+    "現在のmainへ直ちに公開せず、公開済み4プロジェクトの文書を復元・検証してから公開する。"
+  ],
+  "unresolved": [
+    "全体検査の失敗解消と、公開済み209文書の保持を含むmain全体の統合。初回・次回の外部プレビューと本番。45ページの翻訳と検証。"
+  ],
+  "nextAction": "全55ページ中10ページの全文レビューとローカル検証を完了。初回公開の前に、本番209文書を保持したmainの統合と全体CIの復旧を進める。並行してLanguage Fundamentalsの翻訳へ進む。",
+  "resumeCondition": "初回はREVIEW_MANIFEST.json、次回候補3ページはOVERVIEW_REVIEW_MANIFEST.json、全体進捗はOVERVIEW_PROGRESS.json。本番比較と一時検証はPRODUCTION_BASELINE_AUDIT.jsonを参照。mainの既存候補は初回7ページ。"
+}

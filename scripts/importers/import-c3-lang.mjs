@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -111,13 +112,19 @@ function edit(text, edits) {
   return text;
 }
 
-function convertedLinks(page, pagesByURL, selected) {
+function convertedLinks(page, pagesByURL, selected, pagesByRoute, language = 'en') {
   const edits = [];
   visit(syntax.parse(page.body), (node) => {
     const { start, end } = node.position;
     // This placeholder in Project Configuration is prose, not an HTML element.
     if (node.type === 'html' && node.value === '<optional email>') {
       edits.push({ start: start.offset, end: end.offset, value: '&lt;optional email&gt;' });
+    }
+    // Keep escaped backticks as prose when both renderers and link checkers read the file.
+    if (node.type === 'text' && node.value.includes('`')) {
+      const raw = page.body.slice(start.offset, end.offset);
+      const escaped = raw.replace(/(?<!\\)((?:\\\\)*)\\`/g, '$1&#96;');
+      if (raw !== escaped) edits.push({ start: start.offset, end: end.offset, value: escaped });
     }
     if (node.type === 'code' && node.lang === 'c3') {
       const opening = page.body.slice(start.offset).split('\n', 1)[0];
@@ -132,7 +139,15 @@ function convertedLinks(page, pagesByURL, selected) {
     if (node.type !== 'link' || !node.url || /^(?:mailto|tel):/.test(node.url)) return;
     const origin = new URL(page.officialUrl);
     const sourceBase = new URL(page.sourcePath.slice('docs/'.length), origin.origin + '/');
-    const url = new URL(node.url, node.url.startsWith('#') ? origin : sourceBase);
+    let url = new URL(node.url, node.url.startsWith('#') ? origin : sourceBase);
+    if (language === 'ja') {
+      const peer = pagesByRoute.get(url.pathname.replace('/ja/', '/en/').replace(/\/?$/, '/'));
+      if (url.origin === origin.origin && peer) {
+        url = new URL(peer.officialUrl + url.search + url.hash.replace(/^#source-/, '#'));
+      } else if (node.url.startsWith('#source-')) {
+        url.hash = url.hash.replace(/^#source-/, '#');
+      }
+    }
     if (url.origin === origin.origin) {
       url.pathname = url.pathname.replace(/\/index\.md$/, '/').replace(/\.md$/, '/');
     }
@@ -142,7 +157,9 @@ function convertedLinks(page, pagesByURL, selected) {
     if (target && selected.has(target.sourcePath) && (!fragment || target.anchors.has(fragment))) {
       const hash = fragment ? '#source-' + fragment : '';
       destination =
-        (target === page && fragment && !url.search ? '' : target.route + url.search) + hash;
+        (target.id === page.id && fragment && !url.search
+          ? ''
+          : target.route.replace('/en/', '/' + language + '/') + url.search) + hash;
     }
     destination = destination.replace(
       'https://github.com/c3lang/c3c/releases/latest/download/',
@@ -228,60 +245,92 @@ const pages = scope.pages.map((page, index) => {
   };
 });
 const pagesByURL = new Map(pages.map((page) => [page.officialUrl, page]));
+const pagesByRoute = new Map(pages.map((page) => [page.route, page]));
 assert.equal(pagesByURL.size, 55);
-const selected = new Set(
-  process.argv.includes('--initial')
-    ? pages
-        .filter((page) =>
-          ['Introduction', 'Getting Started', 'Build Your Project'].includes(page.navigation[0])
-        )
-        .map((page) => page.sourcePath)
-    : scope.pages.map((page) => page.sourcePath)
-);
-const trialRoot = path.join(root, '.tmp/c3-lang');
-const check = process.argv.includes('--check');
-const target = path.join(trialRoot, process.argv.includes('--initial') ? 'initial-en' : 'docs-en');
 const options = process.argv.slice(2);
-assert.ok(
-  options.every((argument) => ['--check', '--initial'].includes(argument)),
-  'Unknown option'
+const initial = options.includes('--initial');
+const check = options.includes('--check');
+const drafts = options.includes('--drafts');
+const selections = options.filter((argument) => argument.startsWith('--pages='));
+assert.equal(
+  options.length,
+  Number(initial) + Number(check) + Number(drafts) + selections.length,
+  'Unexpected option'
 );
+assert.ok(selections.length <= 1 && !(initial && selections.length), 'Conflicting page selections');
+const pagesById = new Map(pages.map((page) => [page.id, page]));
+const requestedIds = selections[0]?.slice('--pages='.length).split(',') ?? [];
+assert.equal(new Set(requestedIds).size, requestedIds.length, 'Duplicate page ID');
+const selectedPages = selections.length
+  ? requestedIds.map((id) => {
+      const page = pagesById.get(id);
+      assert.ok(page, 'Unknown page ID: ' + id);
+      return page;
+    })
+  : pages.filter(
+      (page) =>
+        !initial ||
+        ['Introduction', 'Getting Started', 'Build Your Project'].includes(page.navigation[0])
+    );
+const selected = new Set(selectedPages.map((page) => page.sourcePath));
+const trialRoot = path.join(root, '.tmp/c3-lang');
+const selectionName = selections.length
+  ? 'scope-' + createHash('sha256').update(JSON.stringify(requestedIds.sort())).digest('hex')
+  : initial
+    ? 'initial'
+    : 'docs';
+const target = path.join(trialRoot, selections.length ? selectionName : selectionName + '-en');
+const outputs = [];
+function generateDocuments(language, directory) {
+  for (const page of selectedPages) {
+    const draft =
+      language === 'ja'
+        ? matter(fs.readFileSync(path.join(root, input, 'drafts/ja', page.id), 'utf8'))
+        : null;
+    const frontmatter = draft?.data ?? {
+      title: page.title,
+      description: page.description,
+      order: page.order,
+      categoryOrder: page.categoryOrder,
+      licenseSource: 'c3-web',
+    };
+    const source = draft ? { ...page, body: draft.content } : page;
+    const body = convertedLinks(source, pagesByURL, selected, pagesByRoute, language);
+    const originalCode = [];
+    const generatedCode = [];
+    visit(syntax.parse(source.body), 'code', (node) => originalCode.push(node.value));
+    visit(syntax.parse(body), 'code', (node) => generatedCode.push(node.value));
+    assert.deepEqual(generatedCode, originalCode, page.sourcePath + ': code contents');
+    const file = path.join(directory, page.id);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, matter.stringify(body, frontmatter));
+  }
+}
+for (const language of drafts ? ['en', 'ja'] : ['en']) {
+  outputs.push({
+    kind: 'directory',
+    targetPath: language === 'en' ? target : path.join(trialRoot, selectionName + '-ja'),
+    generate(directory) {
+      generateDocuments(language, directory);
+    },
+  });
+}
 const results = prepareImportBatch({
   stagingRoot: trialRoot,
   check,
-  outputs: [
-    {
-      kind: 'directory',
-      targetPath: target,
-      generate(directory) {
-        for (const page of pages.filter(({ sourcePath }) => selected.has(sourcePath))) {
-          const frontmatter = {
-            title: page.title,
-            description: page.description,
-            order: page.order,
-            categoryOrder: page.categoryOrder,
-            licenseSource: 'c3-web',
-          };
-          const body = convertedLinks(page, pagesByURL, selected);
-          const originalCode = [];
-          const generatedCode = [];
-          visit(syntax.parse(page.body), 'code', (node) => originalCode.push(node.value));
-          visit(syntax.parse(body), 'code', (node) => generatedCode.push(node.value));
-          assert.deepEqual(generatedCode, originalCode, page.sourcePath + ': code contents');
-          const file = path.join(directory, page.id);
-          fs.mkdirSync(path.dirname(file), { recursive: true });
-          fs.writeFileSync(file, matter.stringify(body, frontmatter));
-        }
-      },
-    },
-  ],
+  outputs,
 });
-if (check) assert.ok(results[0].matches, 'Regenerated documents differ: ' + target);
-console.log(
-  'C3 English canonical: ' +
-    selected.size +
-    ' pages, ' +
-    (check ? 'reproduced' : 'generated') +
-    ' at ' +
-    path.relative(root, target)
-);
+for (const [index, output] of outputs.entries()) {
+  if (check)
+    assert.ok(results[index].matches, 'Regenerated documents differ: ' + output.targetPath);
+  console.log(
+    'C3 ' +
+      (index === 0 ? 'English canonical' : 'Japanese drafts') +
+      ': ' +
+      selected.size +
+      ' pages, ' +
+      (check ? 'reproduced' : 'generated') +
+      ' at ' +
+      path.relative(root, output.targetPath)
+  );
+}

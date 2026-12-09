@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "frozenSourceCommit": "824a5a66ffb71b1026c259bc60c8702d625b98d2",
+  "reviewedPageCount": 10,
+  "targets": [
+    "03-language-overview/examples.md",
+    "03-language-overview/types.md",
+    "04-c-to-c3/a-guide-for-c-programmers.md"
+  ],
+  "review": {
+    "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_REVIEW_MANIFEST.json",
+    "sha256": "d6cc0058370e58087859f00de738b16d3f35017a6ce85aa4d79f894aea7396d0"
+  },
+  "conversion": {
+    "path": "scripts/importers/import-c3-lang.mjs",
+    "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+  },
+  "productionBaseline": {
+    "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_BASELINE_AUDIT.json",
+    "sha256": "c9cd291e11ab2c67715a5fbc91e02d5705c8a88c207ce52c40e0ebd444ec145d"
+  },
+  "outputCoverage": {
+    "bodyArticles": 20,
+    "checkedLocalLinks": 884,
+    "searchEntries": {
+      "en": 10,
+      "ja": 10
+    },
+    "officialSidebarOrder": true,
+    "sourceCoverageAndReviewedHashes": true,
+    "overviewCodeBlocksPerLanguage": 90,
+    "typesTablesPerLanguage": 3,
+    "sourceNoticeByteIdentical": true
+  },
+  "localeClosure": {
+    "firstScope": 7,
+    "fullScope": 55,
+    "selectedScope": 10,
+    "reproducibleEnglish": true,
+    "reproducibleJapaneseSelected": true
+  },
+  "compiler": {
+    "version": "0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "verifiedArchiveDigest": "e485c076a8eb6125c064040d091ff12bfa9fa8090e415f910c2a385cec961305",
+    "checks": [
+      {
+        "spec": "Typesの型・リテラル・Optional・inline typedef",
+        "command": "c3c compile-run types.c3",
+        "sourceSHA256": "493af88fa6537d1649b6e650f3b320c5fa6efe1458502f7117ac7a968ed2afaa",
+        "result": "exit 0"
+      },
+      {
+        "spec": "Examplesのゲーム2本の上流コード",
+        "command": "c3c compile -C guess.c3; c3c compile -C rock-paper-scissors.c3",
+        "sourceSHA256": [
+          "33f73233a0bc55f25a84d7b02626e7013455a3cb68033a3e92a06ca4a51c72fb",
+          "4551228d8a32077056cc5cd90edd9e3cc1506a02c4689202b198c015403d77ea"
+        ],
+        "result": "both exit 0"
+      },
+      {
+        "spec": "Cからの移行のメンバー参照・配列間接参照・ビット演算優先順・8進・ゼロ初期化",
+        "command": "c3c compile-run c-migration.c3",
+        "sourceSHA256": "44ab4a6070d9a975ff2d3e8e8f30e1ab30264f779d40bde9ff0111174306a9a9",
+        "result": "exit 0"
+      }
+    ]
+  },
+  "localSelectiveBuild": {
+    "status": "passed",
+    "command": "pnpm build:selective --projects=c3-lang",
+    "sitePageCount": 25,
+    "appBodyCount": 20,
+    "rootLinkIssues": 1408,
+    "c3NewRootLinkIssues": 0
+  },
+  "outstanding": [
+    "全体CIの静的解析と既存の検査失敗",
+    "公開済み4プロジェクトを保持するmain全体の統合",
+    "Cloudflare Pages外部プレビュー・本番・公開後確認"
+  ]
+}
