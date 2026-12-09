@@ -31,6 +31,13 @@ Cloudflare Pagesのworkflowでは品質ジョブだけがビルドします。sm
 
 このCI構成は[GitHubのartifact受け渡し](https://docs.github.com/en/actions/tutorials/store-and-share-data)と[キャッシュの復元・保存](https://github.com/actions/cache)を利用します。選択ビルドの導入だけでは、Cloudflare上の子単位の独立公開にはなりません。
 
+### mainからのPreviewとProduction
+
+1. 検証した対象差分を `main` にコミットし、`git push origin main` を実行します。`main` へのpushでは品質検査が起動します。
+2. GitHub Actionsの **Deploy to Cloudflare Pages** で **Run workflow** を開き、Gitブランチに `main`、`deploy_target` に `preview` を指定します。`preview_branch` の既定値 `ci-preview` はCloudflare Pages上の配信先名です。
+3. PreviewのコミットIDと表示を確認します。本番公開条件を満たし、`origin/main` がPreviewで確認したコミットを指しているときに、同じworkflowを `main` と `deploy_target=production` で実行します。`main` が進んだ場合は、差分と公開対象を見直してPreviewから確認し直します。
+4. 本番デプロイのコミットIDと公開URLを照合し、公開後の確認結果を記録します。詳細は[配信workflow](../../.github/workflows/cloudflare-pages-deploy.yml)を参照してください。
+
 ## 🚀 クイックスタート（推奨）
 
 最も効率的なビルド・デプロイ方法から始めましょう。
@@ -38,17 +45,11 @@ Cloudflare Pagesのworkflowでは品質ジョブだけがビルドします。sm
 ### 基本的なデプロイワークフロー
 
 ```bash
-# 完全なビルドとデプロイ（すべてのプロジェクト）
-pnpm build:deploy && pnpm deploy:pages
-
-# 選択的ビルド・デプロイ（変更されたプロジェクトのみ - 🆕推奨）
-pnpm build:deploy-selective --projects=sample-docs && pnpm deploy:pages
-
-# または段階的に実行
-pnpm build:sidebar    # サイドバー生成
-pnpm build           # 統合ビルド
-pnpm deploy:pages    # Cloudflare Pagesにデプロイ
+# 変更したプロジェクトの統合ビルドを確認
+pnpm build:selective --projects=sample-docs
 ```
+
+外部Previewと本番公開は[mainからのPreviewとProduction](#mainからのpreviewとproduction)の手順で実行します。
 
 ### 選択的ビルド（🆕 新機能）
 
@@ -684,10 +685,9 @@ node -c scripts/build-integrated.js
 
 #### ルール策定
 
-1. **ブランチ戦略**
-   - `main` - プロダクションビルド
-   - `develop` - 開発統合ブランチ
-   - `feature/*` - 機能開発ブランチ
+1. **Gitの作業と配信**
+   - 作業・コミット・pushは `main` に統一し、他の作業の差分を混在させない
+   - 外部Previewと本番公開は `main` を指定して配信workflowを実行する
 
 2. **デプロイ権限**
    - プロダクションデプロイは限定メンバーのみ

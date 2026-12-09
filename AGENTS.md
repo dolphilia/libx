@@ -47,7 +47,7 @@ Astroとpnpmのモノレポ。実行環境・コマンドは [package.json](pack
 - 本番・外部プレビューは統合Cloudflare Pagesを使用する。Cloudflare Workersは開発・検証にも使用しない。ローカルはAstroの開発・プレビューまたは上記の統合プレビューを使う。ブラウザー内のService Workerはこの制限の対象外。
 - 公開候補には対象の検証済み変更だけを含める。pushで外部プレビューが起動し得るため、[配信workflow](.github/workflows/cloudflare-pages-deploy.yml)と対象差分を確認する。
 - 文書は原文コピーと翻訳をLibxで読める範囲で提供する。原文自体の完全性や元サイトの機能再現を要求せず、制限は注記・原典リンクで補う。Libxによる意味の欠落・誤訳と閲覧上の破損を確認する。
-- 公式文書の追加・更新は[継続計画](docs/plans/CONTINUOUS_DOCUMENT_PROJECT_EXPANSION_PLAN.md)と[運用設定](docs/notes/project-expansion/POLICY.json)に従う。公開条件を満たした案件は、都度承認なしで公開デプロイ・公開後確認まで進める。この承認を無関係な変更へ拡張しない。
+- 公式文書の追加・更新は[継続計画](docs/plans/CONTINUOUS_DOCUMENT_PROJECT_EXPANSION_PLAN.md)と[運用設定](docs/notes/project-expansion/POLICY.json)に従い、Gitの作業・保存・配信workflowの実行元を `main` に統一する。公開条件を満たした案件は、都度承認なしで公開デプロイ・公開後確認まで進める。この承認を無関係な変更へ拡張しない。
 - 明示的な作業・公開停止指示を優先する。定期実行の設定は別途指示がある場合のみ行う。
 
 詳細は [README.md](README.md)、[docsの索引](docs/README.md)、[テンプレート案内](templates/README.md)を必要に応じて参照する。[CLAUDE.md](CLAUDE.md)は補足資料とし、実装上の挙動は現行コード・設定で確認する。

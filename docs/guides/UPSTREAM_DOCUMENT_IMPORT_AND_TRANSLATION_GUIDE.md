@@ -162,7 +162,7 @@ git diff --check
 
 ### PreviewとProduction
 
-選択的ビルドと成果物予算検査に合格してからPreviewへ公開する。Productionは管理者の明示判断を必要とし、パイロット完了と自動的に同一視しない。
+選択的ビルドと成果物予算検査に合格してから、[mainからのPreviewとProduction](BUILD_AND_DEPLOYMENT_GUIDE.md#mainからのpreviewとproduction)の手順で公開する。継続追加・更新案件の公開可否は[継続計画](../plans/CONTINUOUS_DOCUMENT_PROJECT_EXPANSION_PLAN.md#5-完了と公開)に従う。パイロットのProduction公開は管理者の明示判断を必要とする。
 
 ## 10. 振り返り
 

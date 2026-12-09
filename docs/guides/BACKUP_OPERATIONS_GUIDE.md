@@ -42,11 +42,13 @@ libxプロジェクトでは、**3層のバックアップ構造**を採用し�
 
 **ベストプラクティス：**
 ```bash
-# 作業前にブランチを作成
-git checkout -b feature/my-changes
+# mainで作業を開始
+git status --short --branch
+git switch main
 
-# こまめにコミット
-git add .
+# 対象の差分をコミット
+git add -p
+git diff --cached --check
 git commit -m "変更内容の説明"
 ```
 
@@ -320,20 +322,19 @@ git reset --hard abc1234
 
 **作業開始前のチェックリスト：**
 ```bash
-# 1. 現在の状態を確認
-git status
+# 1. 現在の状態を確認し、mainに切り替え
+git status --short --branch
+git switch main
 
 # 2. 最新版を取得
-git pull
+git pull --ff-only origin main
 
-# 3. 作業用ブランチを作成
-git checkout -b feature/update-docs
-
-# 4. 変更を実施
+# 3. 変更を実施
 # ... ドキュメント編集など ...
 
-# 5. こまめにコミット
-git add .
+# 4. 対象の差分をコミット
+git add -p
+git diff --cached --check
 git commit -m "ドキュメント更新: XXX"
 ```
 
@@ -409,12 +410,13 @@ done
 # 1. Gitの状態を確認
 git status
 
-# 2. コミットされていない重要な変更があればコミット
-git add .
+# 2. 保存する差分を選んでコミット
+git add -p
+git diff --cached --check
 git commit -m "作業前のコミット"
 
-# 3. ブランチを作成（大きな変更の場合）
-git checkout -b feature/major-changes
+# 3. 復旧の起点となるmainのコミットを確認
+git log -1 --oneline main
 
 # 4. バックアップディレクトリの容量を確認
 du -sh .backups
