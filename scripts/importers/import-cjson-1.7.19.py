@@ -6,7 +6,8 @@ from pathlib import Path
 from html.parser import HTMLParser
 import argparse,hashlib,html,json,re
 import markdown
-p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);p.add_argument('--check',action='store_true');a=p.parse_args();root=a.root.resolve();notes=root/'docs/notes/document-import/cjson/v1-7-19';app=root/'apps/cjson';lock=json.loads((notes/'SOURCE_LOCK.json').read_text());assert markdown.__version__=='3.7',markdown.__version__
+p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]);p.add_argument('--check',action='store_true');p.add_argument('--check-presented',action='store_true');a=p.parse_args();root=a.root.resolve();notes=root/'docs/notes/document-import/cjson/v1-7-19';app=root/'apps/cjson';lock=json.loads((notes/'SOURCE_LOCK.json').read_text());assert markdown.__version__=='3.7',markdown.__version__
+if a.check_presented and not a.check:p.error('--check-presented requires --check')
 for rec in lock['inputs']:assert hashlib.sha256((notes/'source'/rec['path']).read_bytes()).hexdigest()==rec['sha256'],rec['path']
 commit=lock['commit'];base=f'https://github.com/DaveGamble/cJSON/blob/{commit}/';mapping=json.loads((notes/'CONTENT_MAP.json').read_text());outputs={};summary=[]
 annotation='''<aside class="libx-source-notes" aria-label="libx source notes">
@@ -43,7 +44,11 @@ for rec in mapping['pages']:
  sourceId={'README.md':'cjson-readme','LICENSE':'cjson-license','CONTRIBUTORS.md':'cjson-contributors'}[name];front='---\ntitle: '+json.dumps(rec['title']['en'])+'\nlicenseSource: '+sourceId+'\ntoc:\n  maxLevel: 6\n---\n\n';article=front+'<div class="cjson-upstream-document">\n'+body+'\n</div>\n'+(annotation+'\n' if name=='README.md' else '')
  outputs[app/'src/content/docs/v1-7-19/en'/rec['page']]=article.encode();outputs[notes/'generated/canonical'/rec['page']]=article.encode();outputs[notes/'generated/source-fragments'/(name+'.html')]=(body+'\n').encode();summary.append({'source':name,'page':rec['page'],'sha256':hashlib.sha256(article.encode()).hexdigest(),'originalHeadingCount':len(parsed.ids),'preBlocks':len(expect),'originalCodeOrNoticeExact':True,'annotationSeparate':name=='README.md'})
 outputs[app/'public/assets/cJSON-LICENSE.txt']=(notes/'source/LICENSE').read_bytes();outputs[notes/'generated/assets/cJSON-LICENSE.txt']=(notes/'source/LICENSE').read_bytes();outputs[notes/'generated/GENERATION.json']=(json.dumps({'generator':'scripts/importers/import-cjson-1.7.19.py','markdownVersion':markdown.__version__,'fixedCommit':commit,'pages':summary,'repairs':mapping['transformations'],'sourceExecution':False,'translationGenerated':False,'scope':'Full fixed README/NOTICE/contributor list with editorial notes separated from upstream body.'},ensure_ascii=False,indent=2)+'\n').encode()
+presented=[]
 for out,b in outputs.items():
- if a.check:assert out.exists() and out.read_bytes()==b,str(out)
+ if a.check_presented and (app/'src/content/docs') in out.parents:
+  assert out.is_file(),str(out)
+  presented.append({'path':out.relative_to(root).as_posix(),'sha256':hashlib.sha256(b).hexdigest()})
+ elif a.check:assert out.exists() and out.read_bytes()==b,str(out)
  else:out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(b)
-print(json.dumps({'mode':'check' if a.check else 'write','outputs':len(outputs),'pages':summary},ensure_ascii=False))
+print(json.dumps({'mode':'check' if a.check else 'write','outputs':len(outputs),'pages':summary,**({'presented':presented} if a.check_presented else {})},ensure_ascii=False))

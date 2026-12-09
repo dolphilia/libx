@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -15,14 +16,30 @@ const signoffTemplatePath = path.join(
 );
 const snapshots = ['v2026-08-20', 'v2026-08-23'];
 const batchSize = 25;
-const check = process.argv.includes('--check');
+const baseline = process.argv
+  .find((argument) => argument.startsWith('--check-baseline='))
+  ?.split('=')[1];
+const check = process.argv.includes('--check') || baseline !== undefined;
+if (baseline !== undefined && !/^[0-9a-f]{40}$/.test(baseline))
+  throw new Error('--check-baseline requires a full commit SHA');
 
-const readJson = (pathname) => JSON.parse(fs.readFileSync(pathname, 'utf8'));
+function readInput(pathname, optional = false) {
+  if (baseline === undefined) {
+    if (optional && !fs.existsSync(pathname)) return { reviews: [] };
+    return JSON.parse(fs.readFileSync(pathname, 'utf8'));
+  }
+  const relative = path.relative(rootDir, pathname);
+  const git = (args) =>
+    execFileSync('git', args, { cwd: rootDir, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  if (optional && !git(['ls-tree', '--name-only', baseline, '--', relative]).trim())
+    return { reviews: [] };
+  return JSON.parse(git(['show', baseline + ':' + relative]));
+}
 const stableJson = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const queues = Object.fromEntries(
   snapshots.map((snapshot) => [
     snapshot,
-    readJson(path.join(notesRoot, 'snapshots', snapshot, 'FINAL_REVIEW_QUEUE.json')),
+    readInput(path.join(notesRoot, 'snapshots', snapshot, 'FINAL_REVIEW_QUEUE.json')),
   ])
 );
 
@@ -34,9 +51,7 @@ const pendingBySnapshot = Object.fromEntries(
       snapshot,
       'PRE_AUTOMATED_FINAL_REVIEW_RESULTS.json'
     );
-    const preAutomatedResults = fs.existsSync(preAutomatedResultsPath)
-      ? readJson(preAutomatedResultsPath)
-      : { reviews: [] };
+    const preAutomatedResults = readInput(preAutomatedResultsPath, true);
     const previouslyApproved = new Set(
       (preAutomatedResults.reviews ?? [])
         .filter((review) => review.decision === 'approved')

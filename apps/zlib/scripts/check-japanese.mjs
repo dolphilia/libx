@@ -4,9 +4,12 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { parse, parseFragment } from 'parse5';
+import { parse } from 'parse5';
+import { reviewedPresentation } from '../../../scripts/project-expansion/reviewed-presentation.mjs';
+import { parsePresentedDocument } from './parse-presented-document.mjs';
 const sourceOnly = process.argv.includes('--source-only');
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const presentation = reviewedPresentation(path.resolve(app, '../..'));
 const read = (p) => fs.readFileSync(path.join(app, p), 'utf8');
 const hash = (s) => createHash('sha256').update(s).digest('hex');
 const attr = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
@@ -34,16 +37,9 @@ assert.equal(review.pages.length, 14);
 for (const p of plans) {
   const record = review.pages.find((r) => r.page === p.page);
   assert(record, p.page);
-  assert.equal(
-    hash(read(record.canonical)),
-    record.canonicalSHA256,
-    p.page + ' canonical review hash'
-  );
-  assert.equal(
-    hash(read(record.translation)),
-    record.translationSHA256,
-    p.page + ' translation review hash'
-  );
+  for (const role of ['canonical', 'translation']) {
+    presentation.read({ path: 'apps/zlib/' + record[role], sha256: record[role + 'SHA256'] });
+  }
   assert.equal(
     hash(read(record.source)),
     record.sourceSHA256,
@@ -57,9 +53,7 @@ for (const p of plans) {
     { cwd: app, encoding: 'utf8' }
   );
   assert.equal(scoped.status, 0, p.page + ' ' + scoped.stderr);
-  const source = parseFragment(
-    read(record.translation).replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '')
-  );
+  const source = parsePresentedDocument(read(record.translation));
   const rendered = sourceOnly
     ? null
     : parse(read('dist/v1-3-2/ja/' + p.page.replace(/\.md$/, '') + '/index.html'));

@@ -11,7 +11,7 @@ import { readJsoncFile } from './jsonc-utils.js';
 
 const markdownParser = unified().use(remarkParse).use(remarkGfm);
 const mdxParser = unified().use(remarkParse).use(remarkGfm).use(remarkMdx);
-const TRANSLATABLE_FRONTMATTER = new Set(['title', 'description', 'documentContext']);
+const TRANSLATABLE_FRONTMATTER = new Set(['title', 'description']);
 
 function listContentFiles(root, base = root) {
   if (!fs.existsSync(root)) return [];
@@ -44,6 +44,12 @@ function immutableFrontmatter(data) {
   return stable(
     Object.fromEntries(Object.entries(data).filter(([key]) => !TRANSLATABLE_FRONTMATTER.has(key)))
   );
+}
+
+function translatedPageMetadata(data) {
+  const metadata = { ...data };
+  delete metadata.documentContext;
+  return metadata;
 }
 
 function htmlAttributes(value, names) {
@@ -245,8 +251,8 @@ export function validateTranslatedContent({
 
         compare(
           'Frontmatter不変項目',
-          sourceDocument.frontmatter,
-          targetDocument.frontmatter,
+          translatedPageMetadata(sourceDocument.frontmatter),
+          translatedPageMetadata(targetDocument.frontmatter),
           relativePath,
           report.errors
         );

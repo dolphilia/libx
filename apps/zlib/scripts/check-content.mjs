@@ -3,9 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { parse, parseFragment } from 'parse5';
+import { parse } from 'parse5';
+import { reviewedPresentation } from '../../../scripts/project-expansion/reviewed-presentation.mjs';
+import { parsePresentedDocument } from './parse-presented-document.mjs';
 
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(app, '../..');
+const presentation = reviewedPresentation(root);
 const args = new Set(process.argv.slice(2));
 const errors = [],
   pending = [];
@@ -34,11 +38,20 @@ const allFiles = (root) =>
         )
     : [];
 const canonical = path.join(app, 'src/content/docs/v1-3-2/en');
-const generated = spawnSync('python3', [path.join(app, 'scripts/import-canonical.py'), '--check'], {
-  encoding: 'utf8',
-});
+const generated = spawnSync(
+  'python3',
+  [path.join(app, 'scripts/import-canonical.py'), '--check', '--check-presented'],
+  { encoding: 'utf8' }
+);
+let generatedHashes = new Map();
 if (generated.status !== 0)
   errors.push({ kind: 'regeneration', stdout: generated.stdout, stderr: generated.stderr });
+else {
+  const articles = JSON.parse(generated.stdout).presented;
+  generatedHashes = new Map(articles.map(({ path, sha256 }) => [path, sha256]));
+  if (articles.length !== plans.length || generatedHashes.size !== plans.length)
+    errors.push({ kind: 'regenerated article set', total: articles.length });
+}
 const files = allFiles(canonical)
   .map((f) => path.relative(canonical, f))
   .sort();
@@ -53,9 +66,15 @@ for (const p of plans) {
     continue;
   }
   const md = fs.readFileSync(file, 'utf8');
-  if (hash(md) !== mapping.pages.find((x) => x.page === p.page)?.sha256)
-    errors.push({ kind: 'canonical hash', page: p.page });
-  const body = md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+  const relative = path.relative(root, file);
+  const reviewedHash = mapping.pages.find((x) => x.page === p.page)?.sha256;
+  if (generated.status === 0 && reviewedHash !== generatedHashes.get(relative))
+    errors.push({ kind: 'regenerated canonical hash', page: p.page });
+  try {
+    presentation.read({ path: relative, sha256: reviewedHash });
+  } catch (error) {
+    errors.push({ kind: 'canonical hash', page: p.page, message: error.message });
+  }
   const actualFile = args.has('--rendered')
     ? path.join(app, 'dist/v1-3-2/en', route(p.page), 'index.html')
     : file;
@@ -65,7 +84,7 @@ for (const p of plans) {
   }
   const doc = args.has('--rendered')
     ? parse(fs.readFileSync(actualFile, 'utf8'))
-    : parseFragment(body);
+    : parsePresentedDocument(md);
   const ids = walk(doc, (n) => !!attr(n, 'id')).map((n) => attr(n, 'id'));
   for (const id of new Set(ids))
     if (ids.filter((x) => x === id).length !== 1)

@@ -9,6 +9,8 @@ manifest=json.loads((META/'source-manifest.json').read_text());plans=json.loads(
 for file in manifest['files']:assert SHA((APP/file['path']).read_bytes())==file['sha256'],file['path']
 assert SHA((APP/manifest['officialArchive']['path']).read_bytes())==manifest['officialArchive']['sha256']
 CHECK='--check' in sys.argv
+CHECK_PRESENTED='--check-presented' in sys.argv
+assert not CHECK_PRESENTED or CHECK, '--check-presented requires --check'
 def comments(text):
     # Scan strings as well as comments. Do not interpret comment-like strings.
     i = 0
@@ -195,8 +197,12 @@ assert len(generated)==14 and sum(map(len,expected.values()))==321 and len(ancho
 outputs={str(pathlib.Path('src/content/docs/v1-3-2/en')/p):s for p,s in generated.items()}
 outputs.update({'meta/canonical-map.json':json.dumps({'pages':maps,'anchors':{n:{'page':page_for_block[i],'block':i} for n,i in anchors.items()},'sourceByteReconstruction':'whole headers and plaintext companions exact','manConversion':'system mandoc whole head table, manual-text, foot table; original roff retained','tableRows':table_rows},ensure_ascii=False,indent=2)+'\n','meta/expected-blocks.json':json.dumps(expected,ensure_ascii=False,indent=2)+'\n'})
 existing=set(str(p.relative_to(DOCS)) for p in DOCS.rglob('*.md')) if DOCS.exists() else set();assert existing<=set(generated),'Unexpected canonical pages require explicit reconciliation'
+presented=[]
 for target,text in outputs.items():
  p=APP/target
- if CHECK:assert p.exists() and p.read_text()==text,'canonical regeneration differs: '+target
+ if CHECK_PRESENTED and DOCS in p.parents:
+  assert p.is_file(),target
+  presented.append({'path':'apps/zlib/'+target,'sha256':SHA(text)})
+ elif CHECK:assert p.exists() and p.read_text()==text,'canonical regeneration differs: '+target
  else:p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text)
-print(json.dumps({'status':'regeneration matches' if CHECK else 'generated','pages':14,'displayBlocks':321,'anchors':108,'tableRows':table_rows,'translation':'not assessed by canonical importer','renderedCheck':'pending'}))
+print(json.dumps({'status':'regeneration matches' if CHECK else 'generated','pages':14,'displayBlocks':321,'anchors':108,'tableRows':table_rows,'translation':'not assessed by canonical importer','renderedCheck':'pending',**({'presented':presented} if CHECK_PRESENTED else {})}))

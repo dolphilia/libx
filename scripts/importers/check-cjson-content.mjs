@@ -7,6 +7,8 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
+import matter from 'gray-matter';
+import { reviewedPresentation } from '../project-expansion/reviewed-presentation.mjs';
 const arg = process.argv.indexOf('--root');
 const root =
   arg < 0
@@ -62,12 +64,19 @@ for (const input of manifest.inputs) {
 }
 const rendered = process.argv.includes('--rendered');
 const python = process.env.LIBX_CJSON_PYTHON ?? 'python3';
+const presentation = reviewedPresentation(root);
 const regeneration = [
   ...['import-cjson-1.7.19.py', 'assemble-cjson-translation.py'].map((script) =>
     JSON.parse(
       execFileSync(
         python,
-        [path.join(root, 'scripts/importers', script), '--root', root, '--check'],
+        [
+          path.join(root, 'scripts/importers', script),
+          '--root',
+          root,
+          '--check',
+          '--check-presented',
+        ],
         { encoding: 'utf8' }
       )
     )
@@ -80,13 +89,28 @@ const expectedPages = [
 ];
 assert.deepEqual([...review.scope].sort(), expectedPages);
 assert.deepEqual(review.pages.map((p) => p.id).sort(), expectedPages);
+const regeneratedArticles = regeneration.flatMap(({ presented }) => presented);
+assert.equal(regeneratedArticles.length, expectedPages.length * 2);
+const regeneratedByPath = new Map(
+  regeneratedArticles.map((record) => [record.path, record.sha256])
+);
+assert.equal(regeneratedByPath.size, regeneratedArticles.length);
 const sourceTargets = new Map();
+const presentedMarkup = (file) => {
+  const document = matter(read(file));
+  const contexts = document.data.documentContext ?? [];
+  return {
+    body: parse(document.content),
+    contexts,
+    full: parse(document.content + '\n' + contexts.map(({ html }) => html).join('\n')),
+  };
+};
 for (const lang of ['en', 'ja'])
   for (const page of expectedPages) {
     const route = '/docs/cjson/v1-7-19/' + lang + '/' + page.replace(/\.md$/, '') + '/';
     sourceTargets.set(
       route,
-      parse(body(read(path.join(app, 'src/content/docs/v1-7-19', lang, page))))
+      presentedMarkup(path.join(app, 'src/content/docs/v1-7-19', lang, page))
     );
   }
 for (const lang of ['en', 'ja']) {
@@ -115,15 +139,20 @@ for (const page of review.pages) {
     ['en', 'canonical'],
     ['ja', 'translation'],
   ]) {
-    const source = path.join(app, 'src/content/docs/v1-7-19', lang, page.id);
-    assert.equal(sha(source), page[role].sha256, source);
-    const sourceTree = parse(body(read(source)));
-    trees[lang] = sourceTree;
-    assert.equal(new Set(ids(sourceTree)).size, ids(sourceTree).length, 'duplicate source IDs');
-    for (const href of links(sourceTree)) {
+    const articlePath = 'apps/cjson/src/content/docs/v1-7-19/' + lang + '/' + page.id;
+    const source = path.join(root, articlePath);
+    assert.equal(regeneratedByPath.get(articlePath), page[role].sha256, source);
+    const reviewed = presentation.read({ path: articlePath, sha256: page[role].sha256 });
+    trees[lang] = parse(body(reviewed));
+    const route = '/docs/cjson/v1-7-19/' + lang + '/' + page.id.replace(/\.md$/, '') + '/';
+    const { body: sourceTree, contexts, full: presented } = sourceTargets.get(route);
+    assert.equal(new Set(ids(presented)).size, ids(presented).length, 'duplicate source IDs');
+    for (const { context } of contexts)
+      if (context) assert.ok(ids(sourceTree).includes(context.anchor), context.anchor);
+    for (const href of links(presented)) {
       if (!href.startsWith('#') && !href.startsWith('/docs/cjson/')) continue;
       const [route, fragment] = href.split('#');
-      const target = route ? sourceTargets.get(route) : sourceTree;
+      const target = route ? sourceTargets.get(route)?.full : presented;
       if (target) {
         if (fragment) assert.ok(ids(target).includes(decodeURIComponent(fragment)), href);
       } else {
@@ -149,18 +178,42 @@ for (const page of review.pages) {
     const full = parse(read(built));
     const article = all(full, tag('article'))[0];
     assert.ok(article, built);
-    const navigation = article.children.findIndex((x) =>
-      x.properties?.className?.includes('navigation-container')
-    );
     const content = {
       ...article,
-      children: navigation < 0 ? article.children : article.children.slice(0, navigation),
+      children: article.children.filter(
+        ({ properties }) =>
+          !properties?.className?.some((name) =>
+            ['navigation-container', 'document-provenance'].includes(name)
+          )
+      ),
     };
     assert.deepEqual(codes(content), codes(sourceTree), `${lang}/${page.id}: code`);
     assert.equal(fold(prose(content)), fold(prose(sourceTree)), `${lang}/${page.id}: prose`);
     assert.equal(count(content, 'li'), count(sourceTree, 'li'));
     for (const id of ids(sourceTree))
       assert.ok(ids(content).includes(id), `${lang}/${page.id}#${id}`);
+    const displayedNotes = all(
+      full,
+      (node) => node.tagName === 'details' && node.properties?.dataContextKind
+    );
+    assert.equal(displayedNotes.length, contexts.length, `${lang}/${page.id} source notes`);
+    for (const [index, note] of contexts.entries()) {
+      const displayed = displayedNotes[index];
+      const noteBody = all(displayed, (node) =>
+        node.properties?.className?.includes('sl-markdown-content')
+      )[0];
+      assert.ok(noteBody, `${lang}/${page.id} source note body`);
+      assert.equal(displayed.properties.dataContextKind, note.kind);
+      const expected = parse(note.html);
+      assert.equal(
+        fold(prose(noteBody)),
+        fold(prose(expected)),
+        `${lang}/${page.id} source note text`
+      );
+      assert.deepEqual(ids(noteBody), ids(expected), `${lang}/${page.id} source note IDs`);
+      assert.deepEqual(links(noteBody), links(expected), `${lang}/${page.id} source note links`);
+      if (note.context) assert.ok(links(displayed).includes('#' + note.context.anchor));
+    }
     for (const href of links(full)) {
       if (!href.startsWith('#') && !href.startsWith('/docs/cjson/')) continue;
       const [route, fragment] = href.split('#');

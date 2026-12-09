@@ -3,7 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { validateTranslatedContent } from '../../scripts/content-validation.js';
+import {
+  parseContentDocument,
+  validateTranslatedContent,
+} from '../../scripts/content-validation.js';
 
 function createProject() {
   const projectDir = fs.mkdtempSync(path.join(os.tmpdir(), 'libx-content-validation-'));
@@ -172,6 +175,7 @@ test('言語別の編集注記を許容し、注記の内部リンクは検査�
   writePage(projectDir, 'en', 'two.md', sourceTwo);
   writePage(projectDir, 'ja', 'two.md', sourceTwo);
   writePage(projectDir, 'ja', 'one.md', withNote(note));
+  assert.deepEqual(parseContentDocument(withNote(note)).frontmatter.documentContext, [note]);
   assert.deepEqual(validateTranslatedContent({ projectDir, version: 'v1' }).errors, []);
 
   writePage(

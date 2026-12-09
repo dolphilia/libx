@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-972-c3-lang-misc-advanced-and-content-gates",
+  "cycle": 972,
+  "startedAt": "2026-12-09T10:45:00Z",
+  "endedAt": "2026-12-09T11:05:47.259Z",
+  "result": "complete",
+  "phase": "C3 Misc Advanced 4ページの翻訳・全文レビューと全体コンテンツ検査および回帰試験",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": [
+    "C3 Compiler 0.8.6 (macOS Arm64)",
+    "Astro / parse5",
+    "Python 3.12",
+    "pnpm / Vitest / node:test",
+    "Git"
+  ],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_PROGRESS.json",
+      "sha256": "d7fadf4c5511a857ab09ec608097e84644c1173fea67eb5a9cb1834e792eb1c4"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/MISC_ADVANCED_PROGRESS.json",
+      "sha256": "92561bc81df56d5f0cdee1d2a9332bc9f8d5e0ec10f90238194371c100b45f56"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/MISC_ADVANCED_REVIEW_MANIFEST.json",
+      "sha256": "c9d0875a8a9cb3b2e8a4aab899242ebca7c7c1c458ada2d3316f6c2cbc043e09"
+    },
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-972/ROOT_CONTENT_AND_RUNTIME_VERIFICATION.json",
+      "sha256": "3fbacc99cf34df34eb6bc894a5022338a0f277372c7da0fa477935f5dcf5ea47"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/inline-assembly.c3",
+      "sha256": "556c445b0ea73f3afb43386a5205bca1af154347f26caee7d4e4d3c920ad751b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/builtins.c3",
+      "sha256": "5288939a1c7cc92354985cff6c2255a109b8d2a0d92e8079709e837dd7f5eaa9"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/two-funnel-arguments.c3",
+      "sha256": "687899a6da8332974d2de31ab581ed4d5750e2f130bd527f9667cc5675680cc6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/debugging.c3",
+      "sha256": "1d6795febbc5f557c49a18f507bad9933772e86b930a779518332aa2ba01ebfc"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/assert-always.c3",
+      "sha256": "40726f77b97d773424015675a3eca64caaab1a3ddb398441e4a1038917ed9f30"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/memory-asserts.c3",
+      "sha256": "09c02bf3f26d2d1dc88257b74b237c1e65b75e592671523a580b08657f33f894"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/source-library.c3",
+      "sha256": "b572dfc4e2bdd6098824f7e668226785c579edef8f7b9861ca58ba092de553a6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/misc-advanced/library-client.c3",
+      "sha256": "52adede888031ad23ed022d924e966ad318f087d32fd1c6ecdec95fa1c284897"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "4ページの固定原文と英日定本の全文照合、固定コンパイラーでの代表例",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/MISC_ADVANCED_REVIEW_MANIFEST.json",
+          "sha256": "c9d0875a8a9cb3b2e8a4aab899242ebca7c7c1c458ada2d3316f6c2cbc043e09"
+        }
+      ]
+    },
+    {
+      "name": "英日90本文の表示、検索、リンク、原典・通知・編集注記",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/MISC_ADVANCED_PROGRESS.json",
+          "sha256": "92561bc81df56d5f0cdee1d2a9332bc9f8d5e0ec10f90238194371c100b45f56"
+        }
+      ]
+    },
+    {
+      "name": "全31件のコンテンツ検査と332件の単体・実行時テスト",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-972/ROOT_CONTENT_AND_RUNTIME_VERIFICATION.json",
+          "sha256": "3fbacc99cf34df34eb6bc894a5022338a0f277372c7da0fa477935f5dcf5ea47"
+        }
+      ]
+    },
+    {
+      "name": "全体書式、GitHub Actions、Cloudflare Pages Preview、本番、公開後照合",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "応用4ページをレビュー済み定本として保存。既存の原資料、公開本文と過去レビューのバイト列を維持し、現行の表示構成を検証するよう検査を更新。"
+  ],
+  "unresolved": [
+    "残り10ページの翻訳・レビュー、全体書式、初回7ページの統合ビルドと外部配信、公開後照合。"
+  ],
+  "nextAction": "Implementation Details の Grammar と Specification を進める。Specification は節に分けて翻訳と全文照合を行う。初回7ページの公開に向け全体の書式検査と統合ビルド、Previewを進める。",
+  "resumeCondition": "MISC_ADVANCED_PROGRESS.json のレビュー済み45ページと英日90本文、ROOT_CONTENT_AND_RUNTIME_VERIFICATION.json の全31件のコンテンツ検査・332件のテストを、入力とハッシュを照合して再利用する。"
+}

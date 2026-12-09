@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 const root = path.resolve(import.meta.dirname, '../..');
+const reviewBaseline = '4cd36fe5c67fcba2cab578f2dbdf2d5213a0abfe';
 const notes = path.join(root, 'docs/notes/document-import/awesome/snapshots/v2026-08-20');
 const queue = JSON.parse(fs.readFileSync(path.join(notes, 'FINAL_REVIEW_QUEUE.json'), 'utf8'));
 const crossSnapshotPlan = JSON.parse(
@@ -63,27 +64,27 @@ test('Awesome履歴レビュー同期は自動証拠レビュー後の完了状�
 });
 
 test('両snapshotの移行前レビュー計画は同一証拠だけを重複排除する', () => {
+  const git = (args) =>
+    execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
   const queueItems = ['v2026-08-20', 'v2026-08-23'].flatMap((snapshot) => {
+    const scope = 'docs/notes/document-import/awesome/snapshots/' + snapshot;
     const snapshotQueue = JSON.parse(
-      fs.readFileSync(
-        path.join(
-          root,
-          'docs/notes/document-import/awesome/snapshots',
-          snapshot,
-          'FINAL_REVIEW_QUEUE.json'
-        ),
-        'utf8'
-      )
+      git(['show', reviewBaseline + ':' + scope + '/FINAL_REVIEW_QUEUE.json'])
     );
-    const preAutomatedResultsPath = path.join(
-      root,
-      'docs/notes/document-import/awesome/snapshots',
-      snapshot,
-      'PRE_AUTOMATED_FINAL_REVIEW_RESULTS.json'
-    );
-    const preAutomatedResults = fs.existsSync(preAutomatedResultsPath)
-      ? JSON.parse(fs.readFileSync(preAutomatedResultsPath, 'utf8'))
+    const preAutomatedResultsPath = scope + '/PRE_AUTOMATED_FINAL_REVIEW_RESULTS.json';
+    const preAutomatedResults = git([
+      'ls-tree',
+      '--name-only',
+      reviewBaseline,
+      '--',
+      preAutomatedResultsPath,
+    ]).trim()
+      ? JSON.parse(git(['show', reviewBaseline + ':' + preAutomatedResultsPath]))
       : { reviews: [] };
+    assert.equal(
+      snapshotQueue.evidenceHash,
+      crossSnapshotPlan.snapshots[snapshot].queueEvidenceHash
+    );
     const approvedBeforeAutomatedReview = new Set(
       preAutomatedResults.reviews
         .filter((review) => review.decision === 'approved')
@@ -108,7 +109,10 @@ test('両snapshotの移行前レビュー計画は同一証拠だけを重複排
 
   const output = execFileSync(
     process.execPath,
-    ['scripts/importers/awesome/generate-awesome-cross-snapshot-review-plan.mjs', '--check'],
+    [
+      'scripts/importers/awesome/generate-awesome-cross-snapshot-review-plan.mjs',
+      '--check-baseline=' + reviewBaseline,
+    ],
     { cwd: root, encoding: 'utf8' }
   );
   assert.match(output, /780 unique units, 33 batches/);

@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import { parse, parseFragment } from 'parse5';
 import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
+import { reviewedPresentation } from '../../../scripts/project-expansion/reviewed-presentation.mjs';
 const at = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
 const walk = (n, p) => [...(p(n) ? [n] : []), ...(n.childNodes ?? []).flatMap((c) => walk(c, p))];
 const txt = (n) =>
@@ -10,13 +14,20 @@ const txt = (n) =>
       ? n.value
       : (n.childNodes ?? []).map(txt).join('');
 const sourceOnly = process.argv.includes('--source-only');
-const page = process.argv[2] ?? '01-api/01-overview.md',
-  load = (l) =>
-    parseFragment(
-      fs.readFileSync('src/content/docs/v1-3-2/' + l + '/' + page, 'utf8').split('---')[2]
-    );
-const en = load('en'),
-  ja = load('ja'),
+const page = process.argv[2] ?? '01-api/01-overview.md';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const presentation = reviewedPresentation(root);
+const review = JSON.parse(fs.readFileSync('meta/japanese-review-progress.json', 'utf8'));
+const record = review.pages.find((entry) => entry.page === page);
+const load = (lang, role) => {
+  const relative = 'apps/zlib/src/content/docs/v1-3-2/' + lang + '/' + page;
+  const markdown = record
+    ? presentation.read({ path: relative, sha256: record[role + 'SHA256'] })
+    : fs.readFileSync(path.join(root, relative), 'utf8');
+  return parseFragment(matter(markdown).content);
+};
+const en = load('en', 'canonical'),
+  ja = load('ja', 'translation'),
   rendered = sourceOnly
     ? null
     : parse(fs.readFileSync('dist/v1-3-2/ja/' + page.replace(/\.md$/, '') + '/index.html', 'utf8'));

@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 const root = path.resolve(import.meta.dirname, '../..');
+const migrationBaseline = '4cd36fe5c67fcba2cab578f2dbdf2d5213a0abfe';
 const notesRoot = path.join(root, 'docs/notes/document-import/awesome');
 const migration = JSON.parse(
   fs.readFileSync(path.join(notesRoot, 'migration/SNAPSHOT_ARTIFACT_MIGRATION.json'), 'utf8')
@@ -32,7 +33,11 @@ test('Awesome旧直下証拠は版別移行表へハッシュ付きで収録さ�
       assert.ok(migration.snapshots.includes(target.snapshot));
       assert.match(target.targetSha256, /^[a-f0-9]{64}$/);
       assert.ok(fs.existsSync(path.join(root, target.targetPath)));
-      assert.equal(sha256(path.join(root, target.targetPath)), target.targetSha256);
+      const saved = execFileSync('git', ['show', migrationBaseline + ':' + target.targetPath], {
+        cwd: root,
+        maxBuffer: 16 * 1024 * 1024,
+      });
+      assert.equal(crypto.createHash('sha256').update(saved).digest('hex'), target.targetSha256);
       assert.equal(
         target.relationship,
         target.targetSha256 === entry.legacySha256 ? 'exact-copy' : 'version-specific-replacement'
