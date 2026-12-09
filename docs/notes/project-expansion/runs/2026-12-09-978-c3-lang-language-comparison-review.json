@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-978-c3-lang-language-comparison-review",
+  "cycle": 978,
+  "startedAt": "2026-12-09T11:35:00Z",
+  "endedAt": "2026-12-09T11:43:20.478Z",
+  "phase": "C3の他言語比較の全文レビュー",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "Node.js 24.23.0", "pnpm 10.10.0", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/CLOSING_DOCS_PROGRESS.json",
+      "sha256": "cc422ecb3fd04e36e4710bda6b275c2a120f11f54e556f61e046e617790b83f5"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/COMPARE_DOC_PROGRESS.json",
+      "sha256": "ec1e32aa6cddecf9768b3a784a76c2b7eb9eeab7f090f995fb4437e22c2218c3"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/COMPARE_DOC_REVIEW_MANIFEST.json",
+      "sha256": "3455b502db68ebd947f6a8f53b867fa60fbb399736beb77e557406370858f065"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "比較7言語の本文・箇条書き83項目、C++とRustの仕様注記",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/COMPARE_DOC_REVIEW_MANIFEST.json",
+          "sha256": "3455b502db68ebd947f6a8f53b867fa60fbb399736beb77e557406370858f065"
+        }
+      ]
+    },
+    {
+      "name": "英日104本文の表示、8,452内部リンク、索引とライセンス通知",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/COMPARE_DOC_PROGRESS.json",
+          "sha256": "ec1e32aa6cddecf9768b3a784a76c2b7eb9eeab7f090f995fb4437e22c2218c3"
+        }
+      ]
+    },
+    { "name": "初回7ページの外部Previewと本番反映", "status": "pending", "evidence": [] }
+  ],
+  "decisions": [
+    "比較本文は固定原典に沿わせ、C++とRustの資料により確認した違いには英日で注記した。"
+  ],
+  "unresolved": ["残り3ページの全訳・全文レビューと、初回7ページから順に行う公開。"],
+  "nextAction": "初回7ページは記録済みmainコミットで外部Previewを検証し、同じコミットを本番へ進める。並行してFAQの残り2ページとSpecificationのTypes以降を訳し、次の公開範囲を順次検証する。",
+  "resumeCondition": "INITIAL_RELEASE_VERIFICATION.jsonの公開候補、COMPARE_DOC_PROGRESS.jsonの52ページ、SPECIFICATION_DRAFT_PROGRESS.jsonの629行目までを確認する。"
+}

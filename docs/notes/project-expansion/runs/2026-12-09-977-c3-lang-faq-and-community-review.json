@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-977-c3-lang-faq-and-community-review",
+  "cycle": 977,
+  "startedAt": "2026-12-09T11:32:00Z",
+  "endedAt": "2026-12-09T11:36:43.776Z",
+  "phase": "FAQ末尾の3ページとGet Involved・Thank Youの全文レビュー",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "Node.js 24.23.0", "pnpm 10.10.0", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/IMPLEMENTATION_DETAILS_PROGRESS.json",
+      "sha256": "e72ba1e1c29bacc9869070896f9473b09bb8977b3c304fd28646404ae8fba35e"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/CLOSING_DOCS_PROGRESS.json",
+      "sha256": "cc422ecb3fd04e36e4710bda6b275c2a120f11f54e556f61e046e617790b83f5"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/CLOSING_DOCS_REVIEW_MANIFEST.json",
+      "sha256": "941eaf7f9df5688ad67ece12d56c17ff0ff45468eb7c6fb8b64924c6166d316c"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "5ページの固定原文・英日本文の全文照合、アンカー・リンク・リリース予定表・コード",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/CLOSING_DOCS_REVIEW_MANIFEST.json",
+          "sha256": "941eaf7f9df5688ad67ece12d56c17ff0ff45468eb7c6fb8b64924c6166d316c"
+        }
+      ]
+    },
+    {
+      "name": "英日102本文の再生成・表示、8,200内部リンク、索引とライセンス通知",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/CLOSING_DOCS_PROGRESS.json",
+          "sha256": "cc422ecb3fd04e36e4710bda6b275c2a120f11f54e556f61e046e617790b83f5"
+        }
+      ]
+    },
+    { "name": "初回7ページの外部Previewと本番反映", "status": "pending", "evidence": [] }
+  ],
+  "decisions": ["ロードマップは固定原典の予定を保持し、謝辞の作者名は各ページの原文表記に従った。"],
+  "unresolved": ["残り4ページの全訳・全文レビューと、初回7ページから順に行う公開。"],
+  "nextAction": "初回7ページは記録済みmainコミットで外部Previewを検証し、同じコミットを本番へ進める。並行してFAQの残り3ページとSpecificationのTypes以降を訳し、次の公開範囲を順次検証する。",
+  "resumeCondition": "INITIAL_RELEASE_VERIFICATION.jsonの公開候補、CLOSING_DOCS_PROGRESS.jsonの51ページ、SPECIFICATION_DRAFT_PROGRESS.jsonの629行目までを確認する。"
+}
