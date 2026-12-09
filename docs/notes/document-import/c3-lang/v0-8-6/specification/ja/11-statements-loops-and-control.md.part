@@ -1,0 +1,181 @@
+<a id="source-while-and-do-statements"></a>
+
+### while文とdo文
+
+```
+while_statement ::= "while" label? "(" condition ")" statement
+do_statement    ::= "do" label? block_statement ("while" "(" expression ")")? ";"
+```
+
+`while` 文は条件を評価し、真なら本体を実行して繰り返します。`do` 文は本体を1回実行してから末尾の条件を評価し、真なら繰り返します。末尾に `while` 節がない `do { ... };` 形式は、ラベル付きの `break` の対象として扱える `{ ... }` と等価です。
+
+<a id="source-for-statement"></a>
+
+### for文
+
+```
+for_statement ::= "for" label? "(" for_condition ")" statement
+for_condition ::= init_list? ";" condition? ";" update_list?
+init_list     ::= decl_or_expression ("," decl_or_expression)*
+update_list   ::= expression ("," expression)*
+```
+
+`init_list` は1回実行します。そこに含まれる宣言は、条件、更新、本体を含む `for` 文全体をスコープとします。`condition` があれば反復のたびにその前に評価し、真の場合にだけ本体を実行します。`update_list` は各反復の後に評価します。条件を省略した場合は `true` とみなします。
+
+<a id="source-foreach-statement"></a>
+
+### foreach文
+
+```
+foreach_statement ::= ("foreach" | "foreach_r") label? "(" foreach_vars ":" expression ")" statement
+foreach_vars      ::= foreach_var ("," foreach_var)?
+foreach_var       ::= optional_type? "&"? IDENTIFIER
+```
+
+式は*反復可能*な型か、その型への1段のポインターでなければなりません。反復可能な型は次のいずれかです。
+
+* 配列、スライス、ベクトル。
+* `[]`、`&[]`、`[]=`、`len` のオーバーロードのいずれかを宣言し、`len` と、`[]` または `&[]` のいずれかを備える型。参照による反復には `&[]` が必要です。値による反復は `[]` を使い、`[]` がなければ `&[]` の結果の参照を外します。一部のオーバーロードを宣言していても必要なものが欠ける型は反復できません。代わりに基底型を用いることもありません。
+* 上記のオーバーロードを一つも持たない `typedef` や `constset` で、その基底型が反復可能なもの。基底型として反復し、`inline` は必要ありません。
+
+反復対象の式は最初の反復前に1回評価し、その時点で反復回数が決まります。評価結果がスライスなら、ループはそのスライスの値を反復します。ループの本体内で、元のスライスを読み取った変数やフィールドに別のスライスを代入しても、対象の要素や回数は変わりません。要素自体への直接の書き込みや、`&` のループ変数を通じた書き込みは通常どおり反映されます。
+
+反復対象が `[in]` または `[out]` の契約を持つパラメーターで、スライス、スライスへのポインター、配列へのポインターのいずれかなら、`&` のループ変数にも同じ契約が適用されます。`[in]` の場合はそこを通じた書き込み、`[out]` の場合は読み取りがエラーになります。この `[out]` パラメーターを値で反復すると要素を読み取るため、エラーになります。
+
+反復対象が型付き定数の配列やスライスの場合、`&` のループ変数を通じて読み取れます。そこを通じて書き込むことは、型付き定数への他の変更と同じく未定義動作です。
+
+ループは1つか2つの変数を束縛します。
+
+* 変数を1つ指定すると、その変数が要素の値を保持します。変数名に `&` を前置すると参照で束縛し、変数の型は要素へのポインターになります。
+* 変数を2つ指定すると、最初の変数にループの添字、2番目の変数に要素を束縛します。`&` による参照の規則は1変数の場合と同じです。
+
+foreach変数には型を任意で指定できます。省略すると反復可能な値の要素型から推論します。型が一致しなければ暗黙の変換を試し、変換できない場合はコンパイル時エラーになります。
+
+添字を指定した場合、既定の型は `sz` です。添字変数の型を明示すると、各反復で内部の添字がその型へ直接キャストされます。キャストによりループ側から見える添字の値が切り詰められることがありますが、反復自体には影響しません。本体内で添字変数を変更しても、次に束縛する要素は変わりません。
+
+`foreach_r` は逆順に反復します。最後の要素から最初の要素へ進みます。`foreach_r` の内部の添字は `len - 1` から始まり、順に減少します。
+
+<a id="source-break-continue-nextcase"></a>
+
+### break、continue、nextcase
+
+```
+break_statement   ::= "break" CONST_IDENT? ";"
+continue_statement ::= "continue" CONST_IDENT? ";"
+nextcase_statement ::= "nextcase" ((CONST_IDENT ":")? (expression | "default"))? ";"
+```
+
+`break` は、外側にある最も内側の `while`、`do`、`for`、`foreach`、`switch` 文から抜けます。ラベルを任意で指定すると、対応するラベルを付けた外側の文を対象にできます。
+
+`continue` は、外側にある最も内側の `while`、`do`、`for`、`foreach` の次の反復へ進みます。ラベルを任意で指定すると、対応するラベルを付けた外側のループを対象にできます。`switch` は `continue` の対象にできません。
+
+`nextcase` は、外側にある最も内側の `switch` の別のケースへ制御を移します。ラベルを指定した場合は、対応するラベルを付けた外側のswitch文のケースへ移ります。次の形式があります。
+
+* `nextcase;`。ソースの記述上、次に現れるケースへ移ります。
+* `nextcase expression;`。`expression` が選択するケースへ移ります。ジャンプテーブルへ変換されたswitch文など、ケースを直接選べるときは、ケースを再評価せずに一致する移動先へ直接進みます。if-elseの連鎖へ変換されたswitch文では、先頭から各ケースを `expression` と比べ直し、最初に一致したケースへ進みます。条件のないswitch文では、この形式は使えません。`nextcase` のオペランドとすべてのケースの値がコンパイル時定数であれば、オペランドはどれかのケースに一致しなければなりません。どれにも一致しなければコンパイル時エラーです。いずれかが定数でない場合はコンパイル時の照合を行わず、オペランドを実行時に評価して照合します。
+* `nextcase default;`。`default` 節へ移ります。
+
+<a id="source-return-statement"></a>
+
+### return文
+
+```
+return_statement ::= "return" expression? ";"
+```
+
+`return` は、外側の関数やマクロの実行を終え、呼び出し元に制御を戻します。関数の宣言上の戻り値型が `void` なら、オペランドを省略する必要があります。それ以外の場合はオペランドが必須で、宣言された戻り値型に代入可能でなければなりません。オプショナルを返す関数の `return` が障害を持つ場合、その障害は呼び出し元へ伝播します。
+
+<a id="source-defer-statement"></a>
+
+### defer文
+
+```
+defer_statement ::= "defer" defer_kind? statement
+defer_kind      ::= "try"
+                  | "catch"
+                  | "(" "catch" IDENTIFIER ")"
+```
+
+`defer` は、制御が外側のブロックを抜けるときに指定の文を実行するよう予約します。終端までの実行、`return`、`break`、`continue`、`nextcase`、障害の伝播のいずれによって抜ける場合も該当します。ブロック内で予約した文は、ソース上で現れた順序の逆順に実行されます。
+
+次の形式もあります。
+
+* `defer try statement`。障害を起こさずに外側のブロックを抜ける場合にだけ実行します。
+* `defer catch statement`。障害によって外側のブロックを抜ける場合にだけ実行します。
+* `defer (catch fault_name) statement`。障害によって抜けるときに実行し、予約した文の中から使えるよう、障害値を `fault_name` に束縛します。
+
+予約した文から `return`、`break`、`continue`、`nextcase` で関数の外へ移ることはできません。文自体の内部で制御フローを使うことはできます。
+
+deferの本体を単一の `defer` 文にすることはできません。ただし、本体が複合文であれば、その内部に任意の数のdefer文を含められます。
+
+`defer` 文を `if`、`while`、`for`、`foreach`、`foreach_r` の本体そのものにすることはできません。本体がコンパイル時の文（`$if`、`$switch`、`$for`、`$foreach`）であり、展開によって `defer` が本体に直接置かれる場合も同様です。本体として使用するブロック文の内側では、`defer` を使用できます。
+
+deferの本体には、その本体自体を抜ける `break`、`continue`、`return`、再送出を含められません。このような構文は、defer本体に完全に収まる場合にだけ有効です。たとえばdefer本体が導入したループ内の `break` です。
+
+外側のスコープを `return` で抜ける場合、予約した文を実行する*前*に戻り値の式を評価します。戻り値と、戻り値の式の副作用は、deferの本体が実行される前に確定します。
+
+```
+int a = 0;
+defer a++;
+return a;
+// Is equivalent to
+int a = 0;
+int temp = a;
+a++;
+return temp;
+```
+
+予約された文は、外側のスコープから通常の制御フローで抜ける場合に限って実行します。`longjmp`、パニック、シグナルによる終了、その他の通常の制御フローを経由しない方法で抜けた場合、保留中のdeferは実行しません。
+
+<a id="source-assert-statement"></a>
+
+### assert文
+
+```
+assert_statement ::= "assert" "(" expression ("," expression)* ")" ";"
+```
+
+`assert(cond)` は `cond` を評価し、`false` の場合はパニック関数を呼び出してプログラムを終了します。メッセージ式がなければ、標準ライブラリの `panic` を呼び出します。メッセージに加えて書式引数がある場合は、メッセージを書式文字列として `panicf` を呼び出します。標準ライブラリを使わずにコンパイルする場合など、`panicf` が使えないときは、書式引数を破棄してメッセージだけで `panic` を呼び出します。
+
+条件は必須です。メッセージと書式引数は任意です。メッセージはコンパイル時の定数文字列でなければなりません。書式引数には任意の式を使用できます。
+
+安全ビルドではアサーションが有効です。高速ビルドでは、コンパイラーは条件をヒント（成立を仮定する指示）として扱う場合があります。その場合は、到達した箇所でアサーションの条件が偽だと未定義動作になります。
+
+<a id="source-compile-time-control-statements"></a>
+
+### コンパイル時制御文
+
+コンパイル時制御文は、実行時の動作ではなくコンパイルを制御します。それぞれ対応する `$end` 系のキーワードで閉じます。完全な意味論は「コンパイル時評価」を参照してください。
+
+```
+ct_if_statement     ::= "$if" constant_expression ":" statement* ("$else" statement*)? "$endif"
+ct_switch_statement ::= "$switch" constant_expression? ":" ct_case_clause+ "$endswitch"
+ct_case_clause      ::= ("$case" constant_expression | "$default") ":" statement*
+ct_foreach_statement ::= "$foreach" CT_IDENT ("," CT_IDENT)? ":" expression ":" statement* "$endforeach"
+ct_for_statement    ::= "$for" for_condition ":" statement* "$endfor"
+ct_assert_statement ::= "$assert" constant_expression ("," constant_expression)* ";"
+ct_error_statement  ::= "$error" constant_expression ("," constant_expression)* ";"
+ct_echo_statement   ::= "$echo" constant_expression ";"
+```
+
+条件が偽の場合、`$assert` はコンパイル時エラーを発生させます。`$error` は、指定のメッセージを使って常にコンパイル時エラーを出します。`$echo` はコンパイル時に診断を出力します。ループ形式と条件形式はコンパイル時のコード生成を制御し、コンパイル時ブロックスコープを作ります。「ブロックとスコープ」を参照してください。
+
+<a id="source-inline-assembly"></a>
+
+### インラインアセンブリ
+
+```
+asm_block_item  ::= asm_label | asm_instruction
+asm_label       ::= CONST_IDENT ":"
+asm_instruction ::= asm_mnemonic (asm_arg ("," asm_arg)*)? ";"
+asm_mnemonic    ::= (IDENTIFIER | "int") ("." IDENTIFIER)?
+```
+
+`asm` ブロックはプラットフォーム固有の命令を埋め込みます。命令とオペランドの完全な構文は「インラインアセンブリ」を参照してください。
+
+構造化形式は、基盤となるプロセッサーの違いを抽象化した共通の文法で、ラベルと命令の並びを受け取ります。
+
+ラベルは `NAME:` の形式で、`NAME` は `CONST_IDENT` です。同じ `asm` ブロック内の他の命令からジャンプ先として参照できます。ブロックの外には見えません。
+
+命令はニーモニックに続けて、カンマ区切りの引数を0個以上記述し、セミコロンで終わります。ニーモニックは `IDENTIFIER` かキーワード `int` です。`int` が許可されるのは、x86の `int` 命令をそのまま書けるようにするためです。`vmov.f32` や `cvt.u32` のように、命令の種類を選ぶ `.suffix` を後ろに任意で付けられます。
+

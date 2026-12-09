@@ -1,0 +1,163 @@
+<a id="source-statements"></a>
+
+## 文
+
+*文*は、関数やマクロの本体内の実行の流れを制御します。複数の文はブロックの中で列を作ります。各文はセミコロンか、構造化された形式を閉じる区切り記号で終わります。
+
+```
+statement ::= block_statement
+            | local_declaration_statement
+            | constant_declaration_statement
+            | var_statement
+            | expression_statement
+            | if_statement
+            | switch_statement
+            | while_statement
+            | do_statement
+            | for_statement
+            | foreach_statement
+            | break_statement
+            | continue_statement
+            | nextcase_statement
+            | return_statement
+            | defer_statement
+            | assert_statement
+            | asm_block_statement
+            | ct_statement
+            | ";"
+```
+
+<a id="source-block-statement"></a>
+
+### ブロック文
+
+*ブロック文*は、複数の文をまとめて実行時ブロックスコープを作ります。「ブロックとスコープ」を参照してください。
+
+```
+block_statement ::= "{" statement* "}"
+```
+
+ブロック内の文はソースの記述順に実行されます。ブロックは新しい実行時スコープを導入します。内部のローカル宣言は、宣言の位置からブロックの閉じ波括弧まで見えます。
+
+<a id="source-expression-statement"></a>
+
+### 式文
+
+*式文*は式を評価し、その値を破棄します。
+
+```
+expression_statement ::= expression ";"
+```
+
+式の副作用は実行されます。式が `void` でない型を持つ場合、その値は破棄されます。
+
+式が、オプショナルを返す関数・マクロや、`@nodiscard` 属性を持つ関数・マクロの呼び出しである場合は、結果を破棄するとコンパイル時エラーになります。オプショナルを返す関数やマクロで、その結果を安全に破棄できる設計の場合は、`@maydiscard` 属性を付けて検査を抑制できます。
+
+<a id="source-local-declaration-statements"></a>
+
+### ローカル宣言文
+
+ローカル宣言文は、ローカル変数、静的変数、スレッドローカル変数、型を推論する変数、ローカル定数を導入します。完全な構文と意味論は「変数」と「定数」を参照してください。
+
+```
+local_declaration_statement   ::= local_storage? optional_type local_decl_after_type ("," local_decl_after_type)* ";"
+local_storage                 ::= "static" | "tlocal"
+local_decl_after_type         ::= IDENTIFIER attributes? ("=" expression)?
+                                | CT_IDENT ("=" constant_expression)?
+var_statement                 ::= "var" (IDENTIFIER attributes? "=" expression
+                                       | CT_TYPE_IDENT ("=" expression)?
+                                       | CT_IDENT ("=" expression)?) ";"
+constant_declaration_statement ::= "const" type? CONST_IDENT attributes? "=" expression ";"
+```
+
+`static` のローカル変数には、関数呼び出しに依存しない記憶域があります。`tlocal` のローカル変数の記憶域はスレッドごとにあります。`var` 形式では、初期化子から型を推論します。ローカルの `const` はコンパイル時定数を宣言するため、初期化子は定数式でなければなりません。
+
+`static` や `tlocal` のローカル変数の初期化式には、同じ形式のグローバル変数の初期化子と同じ規則が適用されます。プログラムイメージを構築する時点で定数へ評価できる必要があります。実行時の値に依存する初期化子は、`static` や `tlocal` のローカル変数には指定できません。
+
+初期化式では、宣言中の変数の*アドレス*を参照できます。その変数の値には依存できません。たとえば `void* a = &a;` は適格ですが、`int a = a + 1;` は右辺で初期化前の `a` を読み取るため不適格です。
+
+<a id="source-conditions"></a>
+
+### 条件
+
+条件文 `if`、`while`、`do`、`switch`、`for` と、`for_stmt` の `cond` の位置は、*条件*を受け取ります。条件には、1つ以上の宣言に加え、任意で `try` または `catch` による取り出しを含められます。
+
+```
+condition       ::= condition_repeat ("," (try_unwrap_chain | catch_unwrap))?
+                  | try_unwrap_chain
+                  | catch_unwrap
+condition_repeat ::= decl_or_expression ("," decl_or_expression)*
+decl_or_expression ::= var_decl
+                     | optional_type local_decl_after_type
+                     | expression
+try_unwrap      ::= "try" (type? IDENTIFIER "=")? expression
+try_unwrap_chain ::= try_unwrap ("&&" (try_unwrap | expression))*
+catch_unwrap    ::= "catch" (type? IDENTIFIER "=")? expression ("," expression)*
+```
+
+条件は、次を満たす場合に真になります。
+
+* `condition_repeat` の通常の式がすべて、代入可能性に従って `bool` に変換した後に `true` と評価される。
+* `try_unwrap_chain` のすべての `try` が正常なオプショナルを生成する。指定された識別子があれば、取り出した値をその名前に束縛します。この識別子は、制御する文の本体内で見えます。
+* `catch_unwrap` で捕捉したオプショナルが*失敗*している。指定された識別子があれば、結果の障害値をその名前に束縛します。
+
+条件の文脈でオプショナルを処理する主な方法は、`try` と `catch` による取り出しです。「オプショナルと障害」を参照してください。
+
+<a id="source-if-statement"></a>
+
+### if文
+
+```
+if_statement ::= "if" label? "(" condition ")" (block_statement else_part | statement)
+else_part    ::= "else" (if_statement | block_statement)
+```
+
+条件を評価します。真であれば*then*側の分岐を、偽であれば*else*側の分岐がある場合にそれを実行します。*then*側がブロックではなく単一の文である場合は `else` 節を置けません。`else` 節を使う場合はブロックにします。
+
+任意のラベルは `LABEL:` の形式で、「ブロックとスコープ」の規則に従います。ラベル付きの `break` や `continue` で、この文を対象として指定できます。
+
+then節が複合文でない場合は、条件を閉じる括弧と同じソース行に置かなければなりません。別の行に置くと構文エラーになります。
+
+if文にはラベルを付けられます。ラベル付きの `break` でそこから抜けられます。ラベルのない `break` でif文を抜けることはできません。許可すると、そのif文と、外側のループやswitch文のどちらが対象か曖昧になるためです。
+
+<a id="source-switch-statement"></a>
+
+### switch文
+
+```
+switch_statement ::= "switch" label? ("(" condition ")")? attributes? "{" switch_body? "}"
+switch_body      ::= (case_clause | default_clause)+
+case_clause      ::= "case" expression (".." expression)? ":" statement*
+default_clause   ::= "default" ":" statement*
+```
+
+switch文は条件を評価し、値が条件に等しいか、両端を含む範囲 `a..b` が条件を含む最初の `case` を選択します。一致する `case` がなく、`default` 節があれば、その節を選択します。
+
+条件のない `switch { ... }` は、各ケースをソースの記述順に真偽値の式として評価し、最初に `true` になったケースを選択します。この形式のswitch文は、常に後述のif-elseの連鎖へ変換されます。
+
+選択したケース内の文を実行した後、制御はswitch文の終端に達します。少なくとも1つの文を持つケース節から、次の節へ自動でフォールスルーすることはありません。ただし、文のリストが*空*の `case` や `default` は、次の節にフォールスルーします。選択したケースは、その後にある、文を含む最初の節の文を実行します。空の節は連鎖します。`case A: case B: case C: do_something();` では、`A`、`B`、`C` のどれでも `do_something()` を実行します。
+
+別のケースへ明示的に制御を移すには、`nextcase` 文を使います。
+
+<a id="source-lowering"></a>
+
+#### 変換方式
+
+switch文は次のいずれかの形式へ変換されます。
+
+* **ジャンプテーブル**。switchのオペランドで、ケースの移動先の表を直接参照します。オペランドが整数型で、すべてのケースの値がコンパイル時定数の場合に限り、ジャンプテーブルを生成します。
+* **if-elseの連鎖**。各ケースをソースの記述順に検査します。switchに条件がない場合、オペランドが整数型でも真偽値型でもない場合、またはいずれかのケースの値がコンパイル時定数でない場合に使用します。if-elseの連鎖をさらにジャンプテーブルへ変換することはありません。
+
+`@jump` 属性はジャンプテーブルへの変換を要求します。`@jump` を付けたswitch文が前述の要件を満たさなければ、コンパイラーはプログラムを拒否します。
+
+<a id="source-exhaustive-switches"></a>
+
+#### 網羅的なswitch文
+
+オペランドの取り得るすべての値について、制御がちょうど1つの節に入ることが保証されるとき、switch文は*網羅的*です。次のいずれかの場合に保証されます。
+
+* switch文に `default` 節がある。
+* switch文のオペランドが列挙型で、すべての列挙値をケース節が網羅している。
+
+switch文が網羅的であり、すべての節がswitch本体の終端に通常どおり到達する代わりに、`return`、`nextcase`、外側の構文を対象とする `break`、その他のジャンプでswitch文を抜ける場合、そのswitch文の後ろのコードには到達できません。
+
