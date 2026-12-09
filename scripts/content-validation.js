@@ -6,11 +6,12 @@ import remarkMdx from 'remark-mdx';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
 import { visit } from 'unist-util-visit';
+import { extractSearchEntry } from './build-search-index.js';
 import { readJsoncFile } from './jsonc-utils.js';
 
 const markdownParser = unified().use(remarkParse).use(remarkGfm);
 const mdxParser = unified().use(remarkParse).use(remarkGfm).use(remarkMdx);
-const TRANSLATABLE_FRONTMATTER = new Set(['title', 'description']);
+const TRANSLATABLE_FRONTMATTER = new Set(['title', 'description', 'documentContext']);
 
 function listContentFiles(root, base = root) {
   if (!fs.existsSync(root)) return [];
@@ -77,6 +78,8 @@ export function parseContentDocument(source, extension = '.md', identifierPrefix
     anchors: [],
     identifiers: [],
     unhandledDirectives: [],
+    contextLinks: [],
+    contextAnchors: [],
   };
 
   visit(tree, (node) => {
@@ -115,6 +118,15 @@ export function parseContentDocument(source, extension = '.md', identifierPrefix
     }
   });
 
+  // Source and editorial notes are localized independently from the article.
+  // Validate each note's URLs without requiring the same prose or links.
+  for (const note of parsedMatter.data.documentContext ?? []) {
+    result.contextLinks.push(
+      ...htmlAttributes(note.html, ['href', 'src']).map((item) => item.slice(item.indexOf(':') + 1))
+    );
+    result.contextAnchors.push(...htmlAttributes(note.html, ['id']).map((item) => item.slice(3)));
+    if (note.context) result.contextLinks.push('#' + note.context.anchor);
+  }
   result.identifiers.sort();
   result.anchors.sort();
   return result;
@@ -186,6 +198,7 @@ export function validateTranslatedContent({
     const sourceFiles = listContentFiles(sourceRoot);
     const parsedByRoute = new Map();
     const fileByRoute = new Map();
+    const headingAnchorsByRoute = new Map();
     const syntheticRoutes = new Set();
 
     for (const language of config.language.supported) {
@@ -295,7 +308,7 @@ export function validateTranslatedContent({
     }
 
     for (const [sourceRoute, document] of parsedByRoute) {
-      for (const url of [...document.links, ...document.images]) {
+      for (const url of [...document.links, ...document.images, ...document.contextLinks]) {
         const target = resolveInternalRoute(url, sourceRoute);
         if (!target || !target.route.startsWith(`${baseUrl}/`)) continue;
         report.checkedLinks++;
@@ -316,8 +329,24 @@ export function validateTranslatedContent({
           continue;
         }
         if (target.anchor && parsedByRoute.has(target.route)) {
-          const anchors = parsedByRoute.get(target.route).anchors;
-          if (!anchors.includes(target.anchor)) {
+          const targetDocument = parsedByRoute.get(target.route);
+          const anchors = [...targetDocument.anchors, ...targetDocument.contextAnchors];
+          if (anchors.includes(target.anchor)) continue;
+          if (!headingAnchorsByRoute.has(target.route)) {
+            const filePath = fileByRoute.get(target.route);
+            const renderedHeadings = extractSearchEntry(
+              fs.readFileSync(filePath, 'utf8'),
+              path.basename(filePath),
+              baseUrl,
+              version,
+              sourceLanguage
+            ).headings;
+            headingAnchorsByRoute.set(
+              target.route,
+              new Set(renderedHeadings.map(({ slug }) => slug))
+            );
+          }
+          if (!headingAnchorsByRoute.get(target.route).has(target.anchor)) {
             report.errors.push(
               `${path.relative(projectDir, fileByRoute.get(sourceRoute))}: アンカーがありません: ${url}`
             );

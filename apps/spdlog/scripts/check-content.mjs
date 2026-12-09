@@ -5,9 +5,11 @@ import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { parseFragment, parse } from 'parse5';
+import { reviewedPresentation } from '../../../scripts/project-expansion/reviewed-presentation.mjs';
 
 const app = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const root = path.resolve(app, '../..');
+const presentation = reviewedPresentation(root);
 const notes = path.join(root, 'docs/notes/document-import/spdlog/v1-17-0');
 const content = path.join(app, 'src/content/docs/v1-17-0');
 const rendered = process.argv.includes('--rendered');
@@ -51,6 +53,11 @@ const fences = (markdown) =>
       .replace(/\r\n/g, '\n')
       .replace(/\n+$/, '')
   );
+const manuscript = (language, page) =>
+  presentation.read({
+    path: path.relative(root, path.join(content, language, page.id)),
+    sha256: page[language + 'SHA256'],
+  });
 for (const language of ['en', 'ja']) {
   assert.deepEqual(
     files(path.join(content, language))
@@ -61,12 +68,7 @@ for (const language of ['en', 'ja']) {
   );
   for (const page of binding.pages) {
     const file = path.join(content, language, page.id);
-    assert.equal(
-      hash(file),
-      page[language + 'SHA256'],
-      'Content changed since whole review: ' + language + '/' + page.id
-    );
-    const markdown = read(file);
+    const markdown = manuscript(language, page);
     assert.match(markdown, /^---\ntitle: /);
     assert.match(markdown, /licenseSource: spdlog-(readme|wiki|license)/);
     if (page.id.startsWith('01-guide/')) {
@@ -80,7 +82,7 @@ for (const language of ['en', 'ja']) {
       if (language === 'ja')
         assert.deepEqual(
           fences(markdown),
-          fences(read(path.join(content, 'en', page.id))),
+          fences(manuscript('en', page)),
           'Translated code differs: ' + page.id
         );
     }

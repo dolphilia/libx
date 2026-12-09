@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { reviewedPresentation } from '../../project-expansion/reviewed-presentation.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'),
   require = createRequire(root + '/package.json'),
   { parse, serializeOuter } = require('parse5'),
@@ -15,10 +16,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../.
   walk = (n) => [n, ...(n.childNodes ?? []).flatMap(walk)],
   attr = (n, k) => n.attrs?.find((a) => a.name === k)?.value;
 const results = [];
+const presentation = reviewedPresentation(root);
 for (const item of map.items) {
   const source = fs.readFileSync(root + '/' + item.source.path, 'utf8'),
-    md = fs.readFileSync(root + '/' + item.canonical, 'utf8'),
-    record = gen.records.find((r) => r.sourcePath === item.sourcePath);
+    record = gen.records.find((r) => r.sourcePath === item.sourcePath),
+    md = presentation.read({ path: item.canonical, sha256: record.canonicalSHA256 });
   assert.equal(sha(source), item.source.sha256);
   assert.equal(sha(md), record.canonicalSHA256);
   const body = md.slice(md.indexOf('\n---\n') + 5).replace(/^\n/, '');

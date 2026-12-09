@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { reviewedPresentation } from '../../../scripts/project-expansion/reviewed-presentation.mjs';
 const check = process.argv.includes('--check');
 const w = path.resolve(process.argv.find((x, i) => i > 1 && x !== '--check') ?? process.cwd()),
   note = 'docs/notes/document-import/spdlog/v1-17-0',
@@ -12,17 +13,22 @@ const w = path.resolve(process.argv.find((x, i) => i > 1 && x !== '--check') ?? 
   manifest = JSON.parse(fs.readFileSync(w + '/' + note + '/SOURCE_MANIFEST.json')),
   map = JSON.parse(fs.readFileSync(w + '/' + note + '/CONTENT_MAP.json'));
 for (const r of manifest.files) assert.equal(sha(fs.readFileSync(w + '/' + r.path)), r.sha256);
+const presentation = reviewedPresentation(w);
 const emit = (file, bytes) => {
+  const relative = path.relative(w, file);
+  const output = relative.startsWith('apps/spdlog/src/content/docs/')
+    ? presentation.preserve(relative, bytes.toString('utf8'))
+    : bytes;
   if (check) {
     assert.ok(fs.existsSync(file), 'Missing canonical ' + file);
     assert.deepEqual(
       fs.readFileSync(file),
-      Buffer.from(bytes),
+      Buffer.from(output),
       'Canonical regeneration differs ' + file
     );
   } else {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, bytes);
+    fs.writeFileSync(file, output);
   }
 };
 const esc = (s) =>

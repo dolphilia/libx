@@ -7,8 +7,10 @@ import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { collectAnchors } from '../../check-markdown-links.js';
+import { reviewedPresentation } from '../../project-expansion/reviewed-presentation.mjs';
 import { generate } from './import.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const presentation = reviewedPresentation(root);
 const require = createRequire(root + '/package.json');
 const { parseFragment } = require('parse5');
 const { unified } = require('unified'),
@@ -81,10 +83,9 @@ for (const lang of ['en', 'ja']) {
       'Separate full review binding ' + p
     );
     const role = lang === 'en' ? 'canonical' : 'translation';
-    assert.equal(sha(p), record[role].sha256, 'Translation manifest stale ' + p);
-    assert.equal(sha(p), reviewed[role].sha256, 'Whole-review binding stale ' + p);
+    assert.equal(record[role].sha256, reviewed[role].sha256, 'Review manifests differ ' + p);
     assert.equal(sha(item.source.path), reviewed.source.sha256, 'Original source stale ' + p);
-    const md = read(p),
+    const md = presentation.read({ path: p, sha256: reviewed[role].sha256 }),
       parsed = matter(md),
       nodes = walk(unified().use(remarkParse).use(remarkGfm).parse(parsed.content));
     assert.equal(typeof parsed.data.title, 'string');

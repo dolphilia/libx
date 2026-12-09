@@ -153,3 +153,33 @@ test('余分な翻訳と壊れたアンカーを検出する', (t) => {
   assert.ok(report.errors.some((error) => error.includes('余分な翻訳')));
   assert.ok(report.errors.some((error) => error.includes('アンカーがありません')));
 });
+
+test('言語別の編集注記を許容し、注記の内部リンクは検査する', (t) => {
+  const projectDir = createProject();
+  t.after(() => fs.rmSync(projectDir, { recursive: true, force: true }));
+  const note = {
+    kind: 'editorial',
+    html: '<p>日本語版の編集注記。<a href="/docs/fixture/v1/ja/two/#target">参照</a></p>',
+    context: { anchor: 'one', label: '該当箇所' },
+  };
+  const ja = sourceOne.replace('/en/two/#target', '/ja/two/#target');
+  const withNote = (entry) =>
+    ja.replace(
+      'licenseSource: fixture',
+      'licenseSource: fixture\ndocumentContext: ' + JSON.stringify([entry])
+    );
+  writePage(projectDir, 'en', 'one.md', sourceOne);
+  writePage(projectDir, 'en', 'two.md', sourceTwo);
+  writePage(projectDir, 'ja', 'two.md', sourceTwo);
+  writePage(projectDir, 'ja', 'one.md', withNote(note));
+  assert.deepEqual(validateTranslatedContent({ projectDir, version: 'v1' }).errors, []);
+
+  writePage(
+    projectDir,
+    'ja',
+    'one.md',
+    withNote({ ...note, context: { anchor: 'missing', label: '該当箇所' } })
+  );
+  const report = validateTranslatedContent({ projectDir, version: 'v1' });
+  assert.ok(report.errors.some((error) => error.includes('アンカーがありません: #missing')));
+});

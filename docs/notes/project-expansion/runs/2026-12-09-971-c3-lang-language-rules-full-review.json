@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-971-c3-lang-language-rules-full-review",
+  "cycle": 971,
+  "startedAt": "2026-12-09T10:30:00Z",
+  "endedAt": "2026-12-09T10:41:47.541Z",
+  "result": "complete",
+  "phase": "C3 Language Rules 3ページの全文照合、固定版実機検証と公開前の既存文書検査",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": [
+    "C3 Compiler 0.8.6 (macOS Arm64)",
+    "Astro / parse5",
+    "AsciiDoc 10.2.1",
+    "Pandoc 3.8.3",
+    "Git"
+  ],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_DRAFTS.json",
+      "sha256": "558559d1a0c4865f0c76202cc654455c439f1edcce08c87bd77eb795571abee5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_PROGRESS.json",
+      "sha256": "d7fadf4c5511a857ab09ec608097e84644c1173fea67eb5a9cb1834e792eb1c4"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_REVIEW_MANIFEST.json",
+      "sha256": "7b3b8c4ac2af5114586372f53d8c30dfc194ae87591f2f5e3bda4caac98be769"
+    },
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-971/DEDICATED_CONTENT_AND_CONTEXT_CHECKS.json",
+      "sha256": "71fab82036ba69973cfc2899a64e3111a41b9a7247f31eea16ba10aed9d50bc1"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/conversions.c3",
+      "sha256": "fae6f327e5e9a32061cb6aa665d08e70da2fbc95b1bbab165945565c848f7dcf"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/precedence.c3",
+      "sha256": "b83e253fded9301173d3c2dd2b020dd226df01891d0427ffd796dacd2b1251d2"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/explicit-narrowing.c3",
+      "sha256": "c18e60388ffc48b0b301654184aafefdead3d4ad4d5ed5ec2c9109eba674aa2f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/parenthesized-bool.c3",
+      "sha256": "42e006c43b304a27f4674560c0cb08f9bfe8ccf5826abbd9ad9f4b33fd43fc75"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/ambiguous-operators.c3",
+      "sha256": "24530fceb2b0fdbde12f3a7d8f3b8b8093d4d43be4352af313b52345efba4ca8"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/comparison-chain.c3",
+      "sha256": "bfe6228d9bb47060281817560d4ea666b9e40927ed58c7c6e6f906b5aab256ab"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/overflow-and-trap.c3",
+      "sha256": "71a11fccac61036bb5892e33ab7d5d946e18f984a2e80d22113f5fd0e0e4781e"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "3ページの全文照合と固定コンパイラーの代表例、変換と安全モードの注記",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_REVIEW_MANIFEST.json",
+          "sha256": "7b3b8c4ac2af5114586372f53d8c30dfc194ae87591f2f5e3bda4caac98be769"
+        }
+      ]
+    },
+    {
+      "name": "英日82本文のサイト表示、出典・編集注記、検索、順序と内部リンク",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_RULES_PROGRESS.json",
+          "sha256": "d7fadf4c5511a857ab09ec608097e84644c1173fea67eb5a9cb1834e792eb1c4"
+        }
+      ]
+    },
+    {
+      "name": "専用本文チェック、共通の翻訳・リンク検査と回帰試験",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-971/DEDICATED_CONTENT_AND_CONTEXT_CHECKS.json",
+          "sha256": "71fab82036ba69973cfc2899a64e3111a41b9a7247f31eea16ba10aed9d50bc1"
+        }
+      ]
+    },
+    {
+      "name": "全体の品質検査、Cloudflare Pages Preview、本番、公開後の照合",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "言語規則3ページをレビュー済み定本として保存し、公開候補への組み込みは公開単位ごとに行う。"
+  ],
+  "unresolved": [
+    "残り14ページの翻訳・レビュー。全体書式・ランタイム・残る既存サイトの検査、外部Preview、本番、公開後照合。"
+  ],
+  "nextAction": "Misc Advanced 4ページの翻訳・レビューを進める。初回7ページの公開に向け、cJSON、libuv、zlibの専用検査と全体の書式・ランタイム、Previewを確認する。",
+  "resumeCondition": "LANGUAGE_RULES_PROGRESS.json に記録した累計41ページの全文レビュー、英日82本文の表示、固定コンパイラーの検証を再利用する。既存サイトの内容検査は第971回の証拠参照。"
+}

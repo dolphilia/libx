@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "scope": [
+    "09-language-rules/conversion.md",
+    "09-language-rules/precedence.md",
+    "09-language-rules/undefined-behaviour.md"
+  ],
+  "completedPages": 3,
+  "unreviewedPages": 0,
+  "previouslyReviewedPages": 38,
+  "reviewPass": "固定原文、英語定本、日本語の草稿を別工程で全文照合し、コードの内容と固定コンパイラーの代表例を検証。",
+  "pages": [
+    {
+      "id": "09-language-rules/conversion.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:35:42.494Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-rules/conversion.md.txt",
+        "sha256": "d1cc813dd766abe1d5b8c0b3edf8a4049bd728d9f37a727abc7b28ea017ae946",
+        "coverage": [[1, 270]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/09-language-rules/conversion.md",
+        "sha256": "5437e46570d5d440a055d6d8007f35c916ac4273f6dde18f6f2572cb4265244d",
+        "coverage": [[1, 335]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/09-language-rules/conversion.md",
+        "sha256": "e0fbfc1f6a09a2c596599c5155022e8d509ee95d20fe1a8229be6642bb833d41",
+        "coverage": [[1, 323]]
+      },
+      "findings": [
+        "縮小と拡大の条件、算術昇格と最大型、構造体・配列・ベクトル・ポインター、二項・単項演算、リテラルの型を全文照合。0.8.6 で確認した bool の変換条件を注記。"
+      ]
+    },
+    {
+      "id": "09-language-rules/precedence.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:35:42.494Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-rules/precedence.md.txt",
+        "sha256": "4a78edf2cf3980235bdca380e28da2f999e543deb86baa57b65c499d12972923",
+        "coverage": [[1, 62]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/09-language-rules/precedence.md",
+        "sha256": "a5d766949b026e2c9a8a18b62be9ea2cfc106b0b31688af8bb958fbad4529042",
+        "coverage": [[1, 66]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/09-language-rules/precedence.md",
+        "sha256": "e9e055c4e0150ee2d009addaf7cd1c1306d1ce1ba8005c4ccab4e9691ce9c4a6",
+        "coverage": [[1, 64]]
+      },
+      "findings": [
+        "12段階の全演算子、後置演算子の Optional、前置トークンと Elvis 演算子、Cとの差と括弧を全文照合。異種のビット演算子・比較演算子を括弧なしで混ぜた場合の拒否と、シフト・加算・等値演算の順序を確認。"
+      ]
+    },
+    {
+      "id": "09-language-rules/undefined-behaviour.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T10:35:42.494Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-rules/undefined-behaviour.md.txt",
+        "sha256": "b2e3f92f1523b13f6ca7582a246c3ba21af93b63c4b904c7608777043acadd06",
+        "coverage": [[1, 78]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/09-language-rules/undefined-behaviour.md",
+        "sha256": "34ca56471f38afb272a020214431e89fdc003213e688da60be1ca4e2504ee608",
+        "coverage": [[1, 92]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/09-language-rules/undefined-behaviour.md",
+        "sha256": "8dcc1e2902e7a50c44093edbddeedbb26070b0307646e4c4dd28cd4e9efc214e",
+        "coverage": [[1, 91]]
+      },
+      "findings": [
+        "未定義動作と処理系依存の各表、トラップ、2の補数と中間結果の説明を全文照合。0.8.6 の -O0 でゼロ除算のトラップ、-O0 と -O2 で符号付き整数の折り返しを確認。"
+      ]
+    }
+  ],
+  "compiler": {
+    "version": "0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "checks": [
+      {
+        "coverage": "算術昇格、暗黙の縮小、部分構造体、ポインター差、配列とベクトル、bool の条件と明示キャスト",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/conversions.c3",
+            "sha256": "fae6f327e5e9a32061cb6aa665d08e70da2fbc95b1bbab165945565c848f7dcf",
+            "coverage": [[1, 42]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "算術・シフト・ビット・比較演算、前置 !!、Elvis、後置 ~ と Optional",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/precedence.c3",
+            "sha256": "b83e253fded9301173d3c2dd2b020dd226df01891d0427ffd796dacd2b1251d2",
+            "coverage": [[1, 16]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "short と char の算術結果を char に暗黙に縮小する場合の拒否",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/explicit-narrowing.c3",
+            "sha256": "c18e60388ffc48b0b301654184aafefdead3d4ad4d5ed5ec2c9109eba674aa2f",
+            "coverage": [[1, 9]]
+          }
+        ],
+        "result": "exit 1"
+      },
+      {
+        "coverage": "括弧で囲んだ浮動小数点リテラルから bool への代入の拒否",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/parenthesized-bool.c3",
+            "sha256": "42e006c43b304a27f4674560c0cb08f9bfe8ccf5826abbd9ad9f4b33fd43fc75",
+            "coverage": [[1, 7]]
+          }
+        ],
+        "result": "exit 1"
+      },
+      {
+        "coverage": "異なる同順位のビット演算の括弧なしでの混用拒否",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/ambiguous-operators.c3",
+            "sha256": "24530fceb2b0fdbde12f3a7d8f3b8b8093d4d43be4352af313b52345efba4ca8",
+            "coverage": [[1, 10]]
+          }
+        ],
+        "result": "exit 1"
+      },
+      {
+        "coverage": "異なる同順位の比較演算の括弧なしでの混用拒否",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/comparison-chain.c3",
+            "sha256": "bfe6228d9bb47060281817560d4ea666b9e40927ed58c7c6e6f906b5aab256ab",
+            "coverage": [[1, 10]]
+          }
+        ],
+        "result": "exit 1"
+      },
+      {
+        "coverage": "-O0 で符号付き整数の最大値への加算が最小値に折り返す",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/overflow-and-trap.c3",
+            "sha256": "71a11fccac61036bb5892e33ab7d5d946e18f984a2e80d22113f5fd0e0e4781e",
+            "coverage": [[1, 12]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "-O2 でも符号付き整数の最大値への加算が最小値に折り返す",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/overflow-and-trap.c3",
+            "sha256": "71a11fccac61036bb5892e33ab7d5d946e18f984a2e80d22113f5fd0e0e4781e",
+            "coverage": [[1, 12]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "coverage": "-O0 で実行時のゼロ除算がエラートレースとトラップで停止する",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-rules/overflow-and-trap.c3",
+            "sha256": "71a11fccac61036bb5892e33ab7d5d946e18f984a2e80d22113f5fd0e0e4781e",
+            "coverage": [[1, 12]]
+          }
+        ],
+        "result": "SIGTRAP"
+      }
+    ]
+  }
+}

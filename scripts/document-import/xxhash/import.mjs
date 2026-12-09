@@ -4,6 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
+import { reviewedPresentation } from '../../project-expansion/reviewed-presentation.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const require = createRequire(root + '/package.json');
 const { parse, serializeOuter } = require('parse5');
@@ -129,6 +130,7 @@ function provenance(item) {
   );
 }
 export function generate({ check = false } = {}) {
+  const presentation = reviewedPresentation(root);
   const emit = (file, content) => {
     if (check)
       assert.equal(
@@ -272,7 +274,7 @@ export function generate({ check = false } = {}) {
       '\n---\n\n' +
       body +
       '\n';
-    emit(abs(item.canonical), out);
+    emit(abs(item.canonical), presentation.preserve(item.canonical, out));
     records.push({
       sourcePath: item.sourcePath,
       sourceSHA256: item.source.sha256,

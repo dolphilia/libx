@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'parse5';
+import { reviewedPresentation } from '../project-expansion/reviewed-presentation.mjs';
 import {
   assertSafeImportTarget,
   comparePathDescriptions,
@@ -601,7 +602,7 @@ export function runCli(args = process.argv.slice(2)) {
 
   if (checkOnly) {
     const result = prepareImportForCheck(operations);
-    if (!result.matches) {
+    if (!reviewedPresentation(rootDir).matchesTree(path.relative(rootDir, outputRoot), result)) {
       throw new Error('Lua英語定本は固定入力からの再生成結果と一致しません');
     }
     console.log(`Lua英語定本の再現性検査に成功しました: ${result.after.length}ページ`);

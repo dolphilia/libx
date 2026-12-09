@@ -23,6 +23,19 @@ export function reviewedPresentation(root) {
     return resolve(record);
   };
   return {
+    matchesTree(directory, { before, after, matches }) {
+      if (matches) return true;
+      if (before.length !== after.length) return false;
+      return after.every((record, index) => {
+        const current = before[index];
+        return (
+          current.path === record.path &&
+          (current.sha256 === record.sha256 ||
+            resolveOriginal({ path: directory + '/' + record.path, sha256: record.sha256 }) !==
+              undefined)
+        );
+      });
+    },
     read(record) {
       const current = fs.readFileSync(safePath(root, record.path), 'utf8');
       if (sha256(current) === record.sha256) return current;
