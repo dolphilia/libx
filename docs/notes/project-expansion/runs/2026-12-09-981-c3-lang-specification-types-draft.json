@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-981-c3-lang-specification-types-draft",
+  "cycle": 981,
+  "startedAt": "2026-12-09T11:55:00Z",
+  "endedAt": "2026-12-09T12:01:03.295Z",
+  "phase": "Specificationの型の章を翻訳",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "Node.js", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FAQ_DOC_PROGRESS.json",
+      "sha256": "f3dfbd8f15d056de8ce358bb88d85e5b1e4bf82782b750f4da1137ed64f0defb"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/implementation-details/specification.md.txt",
+      "sha256": "6dfd7ca4fc490721c1e4a42c4277bd18ccc30f332cc2ea7a951ad9b65e083045"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_TYPES_PROGRESS.json",
+      "sha256": "294fe7a24eb9f06a650f2a55cc5e673aa8496b9153c588aaadbf41d8ff8f7ff9"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "型の章510行に対応する3部の初稿と構文定義19件・35アンカー、ビット構造体例の文字列照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_TYPES_PROGRESS.json",
+          "sha256": "294fe7a24eb9f06a650f2a55cc5e673aa8496b9153c588aaadbf41d8ff8f7ff9"
+        }
+      ]
+    },
+    {
+      "name": "Specificationの結合・全文独立レビューおよび本番公開",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "型の章を組み込み型とベクトル、集約型、その他の名前付き型とジェネリックの3部に分けた。"
+  ],
+  "unresolved": ["Specificationの型と値の性質以降、既存54ページを含む全範囲の段階公開。"],
+  "nextAction": "初回7ページのPreviewを照合し、同じGitHub mainコミットを本番へ進める。Specificationの型と値の性質から翻訳を継続し、全文を結合して独立レビューする。",
+  "resumeCondition": "FAQ_DOC_PROGRESS.jsonのレビュー済み54ページとSPECIFICATION_TYPES_PROGRESS.jsonの先頭1,139行を再利用する。初回公開候補はPreviewの配信コミットとINITIAL_RELEASE_VERIFICATION.jsonに照合する。"
+}
