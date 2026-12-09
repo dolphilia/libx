@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-957-c3-lang-types-draft",
+  "cycle": 957,
+  "startedAt": "2026-12-09T08:30:42.033Z",
+  "endedAt": "2026-12-09T08:36:02.226Z",
+  "result": "complete",
+  "phase": "次回のLanguage Overview文書の翻訳着手",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["remark-parse / remark-gfm", "Astro Markdown / parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/DOCS_SCOPE.json",
+      "sha256": "61a0603fda2ddb2fee10c8a6f27efd9411e36945017c9ba23baa04d9331309af"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEWED_PROGRESS.json",
+      "sha256": "0c2c733ffeb326c13743ec5969012fc8f68045a708aa6e316b18e8181781f14b"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_OVERVIEW_DRAFTS.json",
+      "sha256": "8922e5cb9784c0d8c2177fc4068b0d8920766f478ad939307d040ed2ac71fd1f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/drafts/ja/03-language-overview/types.md",
+      "sha256": "40d6db924cb5cc435ec3a17cc90767d4f443b22db21ecea6495e4c6a2f581e11"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "Typesの英日照合。コード20、表3、見出し43、リンク12、注記2",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/LANGUAGE_OVERVIEW_DRAFTS.json",
+          "sha256": "8922e5cb9784c0d8c2177fc4068b0d8920766f478ad939307d040ed2ac71fd1f"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/drafts/ja/03-language-overview/types.md",
+          "sha256": "40d6db924cb5cc435ec3a17cc90767d4f443b22db21ecea6495e4c6a2f581e11"
+        }
+      ]
+    },
+    {
+      "name": "Typesの別工程全文レビュー、対象ビルド、公開",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "Typesは次回の配信対象外草稿として保存。2026-12-09-956の初回全文レビュー適用範囲と配信候補は7ページ。"
+  ],
+  "unresolved": [
+    "Typesの全文レビュー、ExamplesとCからの移行ほか47ページの翻訳、統合Pagesでの公開。"
+  ],
+  "nextAction": "初回7ページの全文レビュー済み。全体CIの既存失敗を解消して公開へ進む作業と並行し、Typesの日本語草稿を別工程でレビューし、ExamplesとCからの移行を翻訳する。",
+  "resumeCondition": "初回の配信候補はREVIEW_MANIFEST.json、全55ページの基準と次回3ページはREVIEWED_PROGRESS.jsonおよびLANGUAGE_OVERVIEW_DRAFTS.jsonで確認する。"
+}
