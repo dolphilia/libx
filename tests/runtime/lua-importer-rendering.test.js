@@ -81,6 +81,8 @@ test('Lua書式で意味を持つ空白コードを消さずに保持する', ()
 });
 
 test('Lua manの標準出力記号のASCII引用符をコードで保持する', () => {
-  assert.equal(renderMan(".SH OPTIONS\n.TP\n.B \"'\\-'\"\nstandard output.\n", { title: 'luac command' }),
-    "# luac command\n\n## OPTIONS\n\n- **`'-'`**: standard output.");
+  assert.equal(
+    renderMan('.SH OPTIONS\n.TP\n.B "\'\\-\'"\nstandard output.\n', { title: 'luac command' }),
+    "# luac command\n\n## OPTIONS\n\n- **`'-'`**: standard output."
+  );
 });

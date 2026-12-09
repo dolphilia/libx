@@ -16,10 +16,7 @@
           "pattern": "^[a-f0-9]{64}$"
         }
       },
-      "required": [
-        "path",
-        "sha256"
-      ],
+      "required": ["path", "sha256"],
       "additionalProperties": false
     },
     "effectiveDate": {
@@ -36,10 +33,7 @@
           "const": false
         }
       },
-      "required": [
-        "preferred",
-        "localLLMAllowed"
-      ],
+      "required": ["preferred", "localLLMAllowed"],
       "additionalProperties": false
     },
     "limits": {
@@ -133,13 +127,7 @@
           "minimum": 0
         }
       },
-      "required": [
-        "additionalValue",
-        "practicality",
-        "quality",
-        "maintenance",
-        "reuse"
-      ],
+      "required": ["additionalValue", "practicality", "quality", "maintenance", "reuse"],
       "additionalProperties": false
     },
     "intervalDays": {
@@ -154,17 +142,11 @@
           "minimum": 0
         }
       },
-      "required": [
-        "monitor",
-        "candidate"
-      ],
+      "required": ["monitor", "candidate"],
       "additionalProperties": false
     },
     "externalPublication": {
-      "enum": [
-        "requires-user-instruction",
-        "authorized-verified-awaiting-release"
-      ]
+      "enum": ["requires-user-instruction", "authorized-verified-awaiting-release"]
     },
     "scheduling": {
       "const": "not-requested"
@@ -188,10 +170,7 @@
           "pattern": "^[a-f0-9]{64}$"
         }
       },
-      "required": [
-        "path",
-        "sha256"
-      ],
+      "required": ["path", "sha256"],
       "additionalProperties": false
     },
     "licenseHandling": {
@@ -251,10 +230,7 @@
       "additionalProperties": false
     },
     "workPriority": {
-      "enum": [
-        "maintenance-first",
-        "new-projects-first"
-      ]
+      "enum": ["maintenance-first", "new-projects-first"]
     }
   },
   "required": [
@@ -281,11 +257,7 @@
         }
       },
       "then": {
-        "required": [
-          "authorization",
-          "publicationRules",
-          "licenseHandling"
-        ]
+        "required": ["authorization", "publicationRules", "licenseHandling"]
       }
     }
   ]

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-974-c3-lang-grammar-review-and-specification-first-part",
+  "cycle": 974,
+  "startedAt": "2026-12-09T11:09:00Z",
+  "endedAt": "2026-12-09T11:22:22.262Z",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "phase": "C3 Grammarの全文レビューとSpecificationの初稿第1部",
+  "tools": ["C3 Compiler 0.8.6 (macOS Arm64)", "C3 importer", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/MISC_ADVANCED_PROGRESS.json",
+      "sha256": "92561bc81df56d5f0cdee1d2a9332bc9f8d5e0ec10f90238194371c100b45f56"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/IMPLEMENTATION_DETAILS_PROGRESS.json",
+      "sha256": "e72ba1e1c29bacc9869070896f9473b09bb8977b3c304fd28646404ae8fba35e"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/GRAMMAR_REVIEW_MANIFEST.json",
+      "sha256": "33aeebc28fdb27ba7e0b26e120919c50f451c4c9c5ebd2d71a9b67bb58fed7ed"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/implementation-details/bfloat.c3",
+      "sha256": "d072ecb3b9a112bacaef6674ad5037196b57fd6a814d458d2d09c11dfe3bd075"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/implementation-details/bfloat16.c3",
+      "sha256": "50ea665f3e766f12c17dbe83b9f35c3804b0117a909fc4bacc4e5e42030104ae"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Grammarの固定文法、英日表示、両ライセンス、英日92本文と7,076内部リンク",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/GRAMMAR_REVIEW_MANIFEST.json",
+          "sha256": "33aeebc28fdb27ba7e0b26e120919c50f451c4c9c5ebd2d71a9b67bb58fed7ed"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/IMPLEMENTATION_DETAILS_PROGRESS.json",
+          "sha256": "e72ba1e1c29bacc9869070896f9473b09bb8977b3c304fd28646404ae8fba35e"
+        }
+      ]
+    },
+    {
+      "name": "Specification初稿の正規化原文386行、コード17ブロックとアンカーの対応",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/IMPLEMENTATION_DETAILS_PROGRESS.json",
+          "sha256": "e72ba1e1c29bacc9869070896f9473b09bb8977b3c304fd28646404ae8fba35e"
+        }
+      ]
+    },
+    { "name": "Specificationの全文翻訳と独立レビュー", "status": "pending", "evidence": [] }
+  ],
+  "decisions": [
+    "Grammarは固定コンパイラーのYacc由来部分にも出典・通知を付けた。Specification初稿は節別の結合用入力として保存した。"
+  ],
+  "unresolved": ["残り9ページの全訳・レビューと初回7ページから順に行う公開。"],
+  "nextAction": "初回7ページの統合成果物を検査し、公開条件を満たした同じmainコミットを外部Previewから本番へ進める。Specificationの残りの節とFAQ、Get Involved、Thank Youの翻訳・レビューを進める。",
+  "resumeCondition": "IMPLEMENTATION_DETAILS_PROGRESS.jsonのレビュー済み46ページとSpecificationの行範囲を確認する。ROOT_FORMAT_VERIFICATION.jsonの既存配信4,121ルートと検査結果は、入力が一致する範囲で再利用する。"
+}

@@ -109,17 +109,29 @@ test('English footnotes and custom Japanese labels are preserved', () => {
 
 test('wide Japanese tables preserve prose, links and existing classes while reserving reading width', () => {
   const text = '社会的な課題に取り組む事業の実例を紹介し、その活動と運営方法を説明する書籍。';
-  const element = (tagName: string, children: unknown[] = [], properties: Record<string, unknown> = {}) =>
-    ({ type: 'element', tagName, properties, children });
-  const longCell = () => element('td', [
-    { type: 'text', value: text },
-    element('a', [{ type: 'text', value: '参考資料' }], { href: 'https://example.com/book' }),
-  ], { className: ['existing'] });
+  const element = (
+    tagName: string,
+    children: unknown[] = [],
+    properties: Record<string, unknown> = {}
+  ) => ({ type: 'element', tagName, properties, children });
+  const longCell = () =>
+    element(
+      'td',
+      [
+        { type: 'text', value: text },
+        element('a', [{ type: 'text', value: '参考資料' }], { href: 'https://example.com/book' }),
+      ],
+      { className: ['existing'] }
+    );
   const proseCell = longCell();
   const shortCell = element('td', [{ type: 'text', value: '短い説明' }]);
   const codeCell = element('td', [element('code', [{ type: 'text', value: text }])]);
-  const latinCell = element('td', [{ type: 'text', value: 'A long English description that can wrap at ordinary word spaces.' }]);
-  const table = element('table', [element('tbody', [element('tr', [proseCell, shortCell, codeCell, latinCell])])]);
+  const latinCell = element('td', [
+    { type: 'text', value: 'A long English description that can wrap at ordinary word spaces.' },
+  ]);
+  const table = element('table', [
+    element('tbody', [element('tr', [proseCell, shortCell, codeCell, latinCell])]),
+  ]);
   const originalChildren = JSON.stringify(proseCell.children);
   enhanceDocumentTree({ type: 'root', children: [table] }, '/src/awesome-content/v1/ja/page.md');
   assert.deepEqual(proseCell.properties.className, ['existing', 'docs-table-prose']);

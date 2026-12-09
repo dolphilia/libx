@@ -78,15 +78,13 @@ function extract(content, lang) {
     urls: [...urlDestinations.matchAll(/https?:\/\/[^\s)>]+/g)].map((match) =>
       match[0].replace(/[.,;:]$/, '')
     ),
-    listStructure: [...destinations.matchAll(/^([ \t]*)([-*+]|\d+\.)\s+(.+)$/gm)].map(
-      (match) => ({
-        indent: match[1].length,
-        marker: /^\d+\.$/.test(match[2]) ? 'ordered' : 'unordered',
-        urls: [...match[3].matchAll(/https?:\/\/[^\s)>]+/g)].map((url) =>
-          url[0].replace(/[.,;:]$/, '')
-        ),
-      })
-    ),
+    listStructure: [...destinations.matchAll(/^([ \t]*)([-*+]|\d+\.)\s+(.+)$/gm)].map((match) => ({
+      indent: match[1].length,
+      marker: /^\d+\.$/.test(match[2]) ? 'ordered' : 'unordered',
+      urls: [...match[3].matchAll(/https?:\/\/[^\s)>]+/g)].map((url) =>
+        url[0].replace(/[.,;:]$/, '')
+      ),
+    })),
     rstTargets,
     codeTokens: normalizeEditorialCodeTokens(
       isRst

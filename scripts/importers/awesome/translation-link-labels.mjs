@@ -33,6 +33,9 @@ export function maskMarkdownLinkLabels(markdown, { maskInlineCodeDelimiters = fa
   visit(unified().use(remarkParse).parse(markdown));
   let result = markdown;
   for (const [start, end] of spans.sort((a, b) => b[0] - a[0]))
-    result = result.slice(0, start) + result.slice(start, end).replace(/[^\n\r]/g, ' ') + result.slice(end);
+    result =
+      result.slice(0, start) +
+      result.slice(start, end).replace(/[^\n\r]/g, ' ') +
+      result.slice(end);
   return result;
 }

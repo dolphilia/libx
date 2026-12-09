@@ -3,7 +3,10 @@
   "$defs": {
     "artifact": {
       "type": "object",
-      "properties": { "path": { "type": "string", "minLength": 1 }, "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } },
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
       "required": ["path", "sha256"],
       "additionalProperties": false
     },
@@ -27,7 +30,13 @@
         "runtimeStatus": { "type": "string", "minLength": 1 },
         "localLLMUsed": { "type": "boolean" }
       },
-      "required": ["configured", "configurationEvidence", "runtime", "runtimeStatus", "localLLMUsed"],
+      "required": [
+        "configured",
+        "configurationEvidence",
+        "runtime",
+        "runtimeStatus",
+        "localLLMUsed"
+      ],
       "additionalProperties": false
     },
     "tools": { "$ref": "#/$defs/notes" },
@@ -54,6 +63,26 @@
     "nextAction": { "type": "string", "minLength": 1 },
     "resumeCondition": { "type": "string", "minLength": 1 }
   },
-  "required": ["schemaVersion", "id", "cycle", "startedAt", "endedAt", "result", "phase", "model", "tools", "inputs", "outputs", "discoveryIds", "detailIds", "newOperationIds", "checks", "decisions", "unresolved", "nextAction", "resumeCondition"],
+  "required": [
+    "schemaVersion",
+    "id",
+    "cycle",
+    "startedAt",
+    "endedAt",
+    "result",
+    "phase",
+    "model",
+    "tools",
+    "inputs",
+    "outputs",
+    "discoveryIds",
+    "detailIds",
+    "newOperationIds",
+    "checks",
+    "decisions",
+    "unresolved",
+    "nextAction",
+    "resumeCondition"
+  ],
   "additionalProperties": true
 }

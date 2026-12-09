@@ -26,9 +26,12 @@ import {
 } from '../../scripts/importers/awesome/editorial-review-validation.mjs';
 
 test('埋め込み媒体は描画ノードで検出し、コードとエスケープ文字列を除外する', () => {
-  const examples = '# Examples\n\n`$("<img>")` と `![image](example.png)`\n\n```html\n<img src="example.png">\n<video></video>\n<iframe></iframe>\n![image](example.png)\n```\n\n&lt;img&gt; と \\![literal](example.png)\n';
+  const examples =
+    '# Examples\n\n`$("<img>")` と `![image](example.png)`\n\n```html\n<img src="example.png">\n<video></video>\n<iframe></iframe>\n![image](example.png)\n```\n\n&lt;img&gt; と \\![literal](example.png)\n';
   assert.equal(analyze(examples).metrics.images, 0);
-  const rendered = examples + '\n![inline](one.png)\n\n![reference][media]\n\n[media]: two.png\n\n<div><IMG src="three.png"><video></video><iframe></iframe></div>\n\n- ![nested](four.png)\n';
+  const rendered =
+    examples +
+    '\n![inline](one.png)\n\n![reference][media]\n\n[media]: two.png\n\n<div><IMG src="three.png"><video></video><iframe></iframe></div>\n\n- ![nested](four.png)\n';
   assert.equal(analyze(rendered).metrics.images, 6);
   assert.equal(analyze('# Heading <img src="five.png">\n').metrics.images, 1);
 });

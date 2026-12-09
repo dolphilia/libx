@@ -1,0 +1,386 @@
+---
+title: C3 仕様
+description: C3 の字句構造、文法、型、実行時の動作を定める仕様
+order: 47
+categoryOrder: 11
+licenseSource: c3-web
+---
+
+<a id="source-c3-specification"></a>
+
+# C3 仕様
+
+<a id="source-notation"></a>
+
+## 記法
+
+構文の記述には拡張バッカス・ナウア記法（EBNF）を用います。
+
+```
+production  ::= PRODUCTION_NAME '::=' expression?
+expression  ::= alternative ("|" alternative)*
+alternative ::= term term*
+term        ::= PRODUCTION_NAME | TOKEN | set | group | option | repetition
+set         ::= '[' (range | CHAR) (rang | CHAR)* ']'
+range       ::= CHAR '-' CHAR
+group       ::= '(' expression ')'
+option      ::= expression '?'
+repetition  ::= expression '*'
+```
+
+生成規則は、項と次の演算子からなる式です。演算子は優先順位の低い順に並べています。
+
+```
+|   alternation
+()  grouping
+?  option (0 or 1 times)
+*  repetition (0 to n times)
+```
+
+大文字の生成規則名は字句トークンを識別するために用います。非終端記号は小文字で書きます。字句トークンは一重引用符 `''` で囲みます。
+
+`a..b` は、`a` から `b` までの各文字を選択肢として並べた集合を表します。
+
+<a id="source-source-code-representation"></a>
+
+## ソースコードの表現
+
+C3 プログラムは、一つ以上の*翻訳単位*からなります。翻訳単位はそれぞれ Unicode 文字集合で記述したファイルに格納し、UTF-8 でバイト列に符号化します。
+
+コメントと文字・文字列リテラルの内容を除き、入力は Unicode の ASCII 部分集合（U+0000～U+007F）で構成します。コンパイラーは、それ以外の位置に ASCII の範囲外のバイトが含まれるソースファイルを拒否できます。
+
+この文書では簡潔さのため、特に指定のない*文字*という語は、ソーステキスト中の一つの Unicode コードポイントを指します。コードポイントはそれぞれ異なり、たとえば大文字の英字と、それに対応する小文字の英字は別の文字です。
+
+<a id="source-characters"></a>
+
+### 文字
+
+次の項は、個々の文字や文字の分類を表します。
+
+```
+NEWLINE        ::= /* the code point U+000A */
+UNICODE_CHAR   ::= /* any code point except NEWLINE */
+```
+
+`UNICODE_CHAR` を置けるのは、コメントと文字・文字列リテラルの内部だけです。他の位置のソーステキストには ASCII の部分集合を用います。
+
+<a id="source-letters-and-digits"></a>
+
+### 英字と数字
+
+次の項は、トークンを構成する英字と数字を表します。
+
+```
+UC_LETTER       ::= [A-Z]
+LC_LETTER       ::= [a-z]
+LETTER          ::= UC_LETTER | LC_LETTER
+DIGIT           ::= [0-9]
+HEX_DIGIT       ::= [0-9a-fA-F]
+BINARY_DIGIT    ::= [01]
+OCTAL_DIGIT     ::= [0-7]
+LC_LETTER_      ::= LC_LETTER | "_"
+UC_LETTER_      ::= UC_LETTER | "_"
+ALPHANUM        ::= LETTER | DIGIT
+ALPHANUM_       ::= ALPHANUM | "_"
+UC_ALPHANUM_    ::= UC_LETTER_ | DIGIT
+LC_ALPHANUM_    ::= LC_LETTER_ | DIGIT
+```
+
+アンダースコア `_`（U+005F）は `LETTER` に含まれません。生成規則に明記されている場合に使えます。
+
+<a id="source-carriage-return"></a>
+
+### 復帰文字
+
+復帰文字（U+000D）は空白として扱います。コンパイラーは、代わりに字句変換の前にソーステキストから復帰文字を削除しても構いません。双方の扱いが認められるため、プログラムは復帰文字が保持されるかどうかに依存してはいけません。
+
+<a id="source-bidirectional-markers"></a>
+
+### 双方向テキストの制御文字
+
+U+202D（`LEFT-TO-RIGHT OVERRIDE`）や U+202E（`RIGHT-TO-LEFT OVERRIDE`）などの Unicode 双方向テキスト制御文字は、対応する終端がない状態では C3 のソーステキストに使えません。
+
+
+<a id="source-lexical-elements"></a>
+
+## 字句要素
+
+この章では、翻訳単位のソーステキストをトークンに分割する方法と、各種トークンの字句構造を定めます。
+
+<a id="source-tokens"></a>
+
+### トークン
+
+翻訳単位は、残りの入力の先頭から有効なトークンを構成できる最長の部分を繰り返し取り出すことで、*トークン*の列に変換されます。空白、行終端、コメントはトークンに含まれず、変換時に破棄します。ただし、これらは、そのまま連結すると一つのトークンになるものを分離するために使えます。
+
+常に有効な最長の先頭部分を選ぶため、別の分割方法なら文法的に正しいプログラムを得られる場合でも、選ばれた分割が文法的な誤りを引き起こすことがあります。
+
+> 例として、`a--b` は `a`、`--`、`b` に分割されます。これらは有効な式になりません。`a`、`-`、`-`、`b` と分割した場合は有効な式になります。
+
+トークンには、*識別子*、*キーワード*、*演算子および区切り記号*、*リテラル*の四つの分類があります。
+
+<a id="source-line-terminators"></a>
+
+### 行終端
+
+コンパイラーは*行終端*を認識し、入力を行に分割します。行の終端は ASCII の LF 文字（U+000A）で、*改行*と呼びます。行終端は行コメントを終了し、空白と同じようにトークンを区切ります。
+
+<a id="source-white-space"></a>
+
+### 空白
+
+空白に該当するのは、スペース（U+0020）、水平タブ（U+0009）、復帰文字（U+000D）です。空白はトークンを区切るために使われ、それ以外の意味はありません。
+
+```
+WHITESPACE   ::= " " | "\t" | "\r"
+```
+
+<a id="source-comments"></a>
+
+### コメント
+
+通常のコメントには二つの形式があります。
+
+1. *行コメント*は `//` で始まり、その行の末尾で終わります。
+2. *ブロックコメント*は `/*` で始まり、`*/` で終わります。ブロックコメントは入れ子にでき、ブロックコメント内のすべての `/*` に対応する `*/` が必要です。
+
+また、翻訳単位の最初の行が `#!` で始まる場合は、その行を行コメントとして扱います。`#!` の形式を認識するのは、ファイルの最初の行だけです。他の位置では特別な意味を持ちません。
+
+文字、文字列、バイトの各リテラル内や、他のコメントの内部では、新たなコメントは始まりません。
+
+<a id="source-doc-contracts"></a>
+
+### 文書形式の契約
+
+*文書形式の契約*は、`<* text *>` の形式を取るブロックコメントです。文書形式の契約は入れ子にできません。`<*` と `*>` の間のテキストは、*契約*で定める文法に従って解析できます。仕様に適合するコンパイラーは、文書形式の契約を通常のブロックコメントとして扱い、字句変換中にその内容を破棄しても構いません。この場合、契約はプログラムの動作に影響しません。文書形式の契約を解析する場合は、*契約*の規定に従ってトークン列にそのトークンを加えます。
+
+<a id="source-identifiers"></a>
+
+### 識別子
+
+識別子はプログラム中の実体に名前を付けます。C3 は文字の大文字・小文字と、先頭に付く記号の有無で識別子を字句上の種類に分類します。
+
+```
+IDENTIFIER       ::= "_"* LC_LETTER ALPHANUM_*
+CONST_IDENT      ::= "_"* UC_LETTER UC_ALPHANUM_*
+TYPE_IDENT       ::= "_"* UC_LETTER UC_ALPHANUM_* LC_LETTER ALPHANUM_*
+CT_IDENT         ::= "$" IDENTIFIER
+CT_CONST_IDENT   ::= "$" CONST_IDENT
+CT_TYPE_IDENT    ::= "$" TYPE_IDENT
+CT_BUILTIN       ::= "$$" IDENTIFIER
+CT_BUILTIN_CONST ::= "$$" CONST_IDENT
+AT_IDENT         ::= "@" IDENTIFIER
+AT_TYPE_IDENT    ::= "@" TYPE_IDENT
+HASH_IDENT       ::= "#" IDENTIFIER
+PATH_SEGMENT     ::= "_"* LC_LETTER LC_ALPHANUM_*
+```
+
+`CONST_IDENT` はアンダースコア、大文字の英字、数字だけで構成します。`TYPE_IDENT` は `CONST_IDENT` と同じように始まり、さらに少なくとも一つの小文字を含みます。通常の `IDENTIFIER` は小文字で始まり、その前には一つ以上のアンダースコアを置くこともできます。
+
+単独の `_` も含め、アンダースコアだけの列は有効な識別子ではありません。どの字句上の種類にも一致しません。
+
+識別子は 127 文字以内です。
+
+<a id="source-keywords"></a>
+
+### キーワード
+
+次の識別子はキーワードとして予約され、他の用途には使えません。
+
+```
+alias      asm        assert     attrmacro  bitstruct
+break      case       catch      const      constset
+continue   default    defer      do         else
+enum       excuse     extern     false      fn
+for        foreach    foreach_r  if         import
+inline     interface  lengthof   macro      module
+nextcase   null       return     static     struct
+switch     tlocal     true       try        typedef
+union      var        while
+```
+
+組み込み型の名前も予約されています。
+
+```
+any        bfloat     bool       char       double
+fault      float      float16    ichar      int
+int128     iptr       long       short      sz
+typeid     uint       uint128    ulong      untypedlist
+uptr       ushort     usz        void
+```
+
+次のコンパイル時キーワードも予約されています。各キーワードは `$` で始まります。
+
+```
+$assert     $case       $default    $defined    $echo
+$else       $embed      $endfor     $endforeach $endif
+$endswitch  $error      $eval       $exec       $expand
+$feat       $for        $foreach    $if         $include
+$reflect    $stringify  $switch     $Typefrom   $Typeof
+$vaarg
+```
+
+<a id="source-operators-and-punctuation"></a>
+
+### 演算子と区切り記号
+
+次の文字列が演算子と区切り記号です。
+
+```
++    -    *    /    %
+&    |    ^    ~    <<   >>
+=    +=   -=   *=   /=   %=
+&=   |=   ^=   <<=  >>=
+==   !=   <    >    <=   >=
+&&   ||   !
+?    ?:   ??   !!
+++   --
+.    ..   ...
+,    ;    :    ::
+->   =>
+(    )    {    }    [    ]
+[<   >]
+@    #    $
+&&&  |||  ???  +++  +++=
+```
+
+*識別子*で説明したように、`$$` はコンパイル時の組み込み識別子の先頭に付きます。
+
+<a id="source-integer-literals"></a>
+
+### 整数リテラル
+
+整数リテラルは整数定数を表します。10 進数、2 進数、8 進数、16 進数のいずれかで書き、型を制約する接尾辞を付けることができます。
+
+```
+INTEGER         ::= (DECIMAL_LIT | BINARY_LIT | OCTAL_LIT | HEX_LIT) INTEGER_SUFFIX?
+DECIMAL_LIT     ::= DIGIT ("_"* DIGIT)*
+BINARY_LIT      ::= "0" ("b" | "B") BINARY_DIGIT ("_"* BINARY_DIGIT)*
+OCTAL_LIT       ::= "0" ("o" | "O") OCTAL_DIGIT ("_"* OCTAL_DIGIT)*
+HEX_LIT         ::= "0" ("x" | "X") HEX_DIGIT ("_"* HEX_DIGIT)*
+INTEGER_SUFFIX  ::= ("l" | "L") ("l" | "L")?
+                  | ("u" | "U") (("l" | "L") ("l" | "L")?)?
+```
+
+数字と数字の間にはアンダースコアを挿入できます。アンダースコアは値に影響しません。数字の列の先頭や末尾、または基数を示す接頭辞の直後には置けません。アンダースコアを連続して置くこともできます。
+
+接尾辞は大文字と小文字を区別しません。`l` が一つなら少なくとも 64 ビット、`ll` なら 128 ビットを要求します。先頭に `u` が付くと、符号なしの型を要求します。ビット幅はどのプラットフォームでも同じです。
+
+C と同様に、整数リテラルの型は候補リストで値を表せる最初の型です。接尾辞のない 10 進数は `int`、`long`、`int128` の順に調べます。2 進数、8 進数、16 進数は `int`、`uint`、`long`、`ulong`、`int128`、`uint128` の順です。`l` があれば 64 ビット未満、`ll` があれば 128 ビット未満の候補を除外し、`u` があれば符号付きの候補を除外します。したがって、`u` を付けると候補は `uint`、`ulong`、`uint128` になります。たとえば `0xFFFF_FFFF_FFFF_FFFFL` は `ulong` です。先頭にあるゼロは型に影響しません。128 ビットを超えるリテラルはエラーです。
+
+<a id="source-floating-point-literals"></a>
+
+### 浮動小数点リテラル
+
+浮動小数点リテラルは実数の定数を表します。10 進数または 16 進数で記述し、型を示す接尾辞を付けることができます。
+
+```
+REAL            ::= (DEC_FLOAT_LIT | HEX_FLOAT_LIT) REAL_SUFFIX?
+DEC_FLOAT_LIT   ::= DECIMAL_LIT DEC_EXPONENT
+                  | DECIMAL_LIT "." DECIMAL_LIT DEC_EXPONENT?
+HEX_FLOAT_LIT   ::= "0" ("x" | "X") HEX_DIGITS ("." HEX_DIGITS)? HEX_EXPONENT
+HEX_DIGITS      ::= HEX_DIGIT ("_"* HEX_DIGIT)*
+DEC_EXPONENT    ::= ("e" | "E") ("+" | "-")? DIGIT+
+HEX_EXPONENT    ::= ("p" | "P") ("+" | "-")? DIGIT+
+REAL_SUFFIX     ::= "d" | "D" | "f" | "F"
+```
+
+10 進の浮動小数点リテラルは、指数を持つか、`.` の両側に数字がある小数部分を持ちます。後者では指数を省略できます。したがって、数字が前後いずれかの側にしかない `.` は、浮動小数点リテラルの一部として解釈されません。16 進の浮動小数点リテラルには、`p` で示す 2 を底とした指数が必須です。
+
+型の接尾辞は大文字と小文字を区別しません。`f` は `float`、`d` は `double` を表します。
+
+<a id="source-character-literals"></a>
+
+### 文字リテラル
+
+文字リテラルは、一重引用符で囲んだ一つ以上の文字です。
+
+```
+CHAR_LIT     ::= "'" CHAR_ELEMENT+ "'"
+CHAR_ELEMENT ::= UNICODE_CHAR_NO_QUOTE | ESCAPE_SEQUENCE
+```
+
+`UNICODE_CHAR_NO_QUOTE` は、制御文字（U+0000～U+001F）、バックスラッシュ、一重引用符を除く任意の文字です。文字リテラルの内部に行終端を置くことはできません。バックスラッシュから始まるエスケープシーケンスは、*バックスラッシュによるエスケープ*で説明します。
+
+文字リテラルは、1、2、4、8 または 16 バイトの文字データを含めることができます。結果として得られる定数とその型は、*定数*で定めます。
+
+<a id="source-string-literals"></a>
+
+### 文字列リテラル
+
+文字列リテラルは、二重引用符で囲んだ文字の列です。
+
+```
+STRING_LIT   ::= '"' CHAR_ELEMENT* '"'
+```
+
+文字リテラルと同じ文字・エスケープの規則が適用されます。制御文字や行終端を直接書くことはできず、バックスラッシュによるエスケープは認められます。したがって、通常の文字列リテラルは複数行にまたがって書けません。
+
+隣接する文字列リテラルは、一つの文字列定数に連結されます。文字リテラルも同じ連結に参加できます。
+
+文字列リテラルは、終端のゼロが続く文字の定数配列を表します。文字列リテラルを `String`、`char[]`、`ZString`、`char*` などのスライス型またはポインター型に変換すると、その定数配列を参照するスライスまたはポインターが得られます。同一の文字列リテラルが記憶領域を共有するかどうかは規定されず、その領域は読み取り専用の場合があります。そのようなスライスやポインターを介して文字列リテラルの要素を変更すると、未定義動作になります。
+
+文字列リテラルで初期化した配列オブジェクトは、その文字の複製を保持します。配列自体を `const` で宣言していなければ変更できます。長さを明示した場合は、リテラルの文字の後にある要素がゼロになります。そのため、`char[4] a = "AAA";` は終端のゼロを含みます。`char[*] b = "AAA";` のように長さを推論する場合は、終端のゼロを除いた文字数が配列の長さになります。
+
+<a id="source-raw-string-literals"></a>
+
+### 生の文字列リテラル
+
+生の文字列リテラルはバッククォートで囲みます。内容のエスケープ処理は行われず、文字はそれぞれそのまま扱われます。複数行にまたがって記述できます。バッククォート自体を書くときは二つ続けます（`` `` ``）。
+
+```
+RAW_STRING_LIT ::= "`" ( RAW_CHAR | "``" )* "`"
+```
+
+`RAW_CHAR` はバッククォート以外の任意の文字です。生の文字列リテラルは通常の文字列定数になり、隣接する文字列リテラルや文字リテラルと連結されます。
+
+<a id="source-byte-data-literals"></a>
+
+### バイトデータリテラル
+
+バイトデータリテラルは、生のバイト列を表します。先頭に `x`（16 進数）または `b64`（Base64）を書き、区切りには二重引用符、一重引用符、バッククォートを使えます。バッククォートと一重引用符の形式は複数行に分けられ、途中の空白は無視されます。
+
+```
+BYTES        ::= HEX_BYTES | B64_BYTES
+HEX_BYTES    ::= "x"   ( '"' ... '"' | "'" ... "'" | "`" ... "`" )
+B64_BYTES    ::= "b64" ( '"' ... '"' | "'" ... "'" | "`" ... "`" )
+```
+
+16 進のバイトリテラルは 16 進数字を含み、2 桁で 1 バイトを表します。Base64 のバイトリテラルは Base64 で符号化したデータを含みます。隣接するバイトデータリテラルは連結されます。内容に関する詳しい規則と、結果として得られる定数は*定数*で定めます。
+
+<a id="source-backslash-escapes"></a>
+
+### バックスラッシュによるエスケープ
+
+文字リテラルと通常の文字列リテラルでは、バックスラッシュからエスケープシーケンスが始まります。生の文字列リテラルはこの規則の対象外です。
+
+```
+\0          the zero byte (0x00)
+\a          alert / bell (0x07)
+\b          backspace (0x08)
+\e          escape (0x1B)
+\f          form feed (0x0C)
+\n          newline (0x0A)
+\r          carriage return (0x0D)
+\t          horizontal tab (0x09)
+\v          vertical tab (0x0B)
+\\          backslash (0x5C)
+\'          single quote (0x27)
+\"          double quote (0x22)
+\xNN        one byte, two hex digits
+\uNNNN      a two-byte Unicode value, four hex digits
+\UNNNNNNNN  a four-byte Unicode value, eight hex digits
+```
+
+<a id="source-the-boolean-literals"></a>
+
+### 真偽値リテラル
+
+キーワード `true` と `false` は、真偽値型 `bool` の二つのリテラルです。
+
+<a id="source-the-null-literal"></a>
+
+### null リテラル
+
+キーワード `null` は、アドレスがゼロのポインター値を表すリテラルです。その型と変換は、*型*で定めます。
+

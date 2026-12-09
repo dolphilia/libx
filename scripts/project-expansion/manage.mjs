@@ -17,16 +17,33 @@ try {
     const output = report(root, readLedger(root));
     const target = path.join(root, directory, 'REPORT.md');
     if (args.includes('--check')) {
-      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== output) throw new Error('REPORT.mdが台帳・実ファイルと一致しません');
+      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== output)
+        throw new Error('REPORT.mdが台帳・実ファイルと一致しません');
     } else fs.writeFileSync(target, output);
   } else if (command === 'inventory') {
-    console.log(JSON.stringify(args.flatMap((relative) => inventory(root, relative)), null, 2));
+    console.log(
+      JSON.stringify(
+        args.flatMap((relative) => inventory(root, relative)),
+        null,
+        2
+      )
+    );
   } else if (command === 'update') {
     // パッチは全台帳と期待リビジョン・期待入力ハッシュを持つ。ロックを勝手に解除しない。
     const patch = JSON.parse(fs.readFileSync(args[0], 'utf8'));
     if (!patch.expectedInputs?.length) throw new Error('期待入力ハッシュが必要です');
-    updateLedger(root, directory, patch.name, patch.expectedRevision, patch.expectedInputs, () => patch.document);
-  } else throw new Error('使い方: node scripts/project-expansion/manage.mjs check|report [--check]|inventory <相対パス...>|update <patch.json>');
+    updateLedger(
+      root,
+      directory,
+      patch.name,
+      patch.expectedRevision,
+      patch.expectedInputs,
+      () => patch.document
+    );
+  } else
+    throw new Error(
+      '使い方: node scripts/project-expansion/manage.mjs check|report [--check]|inventory <相対パス...>|update <patch.json>'
+    );
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

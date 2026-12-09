@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-975-c3-lang-specification-constants-variables-and-content-checks",
+  "cycle": 975,
+  "startedAt": "2026-12-09T11:19:00Z",
+  "endedAt": "2026-12-09T11:28:30.270Z",
+  "phase": "Specificationの定数と変数の翻訳と書式更新後の専用内容検査",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "Node.js 24.23.0", "pnpm 10.10.0", "Python 3.12", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/IMPLEMENTATION_DETAILS_PROGRESS.json",
+      "sha256": "e72ba1e1c29bacc9869070896f9473b09bb8977b3c304fd28646404ae8fba35e"
+    },
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-973/ROOT_FORMAT_PRESENTATION_BINDINGS.json",
+      "sha256": "6f5244978c5e622e5a3a33ca7f3b92e885a0a1757fd7f3cfbfbcd70ba838ed83"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/POST_FORMAT_CONTENT_VALIDATION.json",
+      "sha256": "4a07521e24c5457702987b6b8706c14366399de24e80567c1aa369c2eb849008"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "定数・変数の243行に対応する翻訳初稿、コード12ブロックとアンカーの保持",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+          "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+        }
+      ]
+    },
+    {
+      "name": "新しい表示保守証拠で専用コンテンツ全31プロジェクトの検査",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/POST_FORMAT_CONTENT_VALIDATION.json",
+          "sha256": "4a07521e24c5457702987b6b8706c14366399de24e80567c1aa369c2eb849008"
+        }
+      ]
+    },
+    {
+      "name": "Specificationの全文レビューと初回外部Preview・本番",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "Specificationの第2部を独立した結合用ファイルとして保存した。公開対象ページ数は既存の初回7ページを維持した。"
+  ],
+  "unresolved": ["Specificationの型以降、残り8ページの翻訳・レビュー、初回の公開と公開後検査。"],
+  "nextAction": "初回C3 7ページの統合成果物を検査し、同じmainコミットを外部Previewから本番へ進める。SpecificationのTypes以降とFAQ、Get Involved、Thank Youの翻訳・レビューを続ける。",
+  "resumeCondition": "SPECIFICATION_DRAFT_PROGRESS.jsonの先頭629行に対応する保存済みの2部を再利用する。公開候補のレビュー範囲・配信本文と、POST_FORMAT_CONTENT_VALIDATION.jsonの31件の検査入力を確認する。"
+}

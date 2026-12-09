@@ -81,9 +81,24 @@ test('Luaの既知問題は英日とも固定取得版の別出典を明示す�
 });
 
 test('公開公式文書のLibx注記と会話上の承認表現を本文へ戻さない', () => {
-  const projects = ['cjson', 'fmt', 'glfw', 'gperf', 'lua', 'ninja', 'pugixml', 'spdlog', 'toml', 'uthash', 'xxhash', 'zlib'];
-  const markers = /<aside[^>]*(?:data-editorial="(?:provenance|source-note|license)"|class="(?:libx-source-notes|fmt-editorial-note)")|^> \*\*Libx|^## (?:Editorial notes|固定した(?:上流)?原文.*編集注記|固定した上流原文に対する編集注記|固定原文についての編集注記|Source and notices|出典と通知)|訳注：|^編集注記：/mi;
-  const approval = /user.approved|approved operating policy|ユーザー.{0,12}承認|承認.{0,12}運用方針/i;
+  const projects = [
+    'cjson',
+    'fmt',
+    'glfw',
+    'gperf',
+    'lua',
+    'ninja',
+    'pugixml',
+    'spdlog',
+    'toml',
+    'uthash',
+    'xxhash',
+    'zlib',
+  ];
+  const markers =
+    /<aside[^>]*(?:data-editorial="(?:provenance|source-note|license)"|class="(?:libx-source-notes|fmt-editorial-note)")|^> \*\*Libx|^## (?:Editorial notes|固定した(?:上流)?原文.*編集注記|固定した上流原文に対する編集注記|固定原文についての編集注記|Source and notices|出典と通知)|訳注：|^編集注記：/im;
+  const approval =
+    /user.approved|approved operating policy|ユーザー.{0,12}承認|承認.{0,12}運用方針/i;
   for (const project of projects) {
     const pending = [path.join(rootDir, 'apps', project, 'src/content/docs')];
     while (pending.length) {

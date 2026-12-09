@@ -29,15 +29,19 @@ test('帰属リンクは固定原文の該当行とコミットに一致する�
   const historical = { ...record.links[0], url: 'http://example.com/AUTHORS' };
   assert.deepEqual(
     attributionLinksBySource(
-      [{ ...record, links: [historical] }], sources,
+      [{ ...record, links: [historical] }],
+      sources,
       () => '本文\n[AUTHORS](http://example.com/AUTHORS)\n'
     ).get('list'),
     [{ url: historical.url, label: historical.label }]
   );
-  assert.throws(() => attributionLinksBySource(
-    [{ ...record, links: [{ ...historical, url: 'javascript:alert(1)' }] }], sources,
-    () => '本文\n[AUTHORS](javascript:alert(1))\n'
-  ));
+  assert.throws(() =>
+    attributionLinksBySource(
+      [{ ...record, links: [{ ...historical, url: 'javascript:alert(1)' }] }],
+      sources,
+      () => '本文\n[AUTHORS](javascript:alert(1))\n'
+    )
+  );
   assert.throws(() =>
     attributionLinksBySource([{ ...record, commitSha: 'changed' }], sources, () => raw)
   );
@@ -84,7 +88,10 @@ test('参照形式の帰属リンクを定義へ解決し、URLだけの定義�
   const url = 'https://example.com/maintainer';
   const source = { commitSha: 'fixed', documentPath: 'README.md', documentSha256: 'sha' };
   const record = {
-    sourceId: 'list', ...source, rawHash: 'sha', reason: 'メンテナー帰属を出典へ移す',
+    sourceId: 'list',
+    ...source,
+    rawHash: 'sha',
+    reason: 'メンテナー帰属を出典へ移す',
     links: [{ url, label: { en: 'Maintainer', ja: 'メンテナー' }, evidenceLines: [3, 3] }],
   };
   const sources = new Map([['list', source]]);
@@ -97,10 +104,15 @@ test('参照形式の帰属リンクを定義へ解決し、URLだけの定義�
     `[author]: https://example.com/other\n\n[@author][author]\n`,
     `Title\n\n\`[author](${url})\`\n`,
     `Title\n\n~~~md\n[author](${url})\n~~~\n`,
-  ]) assert.throws(() => attributionLinksBySource([record], sources, () => text));
-  assert.throws(() => attributionLinksBySource([
-    { ...record, links: [{ ...record.links[0], evidenceLines: [1, 1] }] },
-  ], sources, () => raw));
+  ])
+    assert.throws(() => attributionLinksBySource([record], sources, () => text));
+  assert.throws(() =>
+    attributionLinksBySource(
+      [{ ...record, links: [{ ...record.links[0], evidenceLines: [1, 1] }] }],
+      sources,
+      () => raw
+    )
+  );
 });
 
 test('著者一覧へのリンクは出典欄に必要で、本文の同じURLでは代用できない', () => {
@@ -121,8 +133,10 @@ test('著者一覧へのリンクは出典欄に必要で、本文の同じURL�
 
 test('相対ライセンス参照は元表記・該当行・固定コミット内の解決先を照合する', () => {
   const source = {
-    repository: 'owner/list', commitSha: 'fixed',
-    documentPath: 'docs/README.md', documentSha256: 'sha',
+    repository: 'owner/list',
+    commitSha: 'fixed',
+    documentPath: 'docs/README.md',
+    documentSha256: 'sha',
   };
   const link = {
     originalUrl: '../LICENSE',
@@ -131,7 +145,10 @@ test('相対ライセンス参照は元表記・該当行・固定コミット�
     evidenceLines: [3, 3],
   };
   const record = {
-    sourceId: 'list', ...source, rawHash: 'sha', reason: '固定LICENSEへ移設',
+    sourceId: 'list',
+    ...source,
+    rawHash: 'sha',
+    reason: '固定LICENSEへ移設',
     links: [link],
   };
   const sources = new Map([['list', source]]);
@@ -144,10 +161,19 @@ test('相対ライセンス参照は元表記・該当行・固定コミット�
     { url: link.url, label: link.label },
   ]);
   const rootSource = { ...source, documentPath: 'README.md' };
-  const rootRecord = { ...record, documentPath: 'README.md', links: [{ ...link, originalUrl: './LICENSE' }] };
-  assert.deepEqual(attributionLinksBySource(
-    [rootRecord], new Map([['list', rootSource]]), () => 'Title\n\n[CC0](./LICENSE)\n'
-  ).get('list'), [{ url: link.url, label: link.label }]);
+  const rootRecord = {
+    ...record,
+    documentPath: 'README.md',
+    links: [{ ...link, originalUrl: './LICENSE' }],
+  };
+  assert.deepEqual(
+    attributionLinksBySource(
+      [rootRecord],
+      new Map([['list', rootSource]]),
+      () => 'Title\n\n[CC0](./LICENSE)\n'
+    ).get('list'),
+    [{ url: link.url, label: link.label }]
+  );
   for (const invalid of [
     { ...link, originalUrl: './LICENSE' },
     { ...link, url: 'https://github.com/owner/list/blob/main/LICENSE' },
@@ -155,14 +181,25 @@ test('相対ライセンス参照は元表記・該当行・固定コミット�
     { ...link, evidenceLines: [1, 1] },
     { ...link, originalUrl: '../../../LICENSE', url: 'https://github.com/owner/list/LICENSE' },
     { ...link, originalUrl: 'https://example.com/LICENSE', url: 'https://example.com/LICENSE' },
-  ]) assert.throws(() => attributionLinksBySource(
-    [{ ...record, links: [invalid] }], sources, () => raw
-  ));
-  assert.throws(() => attributionLinksBySource(
-    [{ ...record, links: [{ ...link, originalUrl: '../../../LICENSE', url: 'https://github.com/owner/LICENSE' }] }],
-    sources, () => 'Title\n\n[CC0](../../../LICENSE)\n'
-  ));
-  assert.throws(() => attributionLinksBySource([record], sources, () =>
-    'Title\n\n`[CC0](../LICENSE)`\n'
-  ));
+  ])
+    assert.throws(() =>
+      attributionLinksBySource([{ ...record, links: [invalid] }], sources, () => raw)
+    );
+  assert.throws(() =>
+    attributionLinksBySource(
+      [
+        {
+          ...record,
+          links: [
+            { ...link, originalUrl: '../../../LICENSE', url: 'https://github.com/owner/LICENSE' },
+          ],
+        },
+      ],
+      sources,
+      () => 'Title\n\n[CC0](../../../LICENSE)\n'
+    )
+  );
+  assert.throws(() =>
+    attributionLinksBySource([record], sources, () => 'Title\n\n`[CC0](../LICENSE)`\n')
+  );
 });

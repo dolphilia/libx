@@ -26,10 +26,7 @@
             "minLength": 1
           },
           "repository": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "version": {
             "type": "string",
@@ -47,10 +44,7 @@
                 "pattern": "^[a-f0-9]{64}$"
               }
             },
-            "required": [
-              "path",
-              "sha256"
-            ],
+            "required": ["path", "sha256"],
             "additionalProperties": false
           },
           "contentMap": {
@@ -65,10 +59,7 @@
                 "pattern": "^[a-f0-9]{64}$"
               }
             },
-            "required": [
-              "path",
-              "sha256"
-            ],
+            "required": ["path", "sha256"],
             "additionalProperties": false
           },
           "canonicalFiles": {
@@ -85,10 +76,7 @@
                   "pattern": "^[a-f0-9]{64}$"
                 }
               },
-              "required": [
-                "path",
-                "sha256"
-              ],
+              "required": ["path", "sha256"],
               "additionalProperties": false
             }
           },
@@ -106,10 +94,7 @@
                   "pattern": "^[a-f0-9]{64}$"
                 }
               },
-              "required": [
-                "path",
-                "sha256"
-              ],
+              "required": ["path", "sha256"],
               "additionalProperties": false
             }
           },
@@ -121,19 +106,10 @@
             }
           },
           "lastCheckedAt": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "monitorState": {
-            "enum": [
-              "pending",
-              "partial",
-              "no-change",
-              "changed",
-              "blocked"
-            ]
+            "enum": ["pending", "partial", "no-change", "changed", "blocked"]
           },
           "baselineContentReview": {
             "const": "not-imported"
@@ -179,12 +155,7 @@
             "minLength": 1
           },
           "kind": {
-            "enum": [
-              "new",
-              "update",
-              "correction",
-              "review"
-            ]
+            "enum": ["new", "update", "correction", "review"]
           },
           "version": {
             "type": "string",
@@ -205,10 +176,7 @@
                 }
               }
             },
-            "required": [
-              "description",
-              "pages"
-            ],
+            "required": ["description", "pages"],
             "additionalProperties": false
           },
           "state": {
@@ -230,18 +198,10 @@
             "minLength": 1
           },
           "publication": {
-            "enum": [
-              "not-requested",
-              "awaiting-release",
-              "preview-verified",
-              "published"
-            ]
+            "enum": ["not-requested", "awaiting-release", "preview-verified", "published"]
           },
           "owner": {
-            "type": [
-              "string",
-              "null"
-            ]
+            "type": ["string", "null"]
           },
           "workspace": {
             "type": "string",
@@ -275,10 +235,7 @@
                   "pattern": "^[a-f0-9]{64}$"
                 }
               },
-              "required": [
-                "path",
-                "sha256"
-              ],
+              "required": ["path", "sha256"],
               "additionalProperties": false
             }
           },
@@ -296,10 +253,7 @@
                     "pattern": "^[a-f0-9]{64}$"
                   }
                 },
-                "required": [
-                  "path",
-                  "sha256"
-                ],
+                "required": ["path", "sha256"],
                 "additionalProperties": false
               },
               {
@@ -314,11 +268,7 @@
                 "type": "object",
                 "properties": {
                   "status": {
-                    "enum": [
-                      "passed",
-                      "failed",
-                      "pending"
-                    ]
+                    "enum": ["passed", "failed", "pending"]
                   },
                   "evidence": {
                     "type": "array",
@@ -334,29 +284,19 @@
                           "pattern": "^[a-f0-9]{64}$"
                         }
                       },
-                      "required": [
-                        "path",
-                        "sha256"
-                      ],
+                      "required": ["path", "sha256"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "status",
-                  "evidence"
-                ],
+                "required": ["status", "evidence"],
                 "additionalProperties": false
               },
               "structure": {
                 "type": "object",
                 "properties": {
                   "status": {
-                    "enum": [
-                      "passed",
-                      "failed",
-                      "pending"
-                    ]
+                    "enum": ["passed", "failed", "pending"]
                   },
                   "evidence": {
                     "type": "array",
@@ -372,29 +312,19 @@
                           "pattern": "^[a-f0-9]{64}$"
                         }
                       },
-                      "required": [
-                        "path",
-                        "sha256"
-                      ],
+                      "required": ["path", "sha256"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "status",
-                  "evidence"
-                ],
+                "required": ["status", "evidence"],
                 "additionalProperties": false
               },
               "links": {
                 "type": "object",
                 "properties": {
                   "status": {
-                    "enum": [
-                      "passed",
-                      "failed",
-                      "pending"
-                    ]
+                    "enum": ["passed", "failed", "pending"]
                   },
                   "evidence": {
                     "type": "array",
@@ -410,29 +340,19 @@
                           "pattern": "^[a-f0-9]{64}$"
                         }
                       },
-                      "required": [
-                        "path",
-                        "sha256"
-                      ],
+                      "required": ["path", "sha256"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "status",
-                  "evidence"
-                ],
+                "required": ["status", "evidence"],
                 "additionalProperties": false
               },
               "integrity": {
                 "type": "object",
                 "properties": {
                   "status": {
-                    "enum": [
-                      "passed",
-                      "failed",
-                      "pending"
-                    ]
+                    "enum": ["passed", "failed", "pending"]
                   },
                   "evidence": {
                     "type": "array",
@@ -448,29 +368,19 @@
                           "pattern": "^[a-f0-9]{64}$"
                         }
                       },
-                      "required": [
-                        "path",
-                        "sha256"
-                      ],
+                      "required": ["path", "sha256"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "status",
-                  "evidence"
-                ],
+                "required": ["status", "evidence"],
                 "additionalProperties": false
               },
               "build": {
                 "type": "object",
                 "properties": {
                   "status": {
-                    "enum": [
-                      "passed",
-                      "failed",
-                      "pending"
-                    ]
+                    "enum": ["passed", "failed", "pending"]
                   },
                   "evidence": {
                     "type": "array",
@@ -486,29 +396,19 @@
                           "pattern": "^[a-f0-9]{64}$"
                         }
                       },
-                      "required": [
-                        "path",
-                        "sha256"
-                      ],
+                      "required": ["path", "sha256"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "status",
-                  "evidence"
-                ],
+                "required": ["status", "evidence"],
                 "additionalProperties": false
               },
               "display": {
                 "type": "object",
                 "properties": {
                   "status": {
-                    "enum": [
-                      "passed",
-                      "failed",
-                      "pending"
-                    ]
+                    "enum": ["passed", "failed", "pending"]
                   },
                   "evidence": {
                     "type": "array",
@@ -524,29 +424,16 @@
                           "pattern": "^[a-f0-9]{64}$"
                         }
                       },
-                      "required": [
-                        "path",
-                        "sha256"
-                      ],
+                      "required": ["path", "sha256"],
                       "additionalProperties": false
                     }
                   }
                 },
-                "required": [
-                  "status",
-                  "evidence"
-                ],
+                "required": ["status", "evidence"],
                 "additionalProperties": false
               }
             },
-            "required": [
-              "canonical",
-              "structure",
-              "links",
-              "integrity",
-              "build",
-              "display"
-            ],
+            "required": ["canonical", "structure", "links", "integrity", "build", "display"],
             "additionalProperties": false
           },
           "nextAction": {
@@ -600,19 +487,11 @@
             "pattern": "^[a-f0-9]{64}$"
           }
         },
-        "required": [
-          "path",
-          "sha256"
-        ],
+        "required": ["path", "sha256"],
         "additionalProperties": false
       }
     }
   },
-  "required": [
-    "schemaVersion",
-    "revision",
-    "projects",
-    "operations"
-  ],
+  "required": ["schemaVersion", "revision", "projects", "operations"],
   "additionalProperties": false
 }

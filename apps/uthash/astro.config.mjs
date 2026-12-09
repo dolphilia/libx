@@ -17,4 +17,11 @@ const docsConfig = defineDocsConfig({
   rootDir: __dirname,
 });
 
-export default { ...docsConfig, markdown: { ...docsConfig.markdown, smartypants: false, remarkPlugins: [...docsConfig.markdown.remarkPlugins, remarkSourceHeadingIds] } };
+export default {
+  ...docsConfig,
+  markdown: {
+    ...docsConfig.markdown,
+    smartypants: false,
+    remarkPlugins: [...docsConfig.markdown.remarkPlugins, remarkSourceHeadingIds],
+  },
+};

@@ -21,10 +21,18 @@ function markJapaneseTableProse(table) {
     else for (const child of node.children ?? []) collectRows(child);
   }
   collectRows(table);
-  const cells = (row) => (row.children ?? []).filter((cell) =>
-    cell.type === 'element' && ['td', 'th'].includes(cell.tagName));
-  if (!rows.some((row) => cells(row).reduce((n, cell) =>
-    n + Math.max(1, Number(cell.properties?.colSpan) || 1), 0) >= 4)) return;
+  const cells = (row) =>
+    (row.children ?? []).filter(
+      (cell) => cell.type === 'element' && ['td', 'th'].includes(cell.tagName)
+    );
+  if (
+    !rows.some(
+      (row) =>
+        cells(row).reduce((n, cell) => n + Math.max(1, Number(cell.properties?.colSpan) || 1), 0) >=
+        4
+    )
+  )
+    return;
   function prose(node) {
     if (node.tagName === 'code' || node.tagName === 'table') return '';
     if (node.type === 'text') return node.value ?? '';
@@ -32,11 +40,19 @@ function markJapaneseTableProse(table) {
   }
   for (const row of rows) {
     for (const cell of cells(row)) {
-      if (cell.tagName !== 'td' ||
-          (prose(cell).match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ?? 0) < 24) continue;
+      if (
+        cell.tagName !== 'td' ||
+        (prose(cell).match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ??
+          0) < 24
+      )
+        continue;
       cell.properties ??= {};
       const existing = cell.properties.className;
-      const classes = Array.isArray(existing) ? existing : String(existing ?? '').split(/\s+/).filter(Boolean);
+      const classes = Array.isArray(existing)
+        ? existing
+        : String(existing ?? '')
+            .split(/\s+/)
+            .filter(Boolean);
       cell.properties.className = [...new Set([...classes, 'docs-table-prose'])];
     }
   }

@@ -39,7 +39,8 @@ export function provenanceNotesBySource(records, sources, readInput) {
         !note.text.ja.trim()
       )
         throw new Error(`原文通知の入力・訳語が不正: ${record.sourceId}`);
-      const raw = readInput(expectedHash), lines = raw.split(/\r?\n/);
+      const raw = readInput(expectedHash),
+        lines = raw.split(/\r?\n/);
       const excerpt = lines.slice(evidence.lines[0] - 1, evidence.lines[1]).join('\n');
       if (
         hash(raw) !== expectedHash ||

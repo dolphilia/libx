@@ -10,7 +10,8 @@ function matchesRecordedLink(originalUrl, link, source) {
     !/^\.{1,2}\//.test(link.originalUrl) ||
     originalUrl !== link.originalUrl ||
     !/^[\w.-]+\/[\w.-]+$/.test(source.repository ?? '')
-  ) return false;
+  )
+    return false;
 
   // 相対参照の元表記と、同じ固定コミット内の解決先を両方検証する。
   const prefix = `https://github.com/${source.repository}/blob/${source.commitSha}/`;
@@ -55,15 +56,16 @@ export function attributionLinksBySource(records, sources, readInput) {
         !Number.isSafeInteger(link.evidenceLines[1]) ||
         link.evidenceLines[0] < 1 ||
         link.evidenceLines[1] < link.evidenceLines[0] ||
-        !nodes.some((node) =>
-          ['link', 'linkReference'].includes(node.type) &&
-          matchesRecordedLink(
-            node.type === 'link' ? node.url : definitions.get(node.identifier),
-            link,
-            source
-          ) &&
-          node.position.start.line >= link.evidenceLines[0] &&
-          node.position.end.line <= link.evidenceLines[1]
+        !nodes.some(
+          (node) =>
+            ['link', 'linkReference'].includes(node.type) &&
+            matchesRecordedLink(
+              node.type === 'link' ? node.url : definitions.get(node.identifier),
+              link,
+              source
+            ) &&
+            node.position.start.line >= link.evidenceLines[0] &&
+            node.position.end.line <= link.evidenceLines[1]
         )
       )
         throw new Error(`原文に帰属リンクの証拠がありません: ${record.sourceId}`);
