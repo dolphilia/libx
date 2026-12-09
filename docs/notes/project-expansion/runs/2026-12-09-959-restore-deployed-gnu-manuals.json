@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-959-restore-deployed-gnu-manuals",
+  "cycle": 959,
+  "startedAt": "2026-12-09T08:54:00Z",
+  "endedAt": "2026-12-09T09:14:29.660Z",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "phase": "本番公開済みGNU文書209件の復元と既存配信範囲の確認",
+  "tools": ["Git index / archive", "Astro・parse5", "Node.js 24.23.0 / pnpm 10.10.0", "unzip"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_BASELINE_AUDIT.json",
+      "sha256": "c9cd291e11ab2c67715a5fbc91e02d5705c8a88c207ce52c40e0ebd444ec145d"
+    },
+    {
+      "path": "docs/notes/project-expansion/OPERATIONS.json",
+      "sha256": "e3ebe27eeae7d282563ba856820579a01eb0a7e8a311a4fa09ad4dcd40aef8d0"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_CONTENT_RECONCILIATION.json",
+      "sha256": "bc3db8c1beafd8bb1294a43261f2ccc97a1215df6146976cc1f8c3503dbdc449"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_RESTORATION_VALIDATION.json",
+      "sha256": "7a4c9566c40e055490357d75969f84d2901c552fac3dff82eddff8f4c6b01ac5"
+    }
+  ],
+  "checks": [
+    {
+      "name": "本番コミットの209本文と配布ZIP4件を照合。全ルートの表示本文を再現",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_CONTENT_RECONCILIATION.json",
+          "sha256": "bc3db8c1beafd8bb1294a43261f2ccc97a1215df6146976cc1f8c3503dbdc449"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_RESTORATION_VALIDATION.json",
+          "sha256": "7a4c9566c40e055490357d75969f84d2901c552fac3dff82eddff8f4c6b01ac5"
+        }
+      ]
+    },
+    {
+      "name": "44プロジェクト統合ビルド、テンプレート、スモーク13項目、配信容量",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_RESTORATION_VALIDATION.json",
+          "sha256": "7a4c9566c40e055490357d75969f84d2901c552fac3dff82eddff8f4c6b01ac5"
+        }
+      ]
+    },
+    {
+      "name": "ルートMarkdownリンクと共通レイアウトの既存差分",
+      "status": "failed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_RESTORATION_VALIDATION.json",
+          "sha256": "7a4c9566c40e055490357d75969f84d2901c552fac3dff82eddff8f4c6b01ac5"
+        }
+      ]
+    },
+    {
+      "name": "GitHubの全体CI、外部PreviewおよびProduction",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "過去の作業ブランチ全体の履歴は保存済みタグに保持し、公開済み4案件の配信入力をmainへ戻す。同じ統合ビルドで、現在のmainの他案件と共存できることを確認した。"
+  ],
+  "unresolved": [
+    "全体CIの静的解析、Markdownリンク・既存レイアウトの不整合、初回C3の外部PreviewとProduction。"
+  ],
+  "nextAction": "初回7ページの候補を保ち、GitHubの全体CIの静的解析・既存リンクとレイアウトを確認する。並行してLanguage Fundamentalsの日本語草稿を保存する。",
+  "resumeCondition": "本番209文書を保持した44プロジェクトの統合ビルド・スモーク検査の結果はPRODUCTION_RESTORATION_VALIDATION.json。C3の累積レビューはOVERVIEW_PROGRESS.jsonを参照する。"
+}

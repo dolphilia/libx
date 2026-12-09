@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "reconciliation": {
+    "path": "docs/notes/document-import/c3-lang/v0-8-6/PRODUCTION_CONTENT_RECONCILIATION.json",
+    "sha256": "bc3db8c1beafd8bb1294a43261f2ccc97a1215df6146976cc1f8c3503dbdc449"
+  },
+  "frozenProduction": "d9339d5a67c732681efc007d50fa05847c448795",
+  "verificationEnvironment": {
+    "nodeVersion": "24.23.0",
+    "pnpmVersion": "10.10.0",
+    "isolated": true
+  },
+  "checks": {
+    "integratedBuild": {
+      "status": "passed",
+      "command": "pnpm build -- --confirm",
+      "builtProjects": 44,
+      "includesC3": false
+    },
+    "templateBuild": {
+      "status": "passed",
+      "command": "pnpm build:template",
+      "pages": 7
+    },
+    "smoke": {
+      "status": "passed",
+      "command": "pnpm test:smoke",
+      "tests": 13
+    },
+    "deploymentAssetBudget": {
+      "status": "passed",
+      "command": "pnpm check:deployment-assets",
+      "files": 6619,
+      "largestFileBytes": 18297157
+    },
+    "restoredRoutesAndVisibleBodies": {
+      "status": "passed",
+      "articles": 209,
+      "coverage": [
+        {
+          "project": "gnu-m4",
+          "articleCount": 37,
+          "articleRouteAndTextInventorySHA256": "f4331962ff6e19e16b9a9f51f32a1f6d96bce32cf577bc99d4b6a1ff6c7b40e2",
+          "sourcePackets": [
+            {
+              "path": "/docs/gnu-m4/source/v1-4-21/source.zip",
+              "sha256": "1d2bdbbd8bd950a4baafc3df001382a76da6d41c00aea49a86134a8b1ce8ce49"
+            }
+          ]
+        },
+        {
+          "project": "gnu-patch",
+          "articleCount": 18,
+          "articleRouteAndTextInventorySHA256": "fa887857ed0308b2d37ea984d9e81c2ef25a0d128642ab028ab6ed3be362a86e",
+          "sourcePackets": [
+            {
+              "path": "/docs/gnu-patch/source/v2-8/source.zip",
+              "sha256": "558e2845546a77b7abd11236b917a4bdd5a455ab131e62c20e2b7bfb8863aafc"
+            }
+          ]
+        },
+        {
+          "project": "gnu-sed",
+          "articleCount": 64,
+          "articleRouteAndTextInventorySHA256": "38bae87f6a29b353c4076ccc9d43b91aa0c057d24995a41e6ef88877f53219db",
+          "sourcePackets": [
+            {
+              "path": "/docs/gnu-sed/source/v4-10/source.zip",
+              "sha256": "56bd27a6f1e3b42e90fe5a24e66e3cc795df2adb41130151ae66c2c8097b102b"
+            }
+          ]
+        },
+        {
+          "project": "gnu-tar",
+          "articleCount": 90,
+          "articleRouteAndTextInventorySHA256": "cb5d3ab3691e73f1d149d0d67e09359c39a5cfca613cd5db7bf35493cbee7865",
+          "sourcePackets": [
+            {
+              "path": "/docs/gnu-tar/source/v1-35/source.zip",
+              "sha256": "1e05afa2b15191c618d61263531017b693734d580bdd664f570b9f013688bbcf"
+            }
+          ]
+        }
+      ]
+    },
+    "sourcePacketArchiveTests": {
+      "status": "passed",
+      "command": "unzip -tq",
+      "checkedArchives": 4
+    },
+    "remainingRootLinks": {
+      "status": "failed",
+      "issues": 1408,
+      "sameAsBefore": true,
+      "newFromRestoration": 0
+    },
+    "remainingRootLayoutChecks": {
+      "status": "failed",
+      "differences": 16,
+      "sameAsBefore": true,
+      "newFromRestoration": 0
+    }
+  },
+  "release": "復元を保存するためのローカル検証。全体CIと外部Preview・Productionは未確認。"
+}
