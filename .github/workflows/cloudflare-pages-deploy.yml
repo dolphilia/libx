@@ -113,8 +113,8 @@ jobs:
       - name: Unit and runtime tests
         run: pnpm test
 
-      - name: Repository and content checks
-        run: pnpm check:links && pnpm check:integrity && pnpm check:content
+      - name: Repository checks
+        run: pnpm check:links && pnpm check:integrity
 
       - name: Build template
         run: pnpm build:template
@@ -136,6 +136,9 @@ jobs:
 
       - name: Build integrated deployment
         run: pnpm build -- --confirm --reuse
+
+      - name: Check document content
+        run: pnpm check:content
 
       - name: Verify cJSON English and Japanese rendered content
         run: pnpm --filter=apps-cjson check:rendered
