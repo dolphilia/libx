@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "scope": "既存の出典配置変更の前後を照合し、変更前の定本を隔離環境で復元して専用コンテンツ検査を再実行。",
+  "verifiedPresentation": {
+    "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-964/LAYOUT_FORMAT_BINDINGS.json",
+    "sha256": "8c08d909d58c70821536b9ba7c35f4e0bc3b14946ef9917e5baec8d5e36a275d"
+  },
+  "tooling": {
+    "pandoc": "3.8.3",
+    "node": "24.23.0"
+  },
+  "restored": [
+    {
+      "path": "apps/gperf/src/content/docs/v3-3/en/01-guide/01-user-guide.md",
+      "canonicalSHA256": "2f4dfe30ffa47fe858a77045f63352675fb2f4b292b7a7083844595fd14dc6dd",
+      "presentationSHA256": "13470bd1bf990c893b4ce0d7ba936847a2c26850151c637ffea212196793e8af"
+    },
+    {
+      "path": "apps/gperf/src/content/docs/v3-3/ja/01-guide/01-user-guide.md",
+      "canonicalSHA256": "41d31440e4ccb320b5ebd9ed239a11bc5c4a035cbea107068822b732d736ff55",
+      "presentationSHA256": "3bdd49f8b08b0b2f8e6eb7964c3499b580cee619d8a3a2f3473977fb2d72c513"
+    },
+    {
+      "path": "apps/gperf/src/content/docs/v3-3/en/01-guide/02-cli.md",
+      "canonicalSHA256": "d91b1e82892efa31bcb26e383569421871208fd91208e9e6d1ab1ea2ab10b6b9",
+      "presentationSHA256": "1f27d69d7d321a935b70f38068a56e59069f6b371bb2e50fc6c686539716cb21"
+    },
+    {
+      "path": "apps/gperf/src/content/docs/v3-3/ja/01-guide/02-cli.md",
+      "canonicalSHA256": "a00c8de44774e30a0c0e288ea89a1cc0e5de0bd305ced22080807aa85c1fe42c",
+      "presentationSHA256": "4f5b682a972f06f0bf43a6d78c6f4b841ef197b0d081c1d0c710954c85ee0852"
+    },
+    {
+      "path": "apps/fmt/src/content/docs/v12-2-0/en/01-docs/03-api.md",
+      "canonicalSHA256": "af885832ee4d4f203a1869d1fb650103a372096b85fe104dadc9c60c2df4aa2f",
+      "presentationSHA256": "02d7a9ef1fb3b830cc190e84383cab70c39287d3d84b87edc161c7c782bbfbce"
+    },
+    {
+      "path": "apps/fmt/src/content/docs/v12-2-0/ja/01-docs/03-api.md",
+      "canonicalSHA256": "370afd129cba0342e262f7f5ae2ca7285ae4f95e9e823afc03af6ed6497f82d6",
+      "presentationSHA256": "d4e989ca7a0e24d3449e2c3b27fb75a3aef20eafeafff857ed0c8558579d4db9"
+    }
+  ],
+  "reconciliation": {
+    "integrity": {
+      "status": "passed",
+      "canonicalLayoutFiles": 144
+    },
+    "fmt": {
+      "status": "passed",
+      "scope": "All5 English/Japanese content files and review evidence; rendering checks only when requested",
+      "pages": [
+        "01-docs/01-home.md",
+        "01-docs/02-get-started.md",
+        "01-docs/03-api.md",
+        "01-docs/04-syntax.md",
+        "02-license/01-license.md"
+      ],
+      "regeneration": "English5pages/2assets and JapaneseAPI assembly",
+      "rendered": "not-requested",
+      "semanticReview": "Existing independent evidence audited; no new semantic review claimed",
+      "browserUI": "not-performed"
+    },
+    "gperf": {
+      "status": "passed-mechanical-not-new-content-review",
+      "documentFiles": 4,
+      "pairs": 29,
+      "regenerationOutputs": 9
+    }
+  },
+  "conclusion": "元の確定原資料・翻訳・レビュー証拠とも一致し、従来の専用コンテンツ検査が隔離環境で通る。現在の通常コマンドにも配置変更後の本文と確定定本の対応検査を適用する作業が残る。"
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-968-replay-dedicated-checks-with-reviewed-content",
+  "cycle": 968,
+  "startedAt": "2026-12-09T10:05:00Z",
+  "endedAt": "2026-12-09T10:07:42.351Z",
+  "result": "complete",
+  "phase": "fmt・gperfの専用検査失敗の原因切り分けと保守前定本の再現",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["Pandoc 3.8.3", "Node.js 24.23.0", "SHA-256", "文書出典配置の復元器"],
+  "inputs": [
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-964/LAYOUT_FORMAT_BINDINGS.json",
+      "sha256": "8c08d909d58c70821536b9ba7c35f4e0bc3b14946ef9917e5baec8d5e36a275d"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-968/DEDICATED_CONTENT_REPLAY.json",
+      "sha256": "1706299b756a1e636e9535659914c9e0366d4b1950819877a45d7ff86477d067"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "現在のmainの整合性検査、共通レイアウト同期144ファイル",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-968/DEDICATED_CONTENT_REPLAY.json",
+          "sha256": "1706299b756a1e636e9535659914c9e0366d4b1950819877a45d7ff86477d067"
+        }
+      ]
+    },
+    {
+      "name": "隔離環境のfmt英日5対、gperf英日2対の定本と再生成・専用検査",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-968/DEDICATED_CONTENT_REPLAY.json",
+          "sha256": "1706299b756a1e636e9535659914c9e0366d4b1950819877a45d7ff86477d067"
+        }
+      ]
+    },
+    {
+      "name": "リポジトリ通常経路の専用コンテンツ検査全体",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "現在の配信本文は保持し、出典配置変更前の6ファイルを隔離環境で復元して専用チェックを再現した。"
+  ],
+  "unresolved": [
+    "fmtとgperfの通常の専用検査で、配置変更前後の両方のハッシュを検証できるようにする。"
+  ],
+  "nextAction": "配置変更の既存のハッシュ照合をfmtとgperfの通常の検査に組み込む。C3のジェネリックプログラミングを別工程で全文レビューする。",
+  "resumeCondition": "DEDICATED_CONTENT_REPLAY.jsonの6パスを使い、現在の配信本文を保持したまま元のレビューと再生成を確認する。"
+}
