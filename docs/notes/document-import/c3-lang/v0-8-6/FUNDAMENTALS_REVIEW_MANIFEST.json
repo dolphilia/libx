@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "scope": [
+    "05-language-fundamentals/basic-types-and-values.md",
+    "05-language-fundamentals/variables.md",
+    "05-language-fundamentals/functions.md",
+    "05-language-fundamentals/statements.md",
+    "05-language-fundamentals/expressions.md",
+    "05-language-fundamentals/modules.md",
+    "05-language-fundamentals/naming.md",
+    "05-language-fundamentals/comments.md"
+  ],
+  "completedPages": 8,
+  "unreviewedPages": 0,
+  "previouslyReviewedPages": 10,
+  "reviewPass": "原文・英語定本・日本語草稿の全文を照合し、構文・変換と固定コンパイラーの代表例を別に確認。",
+  "pages": [
+    {
+      "id": "05-language-fundamentals/basic-types-and-values.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/basic-types-and-values.md.txt",
+        "sha256": "fe081140e5a34b50edfb8aa3328249d163f7a04de54ec6a12fa5ff0588721408",
+        "coverage": [[1, 369]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/basic-types-and-values.md",
+        "sha256": "70544bf4b302a78f04474bcea08ae5179eb0735f59656de995ec70cc44da51f4",
+        "coverage": [[1, 405]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/basic-types-and-values.md",
+        "sha256": "0de5108f007f91e102544704f2a6bdf09984462e560bf6d047d949a770fcafb4",
+        "coverage": [[1, 346]]
+      },
+      "findings": [
+        "整数のビット幅・符号と基数・接尾辞、文字列終端と初期化、スライスとベクトルの型、ポインター・出力書式の説明を照合。szの説明でビット数が何を表すかを明確にした。固定版で数値型・配列・スライス・ベクトル・文字列の代表例を確認。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/variables.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/variables.md.txt",
+        "sha256": "4845e5c8d251aff9c3444852f0cbdc9d2176d7a8ad02ad5e1ad4c0a99bd7f9b3",
+        "coverage": [[1, 21]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/variables.md",
+        "sha256": "5f5adf090dca38c834019e92b2ea4403c43b8de0ad6206ac5c5a95b042f41f38",
+        "coverage": [[1, 27]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/variables.md",
+        "sha256": "e22ed262efd1962ef8da2a1f4197bbb0f22d87a4b65b904ded9ac6adfe38e438",
+        "coverage": [[1, 25]]
+      },
+      "findings": [
+        "既定のゼロ初期化、明示的に未初期化の変数を代入前に使った場合のsafe・fastの違い、コード例を照合。既定のゼロ初期化を固定版で確認。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/functions.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/functions.md.txt",
+        "sha256": "ce23ce73550bd222f27bc8164fc2768746b6c124b405206db2ebbbfe937a2d3f",
+        "coverage": [[1, 583]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/functions.md",
+        "sha256": "7e8d1adabd38047c604e338e6d14a3be2bca94e83528e3bfb69a3163d8d5764b",
+        "coverage": [[1, 619]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/functions.md",
+        "sha256": "fcdef92c30c97464d682fd659e0208d10fcfa7f1f38941f0c37daacf7dbbf139",
+        "coverage": [[1, 593]]
+      },
+      "findings": [
+        "名前付き引数、可変長引数と展開、Optionalの伝播、メソッドと仮引数、契約、短縮宣言・ラムダ・初期化／終了処理の説明を照合。契約の説明中のresultとコードのreturnの対応を出典付きで補足。呼び出し・Optional・契約を固定版で確認。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/statements.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/statements.md.txt",
+        "sha256": "88ef22c6024936a44d03f17b3f212b9fd57f10ca43fc6718fbc41be084874d00",
+        "coverage": [[1, 184]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/statements.md",
+        "sha256": "f68e507b872927f094eabb1e8e810dcd3b53bcba91b6fb6421af40ff54ab03c1",
+        "coverage": [[1, 200]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/statements.md",
+        "sha256": "e7cf44d23e51016b8c869e299afaa7f9439bb32b3d19cf41a3e717526b082aaa",
+        "coverage": [[1, 188]]
+      },
+      "findings": [
+        "ラベル付き制御文、doの末尾条件省略、nextcase、実行時の分岐順序、@jumpの条件を照合。入れ子ループからの脱出、条件省略、nextcaseの代表例を固定版で確認。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/expressions.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/expressions.md.txt",
+        "sha256": "7ed6c3ce8b4e5887b1af00a3e54881d176e3cb0c1f621aba155c5e03ec9360bc",
+        "coverage": [[1, 150]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/expressions.md",
+        "sha256": "2a054acb8fd40560bf883055ceec1610dfa70f6516940710333071c58e3e349a",
+        "coverage": [[1, 168]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/expressions.md",
+        "sha256": "33f321d91d9925ca0e5db95a4b78d715b568f71f12013fec949b359861cf6046",
+        "coverage": [[1, 167]]
+      },
+      "findings": [
+        "一時オブジェクトの寿命、評価順、複合リテラル、定数式と例外、バイナリ取り込みの長さと失敗時の動作を照合。一時オブジェクトのポインターとスライス、評価順、複合リテラルの代表例を固定版で確認。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/modules.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/modules.md.txt",
+        "sha256": "477ad9f3bba673051867c7a1103ef84c10ddb6204f8253df4982ff569279be99",
+        "coverage": [[1, 581]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/modules.md",
+        "sha256": "fc683327d1a60f7768b8207124cea61c6634c78874fbf56b4fa8b92c3c41c26f",
+        "coverage": [[1, 619]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/modules.md",
+        "sha256": "ddab3f0f98c5cee78455e1fa30d58ebeb8a3becc0a92a878e41cf871a8704e31",
+        "coverage": [[1, 588]]
+      },
+      "findings": [
+        "親子・兄弟モジュール、シンボルの可視性、リンク、モジュールセクション、動的ライブラリ、取り込み時の信頼レベル、非再帰インポートと別名を照合。固定版で再帰インポート、モジュール別名、@public経由の参照を確認し、@privateの親のシンボルに届く範囲を出典とともに補った。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/naming.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/naming.md.txt",
+        "sha256": "5161506d77efd326e2fdd033838dc01f0bc265a2436ed902d963d8317d594a99",
+        "coverage": [[1, 163]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/naming.md",
+        "sha256": "8ad2ec5b899a7b6e11147c46b85b7d421eb7ef6b67d46230db238a099abbb8f6",
+        "coverage": [[1, 183]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/naming.md",
+        "sha256": "e8e39ca910726f7b3dfd83504f02d7fb6c012bc45482645f246d497ec4496f1c",
+        "coverage": [[1, 185]]
+      },
+      "findings": [
+        "識別子の使用文字と長さ、型・変数・定数・列挙型・モジュール・関数／マクロの命名、標準ライブラリの推奨形式を照合。固定版で型・定数・変数の代表例を確認。"
+      ]
+    },
+    {
+      "id": "05-language-fundamentals/comments.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:22:28.365Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-fundamentals/comments.md.txt",
+        "sha256": "91b8aef175e8696928cbc1f774213d77d4b400548ce64729844ccefde3ab0295",
+        "coverage": [[1, 62]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/05-language-fundamentals/comments.md",
+        "sha256": "1b3bac03592d5ed0ae51c7ab633ed8932f0304a67170cdf2ce602b79c878ebe1",
+        "coverage": [[1, 72]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/05-language-fundamentals/comments.md",
+        "sha256": "52260e010028de052e0e7a9f52ad3e4ce75fa025ff670ef2d600c6636fc9fe29",
+        "coverage": [[1, 71]]
+      },
+      "findings": [
+        "4種類のコメントと文書契約の表、注釈の関連付け・脚注を照合。コメントの入れ子と@param・@require・@ensureの代表例を固定版で確認。"
+      ]
+    }
+  ],
+  "compiler": {
+    "version": "0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "checks": [
+      {
+        "files": ["fundamentals.c3"],
+        "coverage": "既定のゼロ初期化、コメントの入れ子、関数の契約、ラベルと条件省略、nextcase、評価順と複合リテラル",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/fundamentals.c3",
+            "sha256": "07ba6df4e1c58fcf8ce55d51062a6836d1268db05c78240f7735743e88f38ae8",
+            "coverage": [[1, 68]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "files": ["types-and-calls.c3"],
+        "coverage": "整数リテラルの型、boolの格納、スライスとベクトル、文字列での配列初期化、可変長・名前付き引数・Optional",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/types-and-calls.c3",
+            "sha256": "0f401359ed08bc599264312330d92086d17346995a3bbd02ced757d00a5bcd93",
+            "coverage": [[1, 57]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "files": ["reviewer-lib.c3", "reviewer-user.c3"],
+        "coverage": "モジュールセクション、再帰インポート、別名、@publicインポートによる@private関数の参照",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/reviewer-lib.c3",
+            "sha256": "70deeb0b79758e61cad740cf5e56b8293e6e22f76620c221dd6ada9f0e477dae",
+            "coverage": [[1, 6]]
+          },
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/reviewer-user.c3",
+            "sha256": "d8daab6e9a381699a52c383256f1af7ea086ac215233bf490785173fe2953ea7",
+            "coverage": [[1, 9]]
+          }
+        ],
+        "result": "exit 0"
+      }
+    ],
+    "negativeCheck": "子のモジュールセクションから親の@private関数を直接呼び出すと、可視性のエラーでコンパイルが終了した。"
+  }
+}

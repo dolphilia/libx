@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-961-c3-lang-fundamentals-full-review",
+  "cycle": 961,
+  "startedAt": "2026-12-09T09:18:00Z",
+  "endedAt": "2026-12-09T09:24:04.780Z",
+  "result": "complete",
+  "phase": "C3 Language Fundamentals全8ページの別工程レビューと英日表示",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 Compiler 0.8.6 (macOS Arm64)", "Astro / parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_DRAFTS.json",
+      "sha256": "1d4b20041c6f6df9d9a935bad09addfe0247043357b2605701fbb84fd3f268d5"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/OVERVIEW_PROGRESS.json",
+      "sha256": "b81e6a7aaca2326fdc4940834758b0b322da718101cca803380a289b70c68764"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "5fc6f54ddb72a9f367f23930bfd06a855ba0b7bcef56e76a43cb65dc55d9f8d6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_REVIEW_MANIFEST.json",
+      "sha256": "a5bee330464a2f0b8a0897493657236bcdd678f45df27627b1cde1ec356d5066"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_PROGRESS.json",
+      "sha256": "4f643528a39dfa2d1be517977b9204296653ba007a24cac8ae5be6cd2d3a3726"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/fundamentals.c3",
+      "sha256": "07ba6df4e1c58fcf8ce55d51062a6836d1268db05c78240f7735743e88f38ae8"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/types-and-calls.c3",
+      "sha256": "0f401359ed08bc599264312330d92086d17346995a3bbd02ced757d00a5bcd93"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/reviewer-lib.c3",
+      "sha256": "70deeb0b79758e61cad740cf5e56b8293e6e22f76620c221dd6ada9f0e477dae"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/review/fundamentals/reviewer-user.c3",
+      "sha256": "d8daab6e9a381699a52c383256f1af7ea086ac215233bf490785173fe2953ea7"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "8ページの固定入力・英語定本・日本語訳の全文照合と固定コンパイラーでの代表例確認",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_REVIEW_MANIFEST.json",
+          "sha256": "a5bee330464a2f0b8a0897493657236bcdd678f45df27627b1cde1ec356d5066"
+        }
+      ]
+    },
+    {
+      "name": "英日36本文とリンク・アンカー、サイドバー順、検索、言語切替、通知・編集注記・404の対象ビルド",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/FUNDAMENTALS_PROGRESS.json",
+          "sha256": "4f643528a39dfa2d1be517977b9204296653ba007a24cac8ae5be6cd2d3a3726"
+        }
+      ]
+    },
+    {
+      "name": "リポジトリ全体の品質検査、外部Preview、本番公開と公開後照合",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "今回のレビュー済み8ページは配信対象外の定本保管場所に保存。初回7ページの候補は検証を行う場所に保存し、公開済み文書を含めたmainの品質検査と公開条件が揃ってから配信に含める。"
+  ],
+  "unresolved": [
+    "残り37ページの日本語訳・全文照合、全体の品質検査、外部プレビュー、公開、公開後の照合。"
+  ],
+  "nextAction": "初回7ページと後続レビュー済み11ページを保全済み。GitHub全体CIの既存の不整合に対応し、初回公開の条件を整える。並行してLanguage Commonの翻訳を進める。",
+  "resumeCondition": "FUNDAMENTALS_PROGRESS.jsonとFUNDAMENTALS_REVIEW_MANIFEST.jsonの原文・定本・訳のハッシュ、対象ビルド、固定コンパイラーの確認を再利用する。初回公開候補7ページの台帳段階はcontent-reviewed。"
+}
