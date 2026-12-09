@@ -182,7 +182,7 @@ jobs:
           key: app-builds-v1-${{ runner.os }}-${{ runner.arch }}-node20-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
 
   deploy-preview:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     needs: quality-check
     if: >-
@@ -232,7 +232,7 @@ jobs:
           --commit-hash="$BUILD_COMMIT" --commit-dirty=false
 
   deploy-production:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     needs: quality-check
     if: github.event_name == 'workflow_dispatch' && inputs.deploy_target == 'production'
