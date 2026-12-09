@@ -80,19 +80,26 @@ jobs:
           "$pandoc_binary" --version
           printf '%s\n' "$(dirname "$pandoc_binary")" >> "$GITHUB_PATH"
 
-      - name: Setup Python for cJSON content checks
+      - name: Setup Python for document content checks
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Setup pinned Markdown for cJSON content checks
+      - name: Setup pinned document check tools
         shell: bash
         run: |
           set -euo pipefail
-          cjson_environment="$RUNNER_TEMP/cjson-markdown-3.7"
-          python -m venv "$cjson_environment"
-          "$cjson_environment/bin/python" -m pip install -r scripts/importers/requirements-cjson.txt
-          printf 'LIBX_CJSON_PYTHON=%s\n' "$cjson_environment/bin/python" >> "$GITHUB_ENV"
+          document_check_environment="$RUNNER_TEMP/document-check-tools"
+          python -m venv "$document_check_environment"
+          "$document_check_environment/bin/python" -m pip install \
+            -r scripts/importers/requirements-cjson.txt 'asciidoc==10.2.1' 'beautifulsoup4==4.13.3'
+          "$document_check_environment/bin/asciidoc" --version
+          printf '%s\n' "$document_check_environment/bin" >> "$GITHUB_PATH"
+          {
+            printf 'LIBX_CJSON_PYTHON=%s\n' "$document_check_environment/bin/python"
+            printf 'UTHASH_ASCIIDOC=%s\n' "$document_check_environment/bin/asciidoc"
+            printf 'UTHASH_PANDOC=%s\n' "$(command -v pandoc)"
+          } >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
