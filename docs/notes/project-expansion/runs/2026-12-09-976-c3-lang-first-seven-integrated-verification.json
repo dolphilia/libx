@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-976-c3-lang-first-seven-integrated-verification",
+  "cycle": 976,
+  "startedAt": "2026-12-09T11:19:00Z",
+  "endedAt": "2026-12-09T11:30:51.173Z",
+  "phase": "C3初回7ページを検証済みのローカル統合候補へ反映",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["Astro", "Node.js 24.23.0", "pnpm 10.10.0", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SOURCE_MANIFEST.json",
+      "sha256": "f603a24296ad13510067010115ccc3fcc1b36e66bcc9d80ae7bfc833dc19c81b"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_MANIFEST.json",
+      "sha256": "7e17c0b9361e828bca8fdc13f8e0764913c8798c4e159e37e825e2d8dc29f99f"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_VALIDATION.json",
+      "sha256": "4d45654a092d8faadd3fb6647dfae5a27a9f4ec70d71568283abffada63e3884"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/POST_FORMAT_CONTENT_VALIDATION.json",
+      "sha256": "4a07521e24c5457702987b6b8706c14366399de24e80567c1aa369c2eb849008"
+    },
+    {
+      "path": "docs/notes/project-expansion/runs/evidence/2026-12-09-973/ROOT_FORMAT_VERIFICATION.json",
+      "sha256": "4622d0409f19bab0a302c70d99637aadf0447c5dfaa45be7ef30c6d93e871c8c"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DRAFT_PROGRESS.json",
+      "sha256": "3a51db8642c2cbddc577976e497733d3c531b08b64ac4b23bb47220497b4e68b"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "4f381ec2483b24cf53a8b563b2e8003d952684300874e4f8f8be2fcb54f8dde6"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "C3初回7ページのレビューSHAと英日14配信本文、検索・サイドバー・ライセンス",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+          "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/REVIEW_MANIFEST.json",
+          "sha256": "7e17c0b9361e828bca8fdc13f8e0764913c8798c4e159e37e825e2d8dc29f99f"
+        }
+      ]
+    },
+    {
+      "name": "全45プロジェクト統合ビルド、既存の本文3,904件、13スモーク検査と配信容量",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+          "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+        }
+      ]
+    },
+    {
+      "name": "GitHub Actions、Cloudflare Pages Preview・Production、公開後確認",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "decisions": [
+    "初回レビューの検証済み英日ファイルを正規テンプレートの現行レイアウトと合わせて配信候補に加えた。"
+  ],
+  "unresolved": ["初回7ページの外部Preview・本番と公開後確認、残り48ページの段階配信。"],
+  "nextAction": "mainの検証済み候補をGitHubへ保存し、Cloudflare Pages Previewで英日7ページ、入口、出典、検索、404を確認する。同じmainコミットで本番を実行し、公開後照合を台帳に記録する。",
+  "resumeCondition": "INITIAL_RELEASE_VERIFICATION.jsonの本文・ルート・アプリのSHAと、GitHub Actionsの実行元mainと対象コミットを照合する。SpecificationはSPECIFICATION_DRAFT_PROGRESS.jsonのTypesから再開する。"
+}

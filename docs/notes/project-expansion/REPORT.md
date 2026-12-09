@@ -2,8 +2,8 @@
 
 POLICY・CANDIDATES・OPERATIONSと実ファイルから生成。既存公開済みサイト数と今回のverified件数は別集計。
 
-- 検証済み: 42件 / 今回の公開済み: 41件 / 公開待ち: 1件
-- 作業中: 2件（新規1件） / 長期保留作業: 0件 / 候補保留: 1件
+- 検証済み: 43件 / 今回の公開済み: 41件 / 公開待ち: 2件
+- 作業中: 1件（新規0件） / 長期保留作業: 0件 / 候補保留: 1件
 - eligible待機: 0件 / 新規着手: 停止
 - 作業方針: 保守優先
 - 表示保守の対応証拠: 2件。旧全文レビューを保持し、現行本文の復元・配置・表現を別に検査。
@@ -56,7 +56,7 @@ POLICY・CANDIDATES・OPERATIONSと実ファイルから生成。既存公開済
 | gnu-sed / v4-10 / update | verified | verified | 950:GNU sed第4章6英日/49単位・37定本・662原稿キットを統合Pagesで公開し、実artifact/HTTP/404/CAS/代表表示まで確認完了。第1〜4章18英日を提供。次は着手済み951 GNU sed第5章14英日/179単位のレビュー済み草稿を正式化する。重大不具合・着手済み・既存更新を優先し、MsgPack利用条件の保留は復帰条件まで維持する。 950:GNU sed第4章6英日/49単位・37定本・662原稿キットを統合Pagesで公開し、実artifact/HTTP/404/CAS/代表表示まで確認完了。第1〜4章18英日を提供。次は着手済み951 GNU sed第5章14英日/179単位のレビュー済み草稿を正式化する。重大不具合・着手済み・既存更新を優先し、MsgPack利用条件の保留は復帰条件まで維持する。 |
 | gnu-sed / v4-10 / update | verified | verified | 目標状態pausedを確認して作業・Production公開を停止。再開指示後、951 ci.mjs statusでPreview37559889476を確認し、実artifact/65原稿816kit/HTTP/404/native検査→record-preview→CASexpected a472de9bb4ab0de176439f4a4d96fcafc2542b0cでProduction→公開後確認と保存。第6章953は7英日56単位の草稿レビュー済み、隔離65定本workspaceと未実行生成器を準備。第5章公開後確認までは第6章生成器を実行しない。 目標状態pausedを確認して作業・Production公開を停止。再開指示後、951 ci.mjs statusでPreview37559889476を確認し、実artifact/65原稿816kit/HTTP/404/native検査→record-preview→CASexpected a472de9bb4ab0de176439f4a4d96fcafc2542b0cでProduction→公開後確認と保存。第6章953は7英日56単位の草稿レビュー済み、隔離65定本workspaceと未実行生成器を準備。第5章公開後確認までは第6章生成器を実行しない。 |
 | gnu-sed / v4-10 / update | source-locked | source-locked | 953:GNU sed4.10第6章全文7英日/1947語/56単位・11pre・脚注8を配信除外で保存し、別パス全文レビュー済み。原文TODO・静的例・原コメントを保持。箇条書き内preを完全literal tokenで保持し全11pre一致。950本番公開後確認と951第5章正式化を優先。第6章正式化は第5章公開後の65定本基準から、14追加原稿・注記・原稿キット・独立再生成・対象統合確認へ。 953:GNU sed4.10第6章全文7英日/1947語/56単位・11pre・脚注8を配信除外で保存し、別パス全文レビュー済み。原文TODO・静的例・原コメントを保持。箇条書き内preを完全literal tokenで保持し全11pre一致。950本番公開後確認と951第5章正式化を優先。第6章正式化は第5章公開後の65定本基準から、14追加原稿・注記・原稿キット・独立再生成・対象統合確認へ。 |
-| c3-lang / v0-8-6 / new | content-reviewed | content-reviewed | 初回C3 7ページの統合成果物を検査し、同じmainコミットを外部Previewから本番へ進める。SpecificationのTypes以降とFAQ、Get Involved、Thank Youの翻訳・レビューを続ける。 SPECIFICATION_DRAFT_PROGRESS.jsonの先頭629行に対応する保存済みの2部を再利用する。公開候補のレビュー範囲・配信本文と、POST_FORMAT_CONTENT_VALIDATION.jsonの31件の検査入力を確認する。 |
+| c3-lang / v0-8-6 / new | verified | verified | mainの検証済み候補をGitHubへ保存し、Cloudflare Pages Previewで英日7ページ、入口、出典、検索、404を確認する。同じmainコミットで本番を実行し、公開後照合を台帳に記録する。 INITIAL_RELEASE_VERIFICATION.jsonの本文・ルート・アプリのSHAと、GitHub Actionsの実行元mainと対象コミットを照合する。SpecificationはSPECIFICATION_DRAFT_PROGRESS.jsonのTypesから再開する。 |
 
 ## 登録済みの既存文書
 
