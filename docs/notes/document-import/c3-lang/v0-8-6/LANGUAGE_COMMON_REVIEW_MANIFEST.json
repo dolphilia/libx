@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "scope": [
+    "06-language-common/arrays.md",
+    "06-language-common/strings.md",
+    "06-language-common/enums.md",
+    "06-language-common/structs-and-unions.md",
+    "06-language-common/bitstructs.md",
+    "06-language-common/vectors.md",
+    "06-language-common/memory.md",
+    "06-language-common/optionals-essential.md",
+    "06-language-common/optionals-advanced.md",
+    "06-language-common/cinterop.md",
+    "06-language-common/contracts.md",
+    "06-language-common/defer.md",
+    "06-language-common/attributes.md",
+    "06-language-common/alias.md"
+  ],
+  "completedPages": 14,
+  "unreviewedPages": 0,
+  "previouslyReviewedPages": 18,
+  "reviewPass": "原文・英語定本・日本語草稿の全文を照合し、構文・変換と固定コンパイラーの代表例を別に確認。",
+  "pages": [
+    {
+      "id": "06-language-common/arrays.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/arrays.md.txt",
+        "sha256": "2a85aefd5cc6d1cc71a0f68b25e290774aff9edb8d37bc1f949e68c79e2dfae2",
+        "coverage": [[1, 433]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/arrays.md",
+        "sha256": "465cc706c36dd88867471c5b8baca29fcaac4ef74042251ac0c6a6f504eb37ae",
+        "coverage": [[1, 466]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/arrays.md",
+        "sha256": "8576493e515c6f0db816527986ed79089dce571ba07673c7158d8caabeaf4d5e",
+        "coverage": [[1, 462]]
+      },
+      "findings": [
+        "固定長配列の値渡し、ポインターの暗黙変換と添字の間接参照、範囲の両端、変換表、内部表現、反復と動的割り当てを照合。固定版で間接参照、配列へのポインターの変換、末尾からのスライス、参照での反復を確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/strings.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/strings.md.txt",
+        "sha256": "e2a7b046913e59fedbe7f7c4a895cfd59d433825ac3abf7650f2e4cf9e72df4f",
+        "coverage": [[1, 49]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/strings.md",
+        "sha256": "c6ff15e224927c35c82f943160597e02c56ce500c67848bb1e7875a77b87c30d",
+        "coverage": [[1, 62]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/strings.md",
+        "sha256": "69359fe278b3081be8ea4ef6bcb0bcb7c9951947175b68283d20940f22cea89c",
+        "coverage": [[1, 58]]
+      },
+      "findings": [
+        "String、ZString、WString、DStringの用途と型、定数データへの書き込み、ヌル終端の条件を照合。固定版で長さ、スライス、リテラルの終端、配列へ複製して変更できることを確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/enums.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/enums.md.txt",
+        "sha256": "3daaae7be1406f594c75ccdd2b2b8b29161bf3b5d24a87ddb2fbf03c6eaf0ea3",
+        "coverage": [[1, 208]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/enums.md",
+        "sha256": "51bb177d7c537348ebc9ab8b46cec04a2196dd0fd99d45d89a66441bb768212f",
+        "coverage": [[1, 224]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/enums.md",
+        "sha256": "25b2192d2e149bc92346694af7875c3a32c5c232baf67b06b0495edb161e9b7f",
+        "coverage": [[1, 223]]
+      },
+      "findings": [
+        "連続した序数、関連値、名前解決、プロパティ7個、constsetと変換を照合。固定版で序数の相互変換と@constinitを確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/structs-and-unions.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/structs-and-unions.md.txt",
+        "sha256": "ab1ba6ba05874e23f6d530dfb113478459c0250dfae123da4cd84ee135927458",
+        "coverage": [[1, 168]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/structs-and-unions.md",
+        "sha256": "22a76ecf8408ab5c30272c3afae7e0f76a9fe912c4bfd005785be89f557cf3ec",
+        "coverage": [[1, 186]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/structs-and-unions.md",
+        "sha256": "adda0c397ec8b4a63884b03d6db36719638d02a386e5188f6f8914681d5ca8a4",
+        "coverage": [[1, 183]]
+      },
+      "findings": [
+        "メンバー参照、指示付き初期化と残りのフィールドのゼロ初期化、展開、サブタイプ、共用体、入れ子と型プロパティを照合。固定版でポインター経由のメンバー参照、ゼロ初期化と共用体サイズを確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/bitstructs.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/bitstructs.md.txt",
+        "sha256": "d7a16aed1feee53d7300f278955a79cc77bbdc686dca4a8e44f1a7c9501c2a00",
+        "coverage": [[1, 203]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/bitstructs.md",
+        "sha256": "7b281e972adf1f70489c9b3f4e035d492db4edc1fada9333cf7856eb3f33e802",
+        "coverage": [[1, 221]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/bitstructs.md",
+        "sha256": "bb63905f3b1731496d0f80c0a24091e6d417ee6f75e61d831faeccf885ede0f0",
+        "coverage": [[1, 217]]
+      },
+      "findings": [
+        "格納型、フィールドのアドレス制約、配置とエンディアン、範囲の重複、真偽値とマスク、型プロパティを照合。固定版で位置指定の省略、ビッグエンディアンの格納順を確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/vectors.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/vectors.md.txt",
+        "sha256": "17e7c65323ca114e0aa23838c8abdafbd2b11c4068e7ee052e67d3577e174a58",
+        "coverage": [[1, 80]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/vectors.md",
+        "sha256": "d061ea7249092cdb69ecd69edf8e47d6042d09e53f1c67bb5a4efc98842d69d0",
+        "coverage": [[1, 95]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/vectors.md",
+        "sha256": "35a7c369a6c95a37d6192afd90e3ad0b9dbc60dd49a88b6949eedf10aa116e5d",
+        "coverage": [[1, 91]]
+      },
+      "findings": [
+        "要素型、スカラー値の拡張、演算とstd::mathのメソッド、スウィズル、アラインメントを照合。固定版でポインターを要素にできることも確認し、概説との記述差を注記。"
+      ]
+    },
+    {
+      "id": "06-language-common/memory.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/memory.md.txt",
+        "sha256": "cfcf7aea7ec099f26973c7778f0d624b79f06a71984014a0efdfc2c41d59419a",
+        "coverage": [[1, 310]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/memory.md",
+        "sha256": "4bdf1c7d58eb983a0e49eac77b984d16545e824ed8f3eea8c861eb670b109db6",
+        "coverage": [[1, 332]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/memory.md",
+        "sha256": "e556f86bccbe2513ad84744e61f56c6e934c1612646c188693780968c1780df2",
+        "coverage": [[1, 327]]
+      },
+      "findings": [
+        "スタック上の寿命、ヒープの割り当てと解放、一時割り当ての範囲、アロケーターの選択と初期化を照合。固定版でヒープのゼロ初期化、@pool内の一時割り当てを確認。原文の各コード例を保持。"
+      ]
+    },
+    {
+      "id": "06-language-common/optionals-essential.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/optionals-essential.md.txt",
+        "sha256": "936575aef3c44ec540c3f07ee57ae342aecf3903ea3daae80610513db07de664",
+        "coverage": [[1, 201]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/optionals-essential.md",
+        "sha256": "d6fc88a1a2cc6e6a2431ed7e1be7bdde2504f9ecaf251a21bd97ab8fa0de1e0b",
+        "coverage": [[1, 226]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/optionals-essential.md",
+        "sha256": "f2c748a41b8dcdeb9d6cad34dbd93252fe53f905ab717697b58faf3c51442518",
+        "coverage": [[1, 211]]
+      },
+      "findings": [
+        "結果と失敗理由、空の場合の制御フロー、演算子、Optionalsを取る関数の呼び出し、Cとのインターフェースを照合。固定版で結果とfaultの分岐を確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/optionals-advanced.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/optionals-advanced.md.txt",
+        "sha256": "18e08c58d63e8b346cad0112c3de129fa1f0042fa8af3022160e34fce20b06e7",
+        "coverage": [[1, 310]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/optionals-advanced.md",
+        "sha256": "2736750f8b9842f052fe98e2b572257225c94eeeedf2b520f85fd2206dbd1f78",
+        "coverage": [[1, 339]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/optionals-advanced.md",
+        "sha256": "8224ff23efea0aab4f45563ba09950f6f98c8c3aefb1d95689c330983a675bad",
+        "coverage": [[1, 325]]
+      },
+      "findings": [
+        "既定値、結果と失敗理由の取り出し、!!の条件、&&、void?の制約を照合。固定版で??、@ok、@catch、if (try)とif (catch)を確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/cinterop.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/cinterop.md.txt",
+        "sha256": "8236e4463f1e445a2c263d95ffd9e94cdc607cd44b294d0f23cf2a23dd816193",
+        "coverage": [[1, 94]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/cinterop.md",
+        "sha256": "0e7253736cfb66fc1522d0d9ff9394a0fd5fdd9a2aee05cf62cbf9a9bb1035f5",
+        "coverage": [[1, 102]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/cinterop.md",
+        "sha256": "d41a8f57b4c8f311a5283cf19a2d4d3fa3d35fd094f92267a2a41e7e8695c48b",
+        "coverage": [[1, 92]]
+      },
+      "findings": [
+        "外部名と公開、検索パス・ライブラリ名、整数・ビットフィールド、配列・ポインターのABIを照合。固定版とclangで双方の呼び出しとCの配列仮引数を確認し、宣言の形による違いを注記。"
+      ]
+    },
+    {
+      "id": "06-language-common/contracts.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/contracts.md.txt",
+        "sha256": "3ec43fda121945f3ad090153e1cbb7de1165c813af5fa6ef562bd2f01014861f",
+        "coverage": [[1, 260]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/contracts.md",
+        "sha256": "99700cc6fab1ac00faf9ea80555783a2c9534cf13a275da8f0efd9a76c9f61aa",
+        "coverage": [[1, 284]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/contracts.md",
+        "sha256": "9479b7588a5cfc203751e42cb11e311ec559013a11f23125ff0feeaecc03a8f9",
+        "coverage": [[1, 254]]
+      },
+      "findings": [
+        "事前・事後条件、@paramの表、faultと純粋性、レベル表・注釈一覧・脚注を照合。事前条件に違反した定数呼び出しが拒否されることを確認し、表の注釈名を注記。"
+      ]
+    },
+    {
+      "id": "06-language-common/defer.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/defer.md.txt",
+        "sha256": "b24bed8c7f3c937e4ac404708de9f1597a762f419b0359360f6f5ac50fd2d230",
+        "coverage": [[1, 182]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/defer.md",
+        "sha256": "772beb239d094e81455252106393bcab958493e862cab16f063ff6cde20dd006",
+        "coverage": [[1, 204]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/defer.md",
+        "sha256": "5561410f96ec4ea6ef9a0e6aa3f6d01576dfe4ca0ef18c7aea19ac116419384b",
+        "coverage": [[1, 199]]
+      },
+      "findings": [
+        "実行時期と逆順、宣言前に抜ける場合、try/catchで条件付き実行される場合を照合。固定版で成功・失敗時の処理順を確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/attributes.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/attributes.md.txt",
+        "sha256": "16e13c37b5fa33d5e0df4ca695d3f8a6f04da6649627cb46e2f6b2f049d3808c",
+        "coverage": [[1, 514]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/attributes.md",
+        "sha256": "9596469d222560919099a02fcb71aa9782ad18e6189a30b41c62aa649d04a752",
+        "coverage": [[1, 646]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/attributes.md",
+        "sha256": "4d9c4986df7eb3bbfdbc888a2f80912d1988e25d37c7e509180d251020a1f52b",
+        "coverage": [[1, 597]]
+      },
+      "findings": [
+        "適用対象・構文・引数、機能フラグ、互換性、実行時とリンカーへの効果を全項目照合。ビット配置、@cname、@export、@constinitの代表例を固定版で確認。"
+      ]
+    },
+    {
+      "id": "06-language-common/alias.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T09:51:41.599Z",
+      "separateReviewPass": true,
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/language-common/alias.md.txt",
+        "sha256": "84ac337eff5174dc2f109824aac04d9ce185fa21d66bfe2cfae61c04f6c0416c",
+        "coverage": [[1, 189]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/06-language-common/alias.md",
+        "sha256": "5761f13071473ffe79637bbc5fba6e2f1a9b48d7bf0fb30b699b3b6a15078276",
+        "coverage": [[1, 212]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/06-language-common/alias.md",
+        "sha256": "088a02d9900fa95d48ee3c157226825e7a5f90d2ff3038828838d16d912b2d7f",
+        "coverage": [[1, 202]]
+      },
+      "findings": [
+        "関数ポインター、変数、モジュール、ジェネリック、条件付きの別名とtypedefの変換を照合。固定版で直接呼び出しと関数ポインター経由の既定値、名前付き引数、型変換を確認し、リテラルの例と@constinitの条件を注記。"
+      ]
+    }
+  ],
+  "compiler": {
+    "version": "0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "checks": [
+      {
+        "files": ["collections.c3"],
+        "coverage": "配列、スライス、列挙型、constset、共用体、bitstruct、ベクトルとポインター",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/collections.c3",
+            "sha256": "699ba158258639adeae9dfa6a76fd7622017fcc09a1a24cb6fc9d70d1273e14d",
+            "coverage": [[1, 82]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "files": ["optional-lifetimes.c3"],
+        "coverage": "契約、Optional、defer、文字列、一時領域とヒープ",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/optional-lifetimes.c3",
+            "sha256": "b4c30fc86bd6dc0ab4c282216d117d91a08f9a0ec62fd11043afbc413a13f97d",
+            "coverage": [[1, 51]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "files": ["abi.c", "abi-aliases.c3"],
+        "coverage": "Cとの相互呼び出し、外部名、配列型、関数ポインターの別名と既定値",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/abi.c",
+            "sha256": "cbfce62889e5cdc849500761ce34acc2df6e70d9db1ee1b7b275e9fdff93e070",
+            "coverage": [[1, 4]]
+          },
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/abi-aliases.c3",
+            "sha256": "beee4f5d1014c472fe78fd316912539771a483bd450771ad296c956c21a9103c",
+            "coverage": [[1, 28]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "files": ["typedef-literal.c3"],
+        "coverage": "注釈のないtypedefへの整数リテラルの代入を拒否",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/typedef-literal.c3",
+            "sha256": "463b679b53f8ca5ef27d65d02c5791fcd27b21fccfae1257be4bb0c7634d6402",
+            "coverage": [[1, 11]]
+          }
+        ],
+        "result": "exit 1"
+      },
+      {
+        "files": ["typedef-constinit.c3"],
+        "coverage": "@constinit付きのtypedefでは整数リテラルの代入が可能",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/typedef-constinit.c3",
+            "sha256": "f7dd7c59e10cd6925d834fbc5b877c6eb156ca2d8f25a8c55f460fb6932ac4a0",
+            "coverage": [[1, 12]]
+          }
+        ],
+        "result": "exit 0"
+      },
+      {
+        "files": ["contract-violation.c3"],
+        "coverage": "定数呼び出しでの@require違反をコンパイル時に拒否",
+        "sources": [
+          {
+            "path": "docs/notes/document-import/c3-lang/v0-8-6/review/language-common/contract-violation.c3",
+            "sha256": "5df8c9c3325054dc08c274d8600c0216f51c3642f9f3e614825b907866004a95",
+            "coverage": [[1, 8]]
+          }
+        ],
+        "result": "exit 1"
+      }
+    ]
+  }
+}
