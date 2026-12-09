@@ -69,6 +69,20 @@ function labelOf(node) {
   return node.value ?? (node.children ?? []).map(labelOf).join('');
 }
 
+function fenceSpecificationExamples(body) {
+  // The upstream bitstruct examples are bare text. Keep every code line verbatim.
+  let examples = 0;
+  const fenced = body.replace(
+    /^bitstruct [ACEG] : char\[\d+\] [^\n]*(?:\n(?!\s*$)[^\n]+)*/gm,
+    (code) => {
+      examples += 1;
+      return '\n~~~text\n' + code + '\n~~~';
+    }
+  );
+  assert.equal(examples, 4, 'Specification bitstruct examples');
+  return fenced;
+}
+
 function headingAnchors(body) {
   const used = new Set();
   const edits = [];
@@ -294,12 +308,19 @@ function generateDocuments(language, directory) {
       categoryOrder: page.categoryOrder,
       licenseSource: 'c3-web',
     };
-    const source = draft ? { ...page, body: draft.content } : page;
+    const source = { ...page, body: draft?.content ?? page.body };
+    if (page.sourcePath === 'docs/implementation-details/specification.md') {
+      source.body = fenceSpecificationExamples(source.body);
+    }
     const body = convertedLinks(source, pagesByURL, selected, pagesByRoute, language);
     const originalCode = [];
     const generatedCode = [];
-    visit(syntax.parse(source.body), 'code', (node) => originalCode.push(node.value));
-    visit(syntax.parse(body), 'code', (node) => generatedCode.push(node.value));
+    visit(syntax.parse(source.body), 'code', (node) => {
+      originalCode.push(node.value);
+    });
+    visit(syntax.parse(body), 'code', (node) => {
+      generatedCode.push(node.value);
+    });
     assert.deepEqual(generatedCode, originalCode, page.sourcePath + ': code contents');
     const file = path.join(directory, page.id);
     fs.mkdirSync(path.dirname(file), { recursive: true });

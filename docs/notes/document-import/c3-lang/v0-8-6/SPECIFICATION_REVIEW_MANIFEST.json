@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": ["11-implementation-details/specification.md"],
+  "completedPages": 1,
+  "unreviewedPages": 0,
+  "previouslyReviewedPages": 54,
+  "pages": [
+    {
+      "id": "11-implementation-details/specification.md",
+      "status": "passed",
+      "method": "ai-content-review",
+      "separateReviewPass": true,
+      "model": "Codex。実行モデルはツールで独立に識別していない。ローカルLLM未使用。",
+      "reviewedAt": "2026-12-09T12:46:03.310Z",
+      "source": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/implementation-details/specification.md.txt",
+        "sha256": "6dfd7ca4fc490721c1e4a42c4277bd18ccc30f332cc2ea7a951ad9b65e083045",
+        "coverage": [[1, 4137]]
+      },
+      "draft": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/drafts/ja/11-implementation-details/specification.md",
+        "sha256": "3074a27a247efcd815f31364ebce5674c39d386de06125bf6888e907b7ca42d3",
+        "coverage": [[1, 4748]]
+      },
+      "canonical": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/en/11-implementation-details/specification.md",
+        "sha256": "7a2c29ba0d684de2b5e9aad6622f2b3af4013d5094bb42584480df370cc1857a",
+        "coverage": [[1, 4767]]
+      },
+      "translation": {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/canonical/ja/11-implementation-details/specification.md",
+        "sha256": "094f26456b783b30bc7183c2aa2a37fdb887f83ad04758eeb40465fd1320f62b",
+        "coverage": [[1, 4761]]
+      },
+      "officialSourceURL": "https://github.com/c3lang/c3-web/blob/824a5a66ffb71b1026c259bc60c8702d625b98d2/docs/implementation-details/specification.md",
+      "editorialAnchors": [
+        "source-local-variables",
+        "source-floating-point-types",
+        "source-variadic-parameters"
+      ],
+      "findings": [
+        "固定原文の記法、字句、宣言・型、式・文、関数とマクロ、契約、オプショナル、C連携、初期化、テストおよび実行時動作を章単位で英日照合。条件、否定、評価順、実装定義・未規定・未定義の区別を確認した。",
+        "308の固定アンカーと見出し、4表、176コードブロック、504リスト項目、節ごとのインラインコードの対応を検査した。コード枠のなかった4つのビット構造体例は文字を保持して枠を追加した。",
+        "固定コンパイラーで6つの小例を確認した。原典の記述との版差・明確化が必要な3箇所を英日で注記した。仕様全体のコンパイラー適合性検査は含まない。"
+      ],
+      "verification": {
+        "anchors": 308,
+        "links": 0,
+        "codeBlocks": 176,
+        "tables": 4,
+        "bareExamplesFenced": 4
+      }
+    }
+  ],
+  "compiler": {
+    "version": "0.8.6",
+    "commit": "f86ceff5b52f9fc7316a3dd2f89f84c4c689c2bf",
+    "specimens": [
+      {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/review/specification/raw-macro.c3",
+        "sha256": "b210966b9030c2d9844f38450eb659a2554dc0b8bb35a7190e2ee83c96d3060b",
+        "coverage": [[1, 3]],
+        "outcome": "A raw variadic macro with an ordinary identifier compiled."
+      },
+      {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/review/specification/floating-types.c3",
+        "sha256": "fac9e8d16424c15644df43963b2fa0d132f1c19b4bfd3acfd41c3419ff556583",
+        "coverage": [[1, 4]],
+        "outcome": "float16, float128, and bfloat all compiled on the fixed test target."
+      },
+      {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/review/specification/runtime-var.c3",
+        "sha256": "090014c7eaeb48b844e788ea1ad77cb1f2b9c8ab30be69e29964c53e65827f31",
+        "coverage": [[1, 5]],
+        "outcome": "An ordinary function rejected unannotated runtime var inference."
+      },
+      {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/review/specification/runtime-local.c3",
+        "sha256": "28492ede1311bfae36ea6bd87e59bf2c90a2717745ca72b6cc9488b36fcb38d6",
+        "coverage": [[1, 5]],
+        "outcome": "An explicitly typed runtime variable compiled."
+      },
+      {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/review/specification/runtime-safeinfer.c3",
+        "sha256": "8be7e9a9ab7fffa6f55d13ff5e003723e9b1d9c3d22b187a85f577aaf95a5521",
+        "coverage": [[1, 5]],
+        "outcome": "The @safeinfer local variable compiled."
+      },
+      {
+        "path": "docs/notes/document-import/c3-lang/v0-8-6/review/specification/void-optional.c3",
+        "sha256": "645afc1d10a12cadf00a57b741cb3dc9882d65809501ee13d69a75d7712b34c9",
+        "coverage": [[1, 5]],
+        "outcome": "The compiler rejected a variable of type void?."
+      }
+    ]
+  }
+}

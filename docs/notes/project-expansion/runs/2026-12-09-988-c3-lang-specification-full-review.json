@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "2026-12-09-988-c3-lang-specification-full-review",
+  "cycle": 988,
+  "startedAt": "2026-12-09T12:35:00Z",
+  "endedAt": "2026-12-09T12:48:35.051Z",
+  "phase": "C3仕様書の全文翻訳・別工程レビューと全55ページの選択ビルド",
+  "result": "complete",
+  "model": {
+    "configured": "gpt-6.1-sol",
+    "configurationEvidence": "docs/notes/project-expansion/POLICY.json",
+    "runtime": null,
+    "runtimeStatus": "利用可能なツールで実行モデルの識別情報を取得できない",
+    "localLLMUsed": false
+  },
+  "tools": ["C3 importer", "C3 0.8.6", "Node.js", "pnpm", "Astro", "parse5", "Git"],
+  "inputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_MODULES_PROGRESS.json",
+      "sha256": "d9f32d073a20ea476a4ab677b8e922cf5c2da4fb8b07e2d67b9d107c2cbdb450"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/FAQ_DOC_PROGRESS.json",
+      "sha256": "f3dfbd8f15d056de8ce358bb88d85e5b1e4bf82782b750f4da1137ed64f0defb"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/sources/c3-web/docs/implementation-details/specification.md.txt",
+      "sha256": "6dfd7ca4fc490721c1e4a42c4277bd18ccc30f332cc2ea7a951ad9b65e083045"
+    },
+    {
+      "path": "scripts/importers/import-c3-lang.mjs",
+      "sha256": "e3e924764199530558e1cd01983f1318dc13679caecf8e08df67ea4eb9dd48cf"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DOC_PROGRESS.json",
+      "sha256": "b2dcf78f39d1f27f9e958c16b0d2607a97d59dc7a5e72fb5c0effa2724a2fc88"
+    },
+    {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_REVIEW_MANIFEST.json",
+      "sha256": "b73985ef7cb22a7be1ca86154b7e30a4335a02b60ebeb38ef4b8a33079bd8ed4"
+    }
+  ],
+  "discoveryIds": [],
+  "detailIds": [],
+  "newOperationIds": [],
+  "checks": [
+    {
+      "name": "固定原文の全24部と308アンカー、176コードブロック、4表を英日で照合",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DOC_PROGRESS.json",
+          "sha256": "b2dcf78f39d1f27f9e958c16b0d2607a97d59dc7a5e72fb5c0effa2724a2fc88"
+        },
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_REVIEW_MANIFEST.json",
+          "sha256": "b73985ef7cb22a7be1ca86154b7e30a4335a02b60ebeb38ef4b8a33079bd8ed4"
+        }
+      ]
+    },
+    {
+      "name": "英日各55ページの再生成一致と110本文のDOM・検索・ライセンス検査",
+      "status": "passed",
+      "evidence": [
+        {
+          "path": "docs/notes/document-import/c3-lang/v0-8-6/SPECIFICATION_DOC_PROGRESS.json",
+          "sha256": "b2dcf78f39d1f27f9e958c16b0d2607a97d59dc7a5e72fb5c0effa2724a2fc88"
+        }
+      ]
+    },
+    { "name": "初回7ページと全55ページの本番公開", "status": "pending", "evidence": [] }
+  ],
+  "decisions": [
+    "固定コンパイラーで確認した版差を英日に明記し、4つのビット構造体例に本文を変えずコード枠を付けた。"
+  ],
+  "unresolved": ["初回公開候補の外部配信確認と、全55ページの統合配信。"],
+  "nextAction": "初回7ページの公開を照合し、全55ページのレビュー済み英日本文と公式順ナビゲーションをmainの統合配信候補で検証する。",
+  "resumeCondition": "SPECIFICATION_DOC_PROGRESS.jsonの全55ページのレビュー・ビルド証拠と、INITIAL_RELEASE_VERIFICATION.jsonの公開候補を使用する。"
+}
