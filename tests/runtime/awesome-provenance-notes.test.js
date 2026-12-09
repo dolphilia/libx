@@ -1,10 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
 import { provenanceNotesBySource } from '../../scripts/importers/awesome/editorial-provenance-notes.mjs';
 import { hash } from '../../scripts/importers/awesome/editorial-utils.mjs';
-import { validateProjectConfigJSON } from '../../packages/project-config/src/config-schema.ts';
-import { stripJsonComments } from '../../packages/project-config/src/jsonc-runtime.js';
 import { validateHtml } from '../../scripts/importers/awesome/editorial-html-validation.mjs';
 
 const raw = 'Title\nRecorded declaration\n';
@@ -65,25 +62,6 @@ test('原文と別ファイルのライセンス通知は固定コミット・�
     provenanceNotesBySource([record], sources, () => raw.replace('Recorded', 'Changed'))
   );
   assert.throws(() => provenanceNotesBySource({}, sources, read));
-});
-
-test('任意の出典通知は両言語が揃い、既存の通知なし設定も受け入れる', () => {
-  const config = JSON.parse(
-    stripJsonComments(
-      fs.readFileSync(
-        new URL('../../templates/docs-site/src/config/project.config.jsonc', import.meta.url),
-        'utf8'
-      )
-    )
-  );
-  assert.equal(validateProjectConfigJSON(config), true);
-  const s = config.licensing.sources[0];
-  s.provenanceNotes = [note.text];
-  assert.equal(validateProjectConfigJSON(config), true);
-  for (const invalid of [null, {}, [{ en: 'EN' }], [{ en: '', ja: 'JA' }], [null]]) {
-    s.provenanceNotes = invalid;
-    assert.equal(validateProjectConfigJSON(config), false);
-  }
 });
 
 test('出典通知はページの言語で出典欄へ表示される必要がある', () => {

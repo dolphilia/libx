@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import {
   convertProjectConfigJSONToRuntime,
@@ -156,4 +157,47 @@ test('provenance metadata preserves valid bilingual notices and rejects malforme
     },
   ])
     assert.equal(validateProjectConfigJSON(config(invalid)), false);
+});
+
+const templateConfig: unknown = JSON.parse(
+  stripJsonComments(readFileSync('templates/docs-site/src/config/project.config.jsonc', 'utf8'))
+);
+
+test('帰属リンク設定は既存設定との互換性を保持し、不完全な訳語や安全でないURLを拒否する', () => {
+  const config = templateConfig;
+  assert.ok(validateProjectConfigJSON(config));
+  const source = config.licensing.sources[0];
+  const withAttributionLinks = (attributionLinks: unknown) => ({
+    ...config,
+    licensing: { ...config.licensing, sources: [{ ...source, attributionLinks }] },
+  });
+  const link = { url: 'https://example.org/AUTHORS', label: { en: 'Authors', ja: '著者一覧' } };
+  assert.equal(validateProjectConfigJSON(withAttributionLinks([link])), true);
+  assert.equal(
+    validateProjectConfigJSON(
+      withAttributionLinks([{ ...link, url: 'http://example.org/AUTHORS' }])
+    ),
+    true
+  );
+  for (const invalid of [
+    { ...link, url: 'javascript:alert(1)' },
+    { ...link, label: { en: 'Authors', ja: '' } },
+    { ...link, label: { ja: '著者一覧' } },
+    null,
+  ])
+    assert.equal(validateProjectConfigJSON(withAttributionLinks([invalid])), false);
+});
+
+test('任意の出典通知は両言語が揃い、既存の通知なし設定も受け入れる', () => {
+  const config = templateConfig;
+  assert.ok(validateProjectConfigJSON(config));
+  const source = config.licensing.sources[0];
+  const withProvenanceNotes = (provenanceNotes: unknown) => ({
+    ...config,
+    licensing: { ...config.licensing, sources: [{ ...source, provenanceNotes }] },
+  });
+  const note = { en: 'Recorded declaration', ja: '原文の声明' };
+  assert.equal(validateProjectConfigJSON(withProvenanceNotes([note])), true);
+  for (const invalid of [null, {}, [{ en: 'EN' }], [{ en: '', ja: 'JA' }], [null]])
+    assert.equal(validateProjectConfigJSON(withProvenanceNotes(invalid)), false);
 });

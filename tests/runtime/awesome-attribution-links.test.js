@@ -1,8 +1,5 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import fs from 'node:fs';
-import { validateProjectConfigJSON } from '../../packages/project-config/src/config-schema.ts';
-import { stripJsonComments } from '../../packages/project-config/src/jsonc-runtime.js';
 import { validateHtml } from '../../scripts/importers/awesome/editorial-html-validation.mjs';
 import { attributionLinksBySource } from '../../scripts/importers/awesome/editorial-attribution-links.mjs';
 
@@ -55,33 +52,6 @@ test('帰属リンクは固定原文の該当行とコミットに一致する�
       () => raw
     )
   );
-});
-
-test('帰属リンク設定は既存設定との互換性を保持し、不完全な訳語や安全でないURLを拒否する', () => {
-  const config = JSON.parse(
-    stripJsonComments(
-      fs.readFileSync(
-        new URL('../../templates/docs-site/src/config/project.config.jsonc', import.meta.url),
-        'utf8'
-      )
-    )
-  );
-  assert.equal(validateProjectConfigJSON(config), true);
-  const source = config.licensing.sources[0];
-  const link = { url: 'https://example.org/AUTHORS', label: { en: 'Authors', ja: '著者一覧' } };
-  source.attributionLinks = [link];
-  assert.equal(validateProjectConfigJSON(config), true);
-  source.attributionLinks = [{ ...link, url: 'http://example.org/AUTHORS' }];
-  assert.equal(validateProjectConfigJSON(config), true);
-  for (const invalid of [
-    { ...link, url: 'javascript:alert(1)' },
-    { ...link, label: { en: 'Authors', ja: '' } },
-    { ...link, label: { ja: '著者一覧' } },
-    null,
-  ]) {
-    source.attributionLinks = [invalid];
-    assert.equal(validateProjectConfigJSON(config), false);
-  }
 });
 
 test('参照形式の帰属リンクを定義へ解決し、URLだけの定義やコードを証拠として認めない', () => {

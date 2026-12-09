@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "firstPreview": {
+    "runId": 48292319602,
+    "url": "https://github.com/dolphilia/libx/actions/runs/48292319602",
+    "mainCommit": "055e81ed34c9124e9ed35f0b232e955ce92b067f",
+    "staticAnalysis": "passed",
+    "failedStep": "Unit and runtime tests",
+    "node": "20.20.2",
+    "error": "ERR_UNKNOWN_FILE_EXTENSION",
+    "affectedTests": [
+      "tests/runtime/awesome-attribution-links.test.js",
+      "tests/runtime/awesome-provenance-notes.test.js"
+    ],
+    "deployment": "skipped"
+  },
+  "fix": {
+    "description": "検証対象がTypeScriptの設定スキーマである2つのテストを、既存のコンパイル済み単体テストに移動。Awesomeの実行時の編集検査は維持。",
+    "files": [
+      {
+        "path": "tests/runtime/awesome-attribution-links.test.js",
+        "sha256": "bdd9cae5c6bc2ee4e50560c11af2866b07aef1b01b784efd875a0ce1bbe40af8"
+      },
+      {
+        "path": "tests/runtime/awesome-provenance-notes.test.js",
+        "sha256": "f84b5d5c24d7c90848a2dd766540b8e8591b47b18caf529b08afd0f253f05ca2"
+      },
+      {
+        "path": "tests/unit/project-config.test.ts",
+        "sha256": "811ec6b10ead85f708e0dce6e7ed89879a18e94f6a7bb4e31d9646b9d4b3a3ca"
+      }
+    ]
+  },
+  "localVerification": {
+    "node": "24.23.0",
+    "flags": ["--no-experimental-strip-types"],
+    "unit": 38,
+    "runtime": 294,
+    "failed": 0,
+    "exactReleaseFiles": 37,
+    "releaseEvidence": {
+      "path": "docs/notes/document-import/c3-lang/v0-8-6/INITIAL_RELEASE_VERIFICATION.json",
+      "sha256": "b58403e818796ccfeaf2a7f0435dd9e4580ee126ab93a9477bc3e7ffc3bcde1c"
+    }
+  },
+  "next": "更新後のmainコミットで品質検査とCloudflare Pages Previewを再実行。"
+}
