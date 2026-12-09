@@ -286,6 +286,7 @@ test('入れ子の本文・asset検査は全子を検査し、他の子の出典
     'scripts/importers/awesome/validate-awesome-translation.mjs',
     'scripts/importers/awesome/editorial-overlays.mjs',
     'scripts/importers/awesome/editorial-utils.mjs',
+    'scripts/importers/awesome/translation-link-labels.mjs',
     'scripts/importers/awesome/app-ownership.mjs',
     'scripts/importers/awesome/common.mjs',
     'scripts/jsonc-utils.js',
@@ -378,6 +379,8 @@ test('入れ子出典生成は履歴版の出典と共通出典参照を保持�
   fs.symlinkSync(path.join(repository, 'node_modules'), path.join(f.root, 'node_modules'));
   for (const file of [
     'scripts/importers/awesome/generate-awesome-source-registry.mjs',
+    'scripts/importers/awesome/editorial-attribution-links.mjs',
+    'scripts/importers/awesome/editorial-provenance-notes.mjs',
     'scripts/importers/awesome/editorial-utils.mjs',
     'scripts/importers/awesome/app-ownership.mjs',
     'scripts/importers/awesome/common.mjs',
@@ -495,7 +498,10 @@ test('入れ子出典生成は履歴版の出典と共通出典参照を保持�
   f.write(`${notes}/PROVENANCE_NOTICES.json`, {
     notices: [{ ...notice, copyrightNotice: 'Copyright 2025 Contributors' }],
   });
-  assert.throws(() => run(), (error) => /固定原文と出典通知が不一致/.test(error.stderr));
+  assert.throws(
+    () => run(),
+    (error) => /固定原文と出典通知が不一致/.test(error.stderr)
+  );
   assert.deepEqual(
     fs.readFileSync(path.join(f.root, 'apps/awesome/overview/src/config/project.config.jsonc')),
     configBefore
